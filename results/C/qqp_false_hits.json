@@ -1,0 +1,1248 @@
+{
+  "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2": {
+    "embedder": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "embed_seconds": {
+      "tune": 24.583319664001465,
+      "test": 24.821172952651978
+    },
+    "selection_rule": "lowest threshold with tune false-hit rate on non-duplicates <= 0.01",
+    "thresholds_meeting_false_share_rule": {
+      "rule": "tune false-hit share of hits <= 0.05",
+      "thresholds": []
+    },
+    "chosen_threshold": 0.98,
+    "chosen_row": {
+      "threshold": 0.98,
+      "tune": {
+        "hits": 107,
+        "true_hits": 95,
+        "false_hits": 12,
+        "false_hit_share_of_hits": 0.11214953271028037,
+        "false_hit_rate_on_non_duplicates": 0.007570977917981073,
+        "recall_on_duplicates": 0.10382513661202186
+      },
+      "test": {
+        "hits": 90,
+        "true_hits": 83,
+        "false_hits": 7,
+        "false_hit_share_of_hits": 0.07777777777777778,
+        "false_hit_rate_on_non_duplicates": 0.004427577482605946,
+        "recall_on_duplicates": 0.09031556039173014
+      }
+    },
+    "sweep": [
+      {
+        "threshold": 0.7,
+        "tune": {
+          "hits": 1529,
+          "true_hits": 875,
+          "false_hits": 654,
+          "false_hit_share_of_hits": 0.4277305428384565,
+          "false_hit_rate_on_non_duplicates": 0.41261829652996845,
+          "recall_on_duplicates": 0.9562841530054644
+        },
+        "test": {
+          "hits": 1547,
+          "true_hits": 869,
+          "false_hits": 678,
+          "false_hit_share_of_hits": 0.43826761473820297,
+          "false_hit_rate_on_non_duplicates": 0.428842504743833,
+          "recall_on_duplicates": 0.9455930359085963
+        }
+      },
+      {
+        "threshold": 0.71,
+        "tune": {
+          "hits": 1497,
+          "true_hits": 869,
+          "false_hits": 628,
+          "false_hit_share_of_hits": 0.4195056780227121,
+          "false_hit_rate_on_non_duplicates": 0.39621451104100947,
+          "recall_on_duplicates": 0.9497267759562842
+        },
+        "test": {
+          "hits": 1508,
+          "true_hits": 861,
+          "false_hits": 647,
+          "false_hit_share_of_hits": 0.4290450928381963,
+          "false_hit_rate_on_non_duplicates": 0.4092346616065781,
+          "recall_on_duplicates": 0.9368879216539717
+        }
+      },
+      {
+        "threshold": 0.72,
+        "tune": {
+          "hits": 1467,
+          "true_hits": 861,
+          "false_hits": 606,
+          "false_hit_share_of_hits": 0.4130879345603272,
+          "false_hit_rate_on_non_duplicates": 0.38233438485804416,
+          "recall_on_duplicates": 0.940983606557377
+        },
+        "test": {
+          "hits": 1484,
+          "true_hits": 855,
+          "false_hits": 629,
+          "false_hit_share_of_hits": 0.4238544474393531,
+          "false_hit_rate_on_non_duplicates": 0.3978494623655914,
+          "recall_on_duplicates": 0.9303590859630033
+        }
+      },
+      {
+        "threshold": 0.73,
+        "tune": {
+          "hits": 1432,
+          "true_hits": 852,
+          "false_hits": 580,
+          "false_hit_share_of_hits": 0.40502793296089384,
+          "false_hit_rate_on_non_duplicates": 0.3659305993690852,
+          "recall_on_duplicates": 0.9311475409836065
+        },
+        "test": {
+          "hits": 1448,
+          "true_hits": 847,
+          "false_hits": 601,
+          "false_hit_share_of_hits": 0.4150552486187845,
+          "false_hit_rate_on_non_duplicates": 0.3801391524351676,
+          "recall_on_duplicates": 0.9216539717083787
+        }
+      },
+      {
+        "threshold": 0.74,
+        "tune": {
+          "hits": 1394,
+          "true_hits": 846,
+          "false_hits": 548,
+          "false_hit_share_of_hits": 0.3931133428981349,
+          "false_hit_rate_on_non_duplicates": 0.34574132492113563,
+          "recall_on_duplicates": 0.9245901639344263
+        },
+        "test": {
+          "hits": 1407,
+          "true_hits": 835,
+          "false_hits": 572,
+          "false_hit_share_of_hits": 0.40653873489694387,
+          "false_hit_rate_on_non_duplicates": 0.36179633143580014,
+          "recall_on_duplicates": 0.9085963003264418
+        }
+      },
+      {
+        "threshold": 0.75,
+        "tune": {
+          "hits": 1356,
+          "true_hits": 832,
+          "false_hits": 524,
+          "false_hit_share_of_hits": 0.3864306784660767,
+          "false_hit_rate_on_non_duplicates": 0.3305993690851735,
+          "recall_on_duplicates": 0.9092896174863389
+        },
+        "test": {
+          "hits": 1360,
+          "true_hits": 826,
+          "false_hits": 534,
+          "false_hit_share_of_hits": 0.3926470588235294,
+          "false_hit_rate_on_non_duplicates": 0.3377609108159393,
+          "recall_on_duplicates": 0.8988030467899891
+        }
+      },
+      {
+        "threshold": 0.76,
+        "tune": {
+          "hits": 1310,
+          "true_hits": 814,
+          "false_hits": 496,
+          "false_hit_share_of_hits": 0.3786259541984733,
+          "false_hit_rate_on_non_duplicates": 0.31293375394321765,
+          "recall_on_duplicates": 0.8896174863387978
+        },
+        "test": {
+          "hits": 1334,
+          "true_hits": 820,
+          "false_hits": 514,
+          "false_hit_share_of_hits": 0.3853073463268366,
+          "false_hit_rate_on_non_duplicates": 0.32511068943706517,
+          "recall_on_duplicates": 0.8922742110990207
+        }
+      },
+      {
+        "threshold": 0.77,
+        "tune": {
+          "hits": 1260,
+          "true_hits": 800,
+          "false_hits": 460,
+          "false_hit_share_of_hits": 0.36507936507936506,
+          "false_hit_rate_on_non_duplicates": 0.2902208201892745,
+          "recall_on_duplicates": 0.8743169398907104
+        },
+        "test": {
+          "hits": 1290,
+          "true_hits": 805,
+          "false_hits": 485,
+          "false_hit_share_of_hits": 0.375968992248062,
+          "false_hit_rate_on_non_duplicates": 0.30676786843769766,
+          "recall_on_duplicates": 0.8759521218715995
+        }
+      },
+      {
+        "threshold": 0.78,
+        "tune": {
+          "hits": 1223,
+          "true_hits": 787,
+          "false_hits": 436,
+          "false_hit_share_of_hits": 0.3565004088307441,
+          "false_hit_rate_on_non_duplicates": 0.2750788643533123,
+          "recall_on_duplicates": 0.8601092896174863
+        },
+        "test": {
+          "hits": 1260,
+          "true_hits": 798,
+          "false_hits": 462,
+          "false_hit_share_of_hits": 0.36666666666666664,
+          "false_hit_rate_on_non_duplicates": 0.2922201138519924,
+          "recall_on_duplicates": 0.8683351468988031
+        }
+      },
+      {
+        "threshold": 0.79,
+        "tune": {
+          "hits": 1172,
+          "true_hits": 770,
+          "false_hits": 402,
+          "false_hit_share_of_hits": 0.3430034129692833,
+          "false_hit_rate_on_non_duplicates": 0.25362776025236594,
+          "recall_on_duplicates": 0.8415300546448088
+        },
+        "test": {
+          "hits": 1217,
+          "true_hits": 778,
+          "false_hits": 439,
+          "false_hit_share_of_hits": 0.3607230895645029,
+          "false_hit_rate_on_non_duplicates": 0.27767235926628714,
+          "recall_on_duplicates": 0.8465723612622416
+        }
+      },
+      {
+        "threshold": 0.8,
+        "tune": {
+          "hits": 1136,
+          "true_hits": 756,
+          "false_hits": 380,
+          "false_hit_share_of_hits": 0.3345070422535211,
+          "false_hit_rate_on_non_duplicates": 0.23974763406940064,
+          "recall_on_duplicates": 0.8262295081967214
+        },
+        "test": {
+          "hits": 1162,
+          "true_hits": 758,
+          "false_hits": 404,
+          "false_hit_share_of_hits": 0.3476764199655766,
+          "false_hit_rate_on_non_duplicates": 0.25553447185325745,
+          "recall_on_duplicates": 0.8248095756256801
+        }
+      },
+      {
+        "threshold": 0.81,
+        "tune": {
+          "hits": 1092,
+          "true_hits": 737,
+          "false_hits": 355,
+          "false_hit_share_of_hits": 0.3250915750915751,
+          "false_hit_rate_on_non_duplicates": 0.22397476340694006,
+          "recall_on_duplicates": 0.805464480874317
+        },
+        "test": {
+          "hits": 1106,
+          "true_hits": 732,
+          "false_hits": 374,
+          "false_hit_share_of_hits": 0.33815551537070526,
+          "false_hit_rate_on_non_duplicates": 0.23655913978494625,
+          "recall_on_duplicates": 0.7965179542981502
+        }
+      },
+      {
+        "threshold": 0.82,
+        "tune": {
+          "hits": 1034,
+          "true_hits": 710,
+          "false_hits": 324,
+          "false_hit_share_of_hits": 0.31334622823984526,
+          "false_hit_rate_on_non_duplicates": 0.20441640378548895,
+          "recall_on_duplicates": 0.7759562841530054
+        },
+        "test": {
+          "hits": 1056,
+          "true_hits": 711,
+          "false_hits": 345,
+          "false_hit_share_of_hits": 0.32670454545454547,
+          "false_hit_rate_on_non_duplicates": 0.21821631878557876,
+          "recall_on_duplicates": 0.7736670293797606
+        }
+      },
+      {
+        "threshold": 0.83,
+        "tune": {
+          "hits": 983,
+          "true_hits": 687,
+          "false_hits": 296,
+          "false_hit_share_of_hits": 0.301119023397762,
+          "false_hit_rate_on_non_duplicates": 0.18675078864353312,
+          "recall_on_duplicates": 0.7508196721311475
+        },
+        "test": {
+          "hits": 992,
+          "true_hits": 683,
+          "false_hits": 309,
+          "false_hit_share_of_hits": 0.31149193548387094,
+          "false_hit_rate_on_non_duplicates": 0.1954459203036053,
+          "recall_on_duplicates": 0.7431991294885746
+        }
+      },
+      {
+        "threshold": 0.84,
+        "tune": {
+          "hits": 918,
+          "true_hits": 653,
+          "false_hits": 265,
+          "false_hit_share_of_hits": 0.2886710239651416,
+          "false_hit_rate_on_non_duplicates": 0.167192429022082,
+          "recall_on_duplicates": 0.7136612021857923
+        },
+        "test": {
+          "hits": 940,
+          "true_hits": 656,
+          "false_hits": 284,
+          "false_hit_share_of_hits": 0.3021276595744681,
+          "false_hit_rate_on_non_duplicates": 0.17963314358001264,
+          "recall_on_duplicates": 0.7138193688792165
+        }
+      },
+      {
+        "threshold": 0.85,
+        "tune": {
+          "hits": 871,
+          "true_hits": 627,
+          "false_hits": 244,
+          "false_hit_share_of_hits": 0.2801377726750861,
+          "false_hit_rate_on_non_duplicates": 0.15394321766561514,
+          "recall_on_duplicates": 0.6852459016393443
+        },
+        "test": {
+          "hits": 885,
+          "true_hits": 626,
+          "false_hits": 259,
+          "false_hit_share_of_hits": 0.29265536723163843,
+          "false_hit_rate_on_non_duplicates": 0.16382036685641999,
+          "recall_on_duplicates": 0.6811751904243744
+        }
+      },
+      {
+        "threshold": 0.86,
+        "tune": {
+          "hits": 816,
+          "true_hits": 597,
+          "false_hits": 219,
+          "false_hit_share_of_hits": 0.26838235294117646,
+          "false_hit_rate_on_non_duplicates": 0.1381703470031546,
+          "recall_on_duplicates": 0.6524590163934426
+        },
+        "test": {
+          "hits": 815,
+          "true_hits": 585,
+          "false_hits": 230,
+          "false_hit_share_of_hits": 0.2822085889570552,
+          "false_hit_rate_on_non_duplicates": 0.1454775458570525,
+          "recall_on_duplicates": 0.6365614798694232
+        }
+      },
+      {
+        "threshold": 0.87,
+        "tune": {
+          "hits": 765,
+          "true_hits": 569,
+          "false_hits": 196,
+          "false_hit_share_of_hits": 0.25620915032679736,
+          "false_hit_rate_on_non_duplicates": 0.12365930599369085,
+          "recall_on_duplicates": 0.6218579234972678
+        },
+        "test": {
+          "hits": 761,
+          "true_hits": 558,
+          "false_hits": 203,
+          "false_hit_share_of_hits": 0.266754270696452,
+          "false_hit_rate_on_non_duplicates": 0.1283997469955724,
+          "recall_on_duplicates": 0.6071817192600653
+        }
+      },
+      {
+        "threshold": 0.88,
+        "tune": {
+          "hits": 705,
+          "true_hits": 527,
+          "false_hits": 178,
+          "false_hit_share_of_hits": 0.2524822695035461,
+          "false_hit_rate_on_non_duplicates": 0.11230283911671925,
+          "recall_on_duplicates": 0.5759562841530055
+        },
+        "test": {
+          "hits": 711,
+          "true_hits": 524,
+          "false_hits": 187,
+          "false_hit_share_of_hits": 0.2630098452883263,
+          "false_hit_rate_on_non_duplicates": 0.11827956989247312,
+          "recall_on_duplicates": 0.5701849836779108
+        }
+      },
+      {
+        "threshold": 0.89,
+        "tune": {
+          "hits": 652,
+          "true_hits": 493,
+          "false_hits": 159,
+          "false_hit_share_of_hits": 0.24386503067484663,
+          "false_hit_rate_on_non_duplicates": 0.10031545741324921,
+          "recall_on_duplicates": 0.5387978142076503
+        },
+        "test": {
+          "hits": 656,
+          "true_hits": 496,
+          "false_hits": 160,
+          "false_hit_share_of_hits": 0.24390243902439024,
+          "false_hit_rate_on_non_duplicates": 0.10120177103099304,
+          "recall_on_duplicates": 0.5397170837867247
+        }
+      },
+      {
+        "threshold": 0.9,
+        "tune": {
+          "hits": 594,
+          "true_hits": 456,
+          "false_hits": 138,
+          "false_hit_share_of_hits": 0.23232323232323232,
+          "false_hit_rate_on_non_duplicates": 0.08706624605678233,
+          "recall_on_duplicates": 0.49836065573770494
+        },
+        "test": {
+          "hits": 587,
+          "true_hits": 444,
+          "false_hits": 143,
+          "false_hit_share_of_hits": 0.24361158432708688,
+          "false_hit_rate_on_non_duplicates": 0.09044908285895004,
+          "recall_on_duplicates": 0.48313384113166485
+        }
+      },
+      {
+        "threshold": 0.91,
+        "tune": {
+          "hits": 533,
+          "true_hits": 418,
+          "false_hits": 115,
+          "false_hit_share_of_hits": 0.21575984990619138,
+          "false_hit_rate_on_non_duplicates": 0.07255520504731862,
+          "recall_on_duplicates": 0.4568306010928962
+        },
+        "test": {
+          "hits": 525,
+          "true_hits": 404,
+          "false_hits": 121,
+          "false_hit_share_of_hits": 0.23047619047619047,
+          "false_hit_rate_on_non_duplicates": 0.07653383934218849,
+          "recall_on_duplicates": 0.4396082698585419
+        }
+      },
+      {
+        "threshold": 0.92,
+        "tune": {
+          "hits": 462,
+          "true_hits": 369,
+          "false_hits": 93,
+          "false_hit_share_of_hits": 0.2012987012987013,
+          "false_hit_rate_on_non_duplicates": 0.05867507886435331,
+          "recall_on_duplicates": 0.40327868852459015
+        },
+        "test": {
+          "hits": 481,
+          "true_hits": 378,
+          "false_hits": 103,
+          "false_hit_share_of_hits": 0.21413721413721415,
+          "false_hit_rate_on_non_duplicates": 0.06514864010120178,
+          "recall_on_duplicates": 0.41131664853101196
+        }
+      },
+      {
+        "threshold": 0.93,
+        "tune": {
+          "hits": 396,
+          "true_hits": 323,
+          "false_hits": 73,
+          "false_hit_share_of_hits": 0.18434343434343434,
+          "false_hit_rate_on_non_duplicates": 0.04605678233438486,
+          "recall_on_duplicates": 0.35300546448087433
+        },
+        "test": {
+          "hits": 413,
+          "true_hits": 329,
+          "false_hits": 84,
+          "false_hit_share_of_hits": 0.2033898305084746,
+          "false_hit_rate_on_non_duplicates": 0.05313092979127135,
+          "recall_on_duplicates": 0.35799782372143635
+        }
+      },
+      {
+        "threshold": 0.94,
+        "tune": {
+          "hits": 326,
+          "true_hits": 272,
+          "false_hits": 54,
+          "false_hit_share_of_hits": 0.1656441717791411,
+          "false_hit_rate_on_non_duplicates": 0.03406940063091483,
+          "recall_on_duplicates": 0.2972677595628415
+        },
+        "test": {
+          "hits": 353,
+          "true_hits": 284,
+          "false_hits": 69,
+          "false_hit_share_of_hits": 0.1954674220963173,
+          "false_hit_rate_on_non_duplicates": 0.04364326375711575,
+          "recall_on_duplicates": 0.30903155603917304
+        }
+      },
+      {
+        "threshold": 0.95,
+        "tune": {
+          "hits": 270,
+          "true_hits": 227,
+          "false_hits": 43,
+          "false_hit_share_of_hits": 0.15925925925925927,
+          "false_hit_rate_on_non_duplicates": 0.027129337539432176,
+          "recall_on_duplicates": 0.24808743169398906
+        },
+        "test": {
+          "hits": 282,
+          "true_hits": 234,
+          "false_hits": 48,
+          "false_hit_share_of_hits": 0.1702127659574468,
+          "false_hit_rate_on_non_duplicates": 0.030360531309297913,
+          "recall_on_duplicates": 0.2546245919477693
+        }
+      },
+      {
+        "threshold": 0.96,
+        "tune": {
+          "hits": 212,
+          "true_hits": 184,
+          "false_hits": 28,
+          "false_hit_share_of_hits": 0.1320754716981132,
+          "false_hit_rate_on_non_duplicates": 0.017665615141955835,
+          "recall_on_duplicates": 0.2010928961748634
+        },
+        "test": {
+          "hits": 222,
+          "true_hits": 193,
+          "false_hits": 29,
+          "false_hit_share_of_hits": 0.13063063063063063,
+          "false_hit_rate_on_non_duplicates": 0.018342820999367487,
+          "recall_on_duplicates": 0.2100108813928183
+        }
+      },
+      {
+        "threshold": 0.97,
+        "tune": {
+          "hits": 164,
+          "true_hits": 141,
+          "false_hits": 23,
+          "false_hit_share_of_hits": 0.1402439024390244,
+          "false_hit_rate_on_non_duplicates": 0.014511041009463722,
+          "recall_on_duplicates": 0.1540983606557377
+        },
+        "test": {
+          "hits": 165,
+          "true_hits": 147,
+          "false_hits": 18,
+          "false_hit_share_of_hits": 0.10909090909090909,
+          "false_hit_rate_on_non_duplicates": 0.011385199240986717,
+          "recall_on_duplicates": 0.15995647442872687
+        }
+      },
+      {
+        "threshold": 0.98,
+        "tune": {
+          "hits": 107,
+          "true_hits": 95,
+          "false_hits": 12,
+          "false_hit_share_of_hits": 0.11214953271028037,
+          "false_hit_rate_on_non_duplicates": 0.007570977917981073,
+          "recall_on_duplicates": 0.10382513661202186
+        },
+        "test": {
+          "hits": 90,
+          "true_hits": 83,
+          "false_hits": 7,
+          "false_hit_share_of_hits": 0.07777777777777778,
+          "false_hit_rate_on_non_duplicates": 0.004427577482605946,
+          "recall_on_duplicates": 0.09031556039173014
+        }
+      },
+      {
+        "threshold": 0.99,
+        "tune": {
+          "hits": 46,
+          "true_hits": 41,
+          "false_hits": 5,
+          "false_hit_share_of_hits": 0.10869565217391304,
+          "false_hit_rate_on_non_duplicates": 0.0031545741324921135,
+          "recall_on_duplicates": 0.04480874316939891
+        },
+        "test": {
+          "hits": 41,
+          "true_hits": 41,
+          "false_hits": 0,
+          "false_hit_share_of_hits": 0.0,
+          "false_hit_rate_on_non_duplicates": 0.0,
+          "recall_on_duplicates": 0.04461371055495103
+        }
+      },
+      {
+        "threshold": 1.0,
+        "tune": {
+          "hits": 0,
+          "true_hits": 0,
+          "false_hits": 0,
+          "false_hit_share_of_hits": null,
+          "false_hit_rate_on_non_duplicates": 0.0,
+          "recall_on_duplicates": 0.0
+        },
+        "test": {
+          "hits": 0,
+          "true_hits": 0,
+          "false_hits": 0,
+          "false_hit_share_of_hits": null,
+          "false_hit_rate_on_non_duplicates": 0.0,
+          "recall_on_duplicates": 0.0
+        }
+      }
+    ]
+  },
+  "hashing": {
+    "embedder": "hashing-ngram-512",
+    "embed_seconds": {
+      "tune": 0.24689888954162598,
+      "test": 0.25345897674560547
+    },
+    "selection_rule": "lowest threshold with tune false-hit rate on non-duplicates <= 0.01",
+    "thresholds_meeting_false_share_rule": {
+      "rule": "tune false-hit share of hits <= 0.05",
+      "thresholds": []
+    },
+    "chosen_threshold": 0.95,
+    "chosen_row": {
+      "threshold": 0.95,
+      "tune": {
+        "hits": 24,
+        "true_hits": 9,
+        "false_hits": 15,
+        "false_hit_share_of_hits": 0.625,
+        "false_hit_rate_on_non_duplicates": 0.00946372239747634,
+        "recall_on_duplicates": 0.009836065573770493
+      },
+      "test": {
+        "hits": 14,
+        "true_hits": 8,
+        "false_hits": 6,
+        "false_hit_share_of_hits": 0.42857142857142855,
+        "false_hit_rate_on_non_duplicates": 0.003795066413662239,
+        "recall_on_duplicates": 0.008705114254624592
+      }
+    },
+    "sweep": [
+      {
+        "threshold": 0.7,
+        "tune": {
+          "hits": 591,
+          "true_hits": 306,
+          "false_hits": 285,
+          "false_hit_share_of_hits": 0.48223350253807107,
+          "false_hit_rate_on_non_duplicates": 0.17981072555205047,
+          "recall_on_duplicates": 0.3344262295081967
+        },
+        "test": {
+          "hits": 600,
+          "true_hits": 307,
+          "false_hits": 293,
+          "false_hit_share_of_hits": 0.48833333333333334,
+          "false_hit_rate_on_non_duplicates": 0.18532574320050602,
+          "recall_on_duplicates": 0.3340587595212187
+        }
+      },
+      {
+        "threshold": 0.71,
+        "tune": {
+          "hits": 568,
+          "true_hits": 295,
+          "false_hits": 273,
+          "false_hit_share_of_hits": 0.48063380281690143,
+          "false_hit_rate_on_non_duplicates": 0.1722397476340694,
+          "recall_on_duplicates": 0.3224043715846995
+        },
+        "test": {
+          "hits": 572,
+          "true_hits": 290,
+          "false_hits": 282,
+          "false_hit_share_of_hits": 0.493006993006993,
+          "false_hit_rate_on_non_duplicates": 0.17836812144212524,
+          "recall_on_duplicates": 0.31556039173014144
+        }
+      },
+      {
+        "threshold": 0.72,
+        "tune": {
+          "hits": 547,
+          "true_hits": 283,
+          "false_hits": 264,
+          "false_hit_share_of_hits": 0.4826325411334552,
+          "false_hit_rate_on_non_duplicates": 0.1665615141955836,
+          "recall_on_duplicates": 0.3092896174863388
+        },
+        "test": {
+          "hits": 547,
+          "true_hits": 274,
+          "false_hits": 273,
+          "false_hit_share_of_hits": 0.4990859232175503,
+          "false_hit_rate_on_non_duplicates": 0.17267552182163187,
+          "recall_on_duplicates": 0.2981501632208923
+        }
+      },
+      {
+        "threshold": 0.73,
+        "tune": {
+          "hits": 521,
+          "true_hits": 268,
+          "false_hits": 253,
+          "false_hit_share_of_hits": 0.4856046065259117,
+          "false_hit_rate_on_non_duplicates": 0.15962145110410095,
+          "recall_on_duplicates": 0.292896174863388
+        },
+        "test": {
+          "hits": 517,
+          "true_hits": 258,
+          "false_hits": 259,
+          "false_hit_share_of_hits": 0.5009671179883946,
+          "false_hit_rate_on_non_duplicates": 0.16382036685641999,
+          "recall_on_duplicates": 0.2807399347116431
+        }
+      },
+      {
+        "threshold": 0.74,
+        "tune": {
+          "hits": 493,
+          "true_hits": 255,
+          "false_hits": 238,
+          "false_hit_share_of_hits": 0.4827586206896552,
+          "false_hit_rate_on_non_duplicates": 0.1501577287066246,
+          "recall_on_duplicates": 0.2786885245901639
+        },
+        "test": {
+          "hits": 484,
+          "true_hits": 238,
+          "false_hits": 246,
+          "false_hit_share_of_hits": 0.5082644628099173,
+          "false_hit_rate_on_non_duplicates": 0.1555977229601518,
+          "recall_on_duplicates": 0.2589771490750816
+        }
+      },
+      {
+        "threshold": 0.75,
+        "tune": {
+          "hits": 473,
+          "true_hits": 246,
+          "false_hits": 227,
+          "false_hit_share_of_hits": 0.4799154334038055,
+          "false_hit_rate_on_non_duplicates": 0.14321766561514196,
+          "recall_on_duplicates": 0.26885245901639343
+        },
+        "test": {
+          "hits": 465,
+          "true_hits": 228,
+          "false_hits": 237,
+          "false_hit_share_of_hits": 0.5096774193548387,
+          "false_hit_rate_on_non_duplicates": 0.14990512333965844,
+          "recall_on_duplicates": 0.24809575625680086
+        }
+      },
+      {
+        "threshold": 0.76,
+        "tune": {
+          "hits": 452,
+          "true_hits": 232,
+          "false_hits": 220,
+          "false_hit_share_of_hits": 0.48672566371681414,
+          "false_hit_rate_on_non_duplicates": 0.138801261829653,
+          "recall_on_duplicates": 0.253551912568306
+        },
+        "test": {
+          "hits": 438,
+          "true_hits": 210,
+          "false_hits": 228,
+          "false_hit_share_of_hits": 0.5205479452054794,
+          "false_hit_rate_on_non_duplicates": 0.1442125237191651,
+          "recall_on_duplicates": 0.22850924918389554
+        }
+      },
+      {
+        "threshold": 0.77,
+        "tune": {
+          "hits": 433,
+          "true_hits": 222,
+          "false_hits": 211,
+          "false_hit_share_of_hits": 0.48729792147806006,
+          "false_hit_rate_on_non_duplicates": 0.1331230283911672,
+          "recall_on_duplicates": 0.24262295081967214
+        },
+        "test": {
+          "hits": 409,
+          "true_hits": 198,
+          "false_hits": 211,
+          "false_hit_share_of_hits": 0.5158924205378973,
+          "false_hit_rate_on_non_duplicates": 0.13345983554712207,
+          "recall_on_duplicates": 0.21545157780195864
+        }
+      },
+      {
+        "threshold": 0.78,
+        "tune": {
+          "hits": 398,
+          "true_hits": 198,
+          "false_hits": 200,
+          "false_hit_share_of_hits": 0.5025125628140703,
+          "false_hit_rate_on_non_duplicates": 0.12618296529968454,
+          "recall_on_duplicates": 0.21639344262295082
+        },
+        "test": {
+          "hits": 382,
+          "true_hits": 182,
+          "false_hits": 200,
+          "false_hit_share_of_hits": 0.5235602094240838,
+          "false_hit_rate_on_non_duplicates": 0.1265022137887413,
+          "recall_on_duplicates": 0.19804134929270947
+        }
+      },
+      {
+        "threshold": 0.79,
+        "tune": {
+          "hits": 372,
+          "true_hits": 180,
+          "false_hits": 192,
+          "false_hit_share_of_hits": 0.5161290322580645,
+          "false_hit_rate_on_non_duplicates": 0.12113564668769716,
+          "recall_on_duplicates": 0.19672131147540983
+        },
+        "test": {
+          "hits": 365,
+          "true_hits": 172,
+          "false_hits": 193,
+          "false_hit_share_of_hits": 0.5287671232876713,
+          "false_hit_rate_on_non_duplicates": 0.12207463630613535,
+          "recall_on_duplicates": 0.18715995647442873
+        }
+      },
+      {
+        "threshold": 0.8,
+        "tune": {
+          "hits": 341,
+          "true_hits": 161,
+          "false_hits": 180,
+          "false_hit_share_of_hits": 0.5278592375366569,
+          "false_hit_rate_on_non_duplicates": 0.11356466876971609,
+          "recall_on_duplicates": 0.17595628415300546
+        },
+        "test": {
+          "hits": 340,
+          "true_hits": 158,
+          "false_hits": 182,
+          "false_hit_share_of_hits": 0.5352941176470588,
+          "false_hit_rate_on_non_duplicates": 0.11511701454775458,
+          "recall_on_duplicates": 0.1719260065288357
+        }
+      },
+      {
+        "threshold": 0.81,
+        "tune": {
+          "hits": 319,
+          "true_hits": 150,
+          "false_hits": 169,
+          "false_hit_share_of_hits": 0.5297805642633229,
+          "false_hit_rate_on_non_duplicates": 0.10662460567823344,
+          "recall_on_duplicates": 0.16393442622950818
+        },
+        "test": {
+          "hits": 309,
+          "true_hits": 141,
+          "false_hits": 168,
+          "false_hit_share_of_hits": 0.5436893203883495,
+          "false_hit_rate_on_non_duplicates": 0.1062618595825427,
+          "recall_on_duplicates": 0.15342763873775844
+        }
+      },
+      {
+        "threshold": 0.82,
+        "tune": {
+          "hits": 299,
+          "true_hits": 141,
+          "false_hits": 158,
+          "false_hit_share_of_hits": 0.5284280936454849,
+          "false_hit_rate_on_non_duplicates": 0.09968454258675079,
+          "recall_on_duplicates": 0.1540983606557377
+        },
+        "test": {
+          "hits": 282,
+          "true_hits": 127,
+          "false_hits": 155,
+          "false_hit_share_of_hits": 0.549645390070922,
+          "false_hit_rate_on_non_duplicates": 0.09803921568627451,
+          "recall_on_duplicates": 0.1381936887921654
+        }
+      },
+      {
+        "threshold": 0.83,
+        "tune": {
+          "hits": 274,
+          "true_hits": 127,
+          "false_hits": 147,
+          "false_hit_share_of_hits": 0.5364963503649635,
+          "false_hit_rate_on_non_duplicates": 0.09274447949526814,
+          "recall_on_duplicates": 0.13879781420765028
+        },
+        "test": {
+          "hits": 255,
+          "true_hits": 116,
+          "false_hits": 139,
+          "false_hit_share_of_hits": 0.5450980392156862,
+          "false_hit_rate_on_non_duplicates": 0.08791903858317521,
+          "recall_on_duplicates": 0.12622415669205658
+        }
+      },
+      {
+        "threshold": 0.84,
+        "tune": {
+          "hits": 253,
+          "true_hits": 113,
+          "false_hits": 140,
+          "false_hit_share_of_hits": 0.5533596837944664,
+          "false_hit_rate_on_non_duplicates": 0.08832807570977919,
+          "recall_on_duplicates": 0.12349726775956284
+        },
+        "test": {
+          "hits": 236,
+          "true_hits": 107,
+          "false_hits": 129,
+          "false_hit_share_of_hits": 0.5466101694915254,
+          "false_hit_rate_on_non_duplicates": 0.08159392789373814,
+          "recall_on_duplicates": 0.11643090315560392
+        }
+      },
+      {
+        "threshold": 0.85,
+        "tune": {
+          "hits": 230,
+          "true_hits": 101,
+          "false_hits": 129,
+          "false_hit_share_of_hits": 0.5608695652173913,
+          "false_hit_rate_on_non_duplicates": 0.08138801261829653,
+          "recall_on_duplicates": 0.11038251366120219
+        },
+        "test": {
+          "hits": 214,
+          "true_hits": 95,
+          "false_hits": 119,
+          "false_hit_share_of_hits": 0.5560747663551402,
+          "false_hit_rate_on_non_duplicates": 0.07526881720430108,
+          "recall_on_duplicates": 0.10337323177366703
+        }
+      },
+      {
+        "threshold": 0.86,
+        "tune": {
+          "hits": 208,
+          "true_hits": 88,
+          "false_hits": 120,
+          "false_hit_share_of_hits": 0.5769230769230769,
+          "false_hit_rate_on_non_duplicates": 0.07570977917981073,
+          "recall_on_duplicates": 0.09617486338797815
+        },
+        "test": {
+          "hits": 191,
+          "true_hits": 84,
+          "false_hits": 107,
+          "false_hit_share_of_hits": 0.5602094240837696,
+          "false_hit_rate_on_non_duplicates": 0.06767868437697659,
+          "recall_on_duplicates": 0.09140369967355821
+        }
+      },
+      {
+        "threshold": 0.87,
+        "tune": {
+          "hits": 198,
+          "true_hits": 84,
+          "false_hits": 114,
+          "false_hit_share_of_hits": 0.5757575757575758,
+          "false_hit_rate_on_non_duplicates": 0.07192429022082018,
+          "recall_on_duplicates": 0.09180327868852459
+        },
+        "test": {
+          "hits": 170,
+          "true_hits": 73,
+          "false_hits": 97,
+          "false_hit_share_of_hits": 0.5705882352941176,
+          "false_hit_rate_on_non_duplicates": 0.061353573687539534,
+          "recall_on_duplicates": 0.0794341675734494
+        }
+      },
+      {
+        "threshold": 0.88,
+        "tune": {
+          "hits": 181,
+          "true_hits": 76,
+          "false_hits": 105,
+          "false_hit_share_of_hits": 0.580110497237569,
+          "false_hit_rate_on_non_duplicates": 0.06624605678233439,
+          "recall_on_duplicates": 0.08306010928961749
+        },
+        "test": {
+          "hits": 151,
+          "true_hits": 66,
+          "false_hits": 85,
+          "false_hit_share_of_hits": 0.5629139072847682,
+          "false_hit_rate_on_non_duplicates": 0.053763440860215055,
+          "recall_on_duplicates": 0.07181719260065289
+        }
+      },
+      {
+        "threshold": 0.89,
+        "tune": {
+          "hits": 161,
+          "true_hits": 64,
+          "false_hits": 97,
+          "false_hit_share_of_hits": 0.6024844720496895,
+          "false_hit_rate_on_non_duplicates": 0.061198738170347,
+          "recall_on_duplicates": 0.06994535519125683
+        },
+        "test": {
+          "hits": 128,
+          "true_hits": 54,
+          "false_hits": 74,
+          "false_hit_share_of_hits": 0.578125,
+          "false_hit_rate_on_non_duplicates": 0.04680581910183428,
+          "recall_on_duplicates": 0.058759521218716
+        }
+      },
+      {
+        "threshold": 0.9,
+        "tune": {
+          "hits": 140,
+          "true_hits": 55,
+          "false_hits": 85,
+          "false_hit_share_of_hits": 0.6071428571428571,
+          "false_hit_rate_on_non_duplicates": 0.05362776025236593,
+          "recall_on_duplicates": 0.060109289617486336
+        },
+        "test": {
+          "hits": 104,
+          "true_hits": 43,
+          "false_hits": 61,
+          "false_hit_share_of_hits": 0.5865384615384616,
+          "false_hit_rate_on_non_duplicates": 0.038583175205566096,
+          "recall_on_duplicates": 0.046789989118607184
+        }
+      },
+      {
+        "threshold": 0.91,
+        "tune": {
+          "hits": 112,
+          "true_hits": 41,
+          "false_hits": 71,
+          "false_hit_share_of_hits": 0.6339285714285714,
+          "false_hit_rate_on_non_duplicates": 0.044794952681388014,
+          "recall_on_duplicates": 0.04480874316939891
+        },
+        "test": {
+          "hits": 85,
+          "true_hits": 34,
+          "false_hits": 51,
+          "false_hit_share_of_hits": 0.6,
+          "false_hit_rate_on_non_duplicates": 0.03225806451612903,
+          "recall_on_duplicates": 0.036996735582154515
+        }
+      },
+      {
+        "threshold": 0.92,
+        "tune": {
+          "hits": 87,
+          "true_hits": 34,
+          "false_hits": 53,
+          "false_hit_share_of_hits": 0.6091954022988506,
+          "false_hit_rate_on_non_duplicates": 0.033438485804416405,
+          "recall_on_duplicates": 0.03715846994535519
+        },
+        "test": {
+          "hits": 65,
+          "true_hits": 22,
+          "false_hits": 43,
+          "false_hit_share_of_hits": 0.6615384615384615,
+          "false_hit_rate_on_non_duplicates": 0.02719797596457938,
+          "recall_on_duplicates": 0.023939064200217627
+        }
+      },
+      {
+        "threshold": 0.93,
+        "tune": {
+          "hits": 66,
+          "true_hits": 25,
+          "false_hits": 41,
+          "false_hit_share_of_hits": 0.6212121212121212,
+          "false_hit_rate_on_non_duplicates": 0.025867507886435333,
+          "recall_on_duplicates": 0.0273224043715847
+        },
+        "test": {
+          "hits": 51,
+          "true_hits": 19,
+          "false_hits": 32,
+          "false_hit_share_of_hits": 0.6274509803921569,
+          "false_hit_rate_on_non_duplicates": 0.02024035420619861,
+          "recall_on_duplicates": 0.020674646354733407
+        }
+      },
+      {
+        "threshold": 0.94,
+        "tune": {
+          "hits": 43,
+          "true_hits": 17,
+          "false_hits": 26,
+          "false_hit_share_of_hits": 0.6046511627906976,
+          "false_hit_rate_on_non_duplicates": 0.016403785488958992,
+          "recall_on_duplicates": 0.018579234972677595
+        },
+        "test": {
+          "hits": 36,
+          "true_hits": 14,
+          "false_hits": 22,
+          "false_hit_share_of_hits": 0.6111111111111112,
+          "false_hit_rate_on_non_duplicates": 0.013915243516761544,
+          "recall_on_duplicates": 0.015233949945593036
+        }
+      },
+      {
+        "threshold": 0.95,
+        "tune": {
+          "hits": 24,
+          "true_hits": 9,
+          "false_hits": 15,
+          "false_hit_share_of_hits": 0.625,
+          "false_hit_rate_on_non_duplicates": 0.00946372239747634,
+          "recall_on_duplicates": 0.009836065573770493
+        },
+        "test": {
+          "hits": 14,
+          "true_hits": 8,
+          "false_hits": 6,
+          "false_hit_share_of_hits": 0.42857142857142855,
+          "false_hit_rate_on_non_duplicates": 0.003795066413662239,
+          "recall_on_duplicates": 0.008705114254624592
+        }
+      },
+      {
+        "threshold": 0.96,
+        "tune": {
+          "hits": 11,
+          "true_hits": 5,
+          "false_hits": 6,
+          "false_hit_share_of_hits": 0.5454545454545454,
+          "false_hit_rate_on_non_duplicates": 0.0037854889589905363,
+          "recall_on_duplicates": 0.00546448087431694
+        },
+        "test": {
+          "hits": 6,
+          "true_hits": 3,
+          "false_hits": 3,
+          "false_hit_share_of_hits": 0.5,
+          "false_hit_rate_on_non_duplicates": 0.0018975332068311196,
+          "recall_on_duplicates": 0.003264417845484222
+        }
+      },
+      {
+        "threshold": 0.97,
+        "tune": {
+          "hits": 2,
+          "true_hits": 1,
+          "false_hits": 1,
+          "false_hit_share_of_hits": 0.5,
+          "false_hit_rate_on_non_duplicates": 0.0006309148264984228,
+          "recall_on_duplicates": 0.001092896174863388
+        },
+        "test": {
+          "hits": 2,
+          "true_hits": 1,
+          "false_hits": 1,
+          "false_hit_share_of_hits": 0.5,
+          "false_hit_rate_on_non_duplicates": 0.0006325110689437065,
+          "recall_on_duplicates": 0.001088139281828074
+        }
+      },
+      {
+        "threshold": 0.98,
+        "tune": {
+          "hits": 1,
+          "true_hits": 0,
+          "false_hits": 1,
+          "false_hit_share_of_hits": 1.0,
+          "false_hit_rate_on_non_duplicates": 0.0006309148264984228,
+          "recall_on_duplicates": 0.0
+        },
+        "test": {
+          "hits": 0,
+          "true_hits": 0,
+          "false_hits": 0,
+          "false_hit_share_of_hits": null,
+          "false_hit_rate_on_non_duplicates": 0.0,
+          "recall_on_duplicates": 0.0
+        }
+      },
+      {
+        "threshold": 0.99,
+        "tune": {
+          "hits": 0,
+          "true_hits": 0,
+          "false_hits": 0,
+          "false_hit_share_of_hits": null,
+          "false_hit_rate_on_non_duplicates": 0.0,
+          "recall_on_duplicates": 0.0
+        },
+        "test": {
+          "hits": 0,
+          "true_hits": 0,
+          "false_hits": 0,
+          "false_hit_share_of_hits": null,
+          "false_hit_rate_on_non_duplicates": 0.0,
+          "recall_on_duplicates": 0.0
+        }
+      },
+      {
+        "threshold": 1.0,
+        "tune": {
+          "hits": 0,
+          "true_hits": 0,
+          "false_hits": 0,
+          "false_hit_share_of_hits": null,
+          "false_hit_rate_on_non_duplicates": 0.0,
+          "recall_on_duplicates": 0.0
+        },
+        "test": {
+          "hits": 0,
+          "true_hits": 0,
+          "false_hits": 0,
+          "false_hit_share_of_hits": null,
+          "false_hit_rate_on_non_duplicates": 0.0,
+          "recall_on_duplicates": 0.0
+        }
+      }
+    ]
+  }
+}

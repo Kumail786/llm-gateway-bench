@@ -48,6 +48,12 @@ PRICES = {  # USD per million tokens, read 2026-12-24 from platform.claude.com/d
 }
 
 
+def _jsonl(path: Path) -> list[dict]:
+    # Not str.splitlines(): it also splits on U+2028 and friends inside JSON strings.
+    with open(path, encoding="utf-8") as f:
+        return [json.loads(x) for x in f if x.strip()]
+
+
 def sha256(path: Path) -> str:
     h = hashlib.sha256()
     with open(path, "rb") as f:
@@ -87,7 +93,7 @@ def prepare(a) -> None:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
     rng = random.Random(SEED)
     sub_idx = sorted(rng.sample(range(len(rows)), 10_000))
-    sub = DERIVED / "wildchat_s0_sub10k_seed%d.jsonl" % SEED
+    sub = DERIVED / f"wildchat_s0_sub10k_seed{SEED}.jsonl"
     with open(sub, "w") as f:
         for k in sub_idx:
             f.write(json.dumps(rows[k], ensure_ascii=False) + "\n")
@@ -133,7 +139,7 @@ def qqp(a) -> None:
         emb = HashingEmbedder() if emb_name == "hashing" else FastEmbedEmbedder(emb_name, threads=a.threads)
         res = {}
         for split in ("tune", "test"):
-            pairs = [json.loads(x) for x in (DERIVED / f"qqp_{split}.jsonl").read_text().splitlines()]
+            pairs = _jsonl(DERIVED / f"qqp_{split}.jsonl")
             t0 = time.time()
             v1 = emb.embed([p["question1"] for p in pairs])
             v2 = emb.embed([p["question2"] for p in pairs])
@@ -155,13 +161,18 @@ def qqp(a) -> None:
                     "recall_on_duplicates": tp / int((y == 1).sum()),
                 }
             sweep.append(row)
-        # Pick on the tune split only: lowest threshold whose false-hit share of hits <= 5%.
-        chosen = next((r for r in sweep if r["tune"]["false_hit_share_of_hits"] is not None
-                       and r["tune"]["false_hit_share_of_hits"] <= a.max_false_share), sweep[-1])
+        # Pick on the tune split only. Two rules are reported; the replay uses the FPR rule.
+        share_ok = [r for r in sweep if r["tune"]["false_hit_share_of_hits"] is not None
+                    and r["tune"]["false_hit_share_of_hits"] <= a.max_false_share]
+        chosen = next((r for r in sweep
+                       if r["tune"]["false_hit_rate_on_non_duplicates"] <= a.max_fpr), sweep[-1])
         out[emb_name] = {"embedder": getattr(emb, "name", emb_name),
                          "embed_seconds": {k: v["embed_s"] for k, v in res.items()},
-                         "selection_rule": f"lowest threshold with tune false-hit share <= "
-                                           f"{a.max_false_share}",
+                         "selection_rule": f"lowest threshold with tune false-hit rate on "
+                                           f"non-duplicates <= {a.max_fpr}",
+                         "thresholds_meeting_false_share_rule": {
+                             "rule": f"tune false-hit share of hits <= {a.max_false_share}",
+                             "thresholds": [r["threshold"] for r in share_ok]},
                          "chosen_threshold": chosen["threshold"], "chosen_row": chosen,
                          "sweep": sweep}
         print(emb_name, json.dumps(chosen))
@@ -178,7 +189,7 @@ def run(a) -> None:
     raise_fd_limit()
     src = DERIVED / ("wildchat_s0_replay.jsonl" if a.replay == "full"
                      else f"wildchat_s0_sub10k_seed{SEED}.jsonl")
-    rows = [json.loads(x) for x in src.read_text().splitlines()]
+    rows = _jsonl(src)
     if a.limit:
         rows = rows[: a.limit]
     name = f"replay-{a.replay}-{'semantic' if a.semantic else 'exact'}"
@@ -280,8 +291,8 @@ def cost(a) -> None:
     for summ in sorted(run_dir.glob("replay-*.summary.json")):
         s = json.loads(summ.read_text())
         src = DERIVED / s["source"]
-        rows = [json.loads(x) for x in src.read_text().splitlines()]
-        recs = [json.loads(x) for x in (run_dir / (s["name"] + ".jsonl")).read_text().splitlines()]
+        rows = _jsonl(src)
+        recs = _jsonl(run_dir / (s["name"] + ".jsonl"))
         res = {}
         for model, (pin, pout) in PRICES.items():
             costs = np.array([(r["prompt_tokens"] * pin + r["response_tokens"] * pout) / 1e6
@@ -304,6 +315,7 @@ def add_parsers(sub) -> None:
                    default="sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2,hashing")
     q.add_argument("--threads", type=int, default=2)
     q.add_argument("--max-false-share", type=float, default=0.05)
+    q.add_argument("--max-fpr", type=float, default=0.01)
     r = sub.add_parser("c-run")
     r.add_argument("--replay", choices=["full", "sub10k"], default="full")
     r.add_argument("--semantic", action="store_true")

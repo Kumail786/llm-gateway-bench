@@ -153,7 +153,7 @@ async def run_proc(proc_idx: int, args, start_at: float, out_path: str) -> None:
 async def _run(proc_idx: int, args, start_at: float, out_path: str) -> None:
     prompts = None
     if args.prompt_file:
-        prompts = [orjson.loads(x)["prompt"] for x in Path(args.prompt_file).read_text().splitlines()
+        prompts = [orjson.loads(x)["prompt"] for x in Path(args.prompt_file).read_text().split("\n")
                    if x.strip()]
     conn = aiohttp.TCPConnector(limit=0, force_close=False, keepalive_timeout=60)
     timeout = aiohttp.ClientTimeout(total=None, sock_connect=30, sock_read=None)

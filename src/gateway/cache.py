@@ -5,9 +5,11 @@ messages, temperature, max_tokens, tools). Byte-identical prompts hit.
 
 Semantic cache: embeds the last user message and looks for a stored prompt
 with cosine similarity >= threshold, inside a partition made of everything
-else (logical model, system prompt, earlier turns, max_tokens). Only prompts up
-to `semantic_max_prompt_chars` are embedded, because embedders truncate input
-and two long prompts with the same opening would otherwise look identical.
+else (logical model, system prompt, earlier turns, max_tokens). A prompt is
+embedded only if the embedder sees all of it: the MiniLM model truncates at 128
+tokens, and two long prompts with the same opening would otherwise look
+identical. A cheap character limit (`semantic_max_prompt_chars`) runs first.
+An earlier version only had the character limit (1,000); see docs/STUDY.md.
 
 Both caches are in-process (one worker). Entries expire after `ttl_s` and the
 oldest are dropped past `max_entries`.
@@ -96,6 +98,9 @@ class HashingEmbedder:
     def __init__(self, dim: int = 512) -> None:
         self.dim = dim
 
+    def fits(self, text: str) -> bool:
+        return True  # no truncation
+
     def embed(self, texts: list[str]) -> np.ndarray:
         out = np.zeros((len(texts), self.dim), dtype=np.float32)
         for i, t in enumerate(texts):
@@ -116,6 +121,21 @@ class FastEmbedEmbedder:
         self.name = model
         self._m = TextEmbedding(model_name=model, threads=threads)
         self._lock = threading.Lock()
+        self._tok = None
+        self.max_tokens = None
+        try:  # fastembed internals; if they change we fall back to the char limit only
+            self._tok = self._m.model.tokenizer
+            self.max_tokens = self._tok.truncation["max_length"]
+        except Exception:  # noqa: BLE001
+            log.warning("cannot read embedder tokenizer; semantic cache relies on the char limit")
+
+    def fits(self, text: str) -> bool:
+        """True if the text is not truncated by the embedder (128 tokens for MiniLM)."""
+        if self._tok is None:
+            return True
+        with self._lock:
+            n = len(self._tok.encode(text).ids)
+        return n < self.max_tokens
 
     def embed(self, texts: list[str]) -> np.ndarray:
         with self._lock:
@@ -163,6 +183,13 @@ class SemanticCache:
         self._count = 0
 
     def embed(self, text: str) -> np.ndarray:
+        return self.embedder.embed([text])[0]
+
+    def embed_if_fits(self, text: str) -> np.ndarray | None:
+        """Embed only text the embedder sees in full. A truncated prompt could match
+        another prompt that shares its opening but asks something else."""
+        if not self.embedder.fits(text):
+            return None
         return self.embedder.embed([text])[0]
 
     def lookup(self, partition: str, vec: np.ndarray) -> SemanticHit | None:

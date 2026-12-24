@@ -1,0 +1,78 @@
+{
+  "wildchat": {
+    "dataset": "allenai/WildChat-1M",
+    "revision": "f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+    "file": "data/train-00000-of-00014.parquet",
+    "local": "wildchat-1m-train-00000-of-00014.parquet",
+    "license": "ODC-BY 1.0 (dataset card on Hugging Face)",
+    "url": "https://huggingface.co/datasets/allenai/WildChat-1M",
+    "sha256": "26f20268b34238aa38fe898eed618232c1f6be52371ea398e1bbd983f15c1882",
+    "conversations_in_file": 59855,
+    "replay_rows": 59385,
+    "time_range": [
+      "2023-04-09T00:02:53+00:00",
+      "2023-05-04T07:49:52+00:00"
+    ],
+    "distinct_prompts": 51651,
+    "rows_whose_prompt_appeared_before": 7734,
+    "subsample": {
+      "n": 10000,
+      "seed": 20261224,
+      "method": "random.Random(seed).sample over row positions, replayed in timestamp order"
+    },
+    "first_turn_only": true,
+    "tokenizer_for_cost": "tiktoken o200k_base (approximation, not Claude's tokenizer)"
+  },
+  "qqp": {
+    "dataset": "nyu-mll/glue (config qqp, split validation)",
+    "revision": "bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c",
+    "file": "qqp/validation-00000-of-00001.parquet",
+    "local": "glue-qqp-validation.parquet",
+    "license": "Quora Question Pairs: released by Quora for non-commercial use, subject to Quora's Terms of Service (GLUE card defers to the original licence)",
+    "url": "https://huggingface.co/datasets/nyu-mll/glue",
+    "sha256": "efd86a539c412d74874ee451573d7bd142f56c47fe36de033b9f367d8bb0fa71",
+    "pairs_in_split": 40430,
+    "sample": {
+      "n": 5000,
+      "seed": 20261224,
+      "tune": 2500,
+      "test": 2500
+    },
+    "duplicate_share_tune": 0.366,
+    "duplicate_share_test": 0.3676
+  },
+  "lang_counts_top": [
+    [
+      "English",
+      29548
+    ],
+    [
+      "Chinese",
+      15180
+    ],
+    [
+      "Russian",
+      5632
+    ],
+    [
+      "French",
+      1491
+    ],
+    [
+      "Portuguese",
+      1197
+    ],
+    [
+      "Spanish",
+      1073
+    ],
+    [
+      "German",
+      849
+    ],
+    [
+      "Italian",
+      634
+    ]
+  ]
+}

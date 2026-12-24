@@ -82,8 +82,7 @@ class CacheConfig(BaseModel):
     exact_enabled: bool = True
     semantic_enabled: bool = False
     semantic_threshold: float = 0.92
-    # Semantic lookups only for short prompts: embedders truncate, so two long
-    # prompts that share a prefix would look identical.
+    # Cheap pre-filter before the token check in SemanticCache.embed_if_fits().
     semantic_max_prompt_chars: int = 1000
     embedder: Literal["auto", "fastembed", "hashing"] = "auto"
     embedding_model: str = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"

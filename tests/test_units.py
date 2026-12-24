@@ -226,3 +226,13 @@ def test_hashing_embedder_is_normalised():
     v = HashingEmbedder().embed(["abc def", ""])
     assert np.isclose(np.linalg.norm(v[0]), 1.0)
     assert np.linalg.norm(v[1]) == 0.0
+
+
+def test_semantic_cache_skips_prompts_the_embedder_would_truncate():
+    class Short(HashingEmbedder):
+        def fits(self, text):
+            return len(text) < 20
+
+    sc = SemanticCache(Short(), threshold=0.5, ttl_s=3600, max_entries=10)
+    assert sc.embed_if_fits("short prompt") is not None
+    assert sc.embed_if_fits("a much longer prompt that would be cut") is None

@@ -306,11 +306,13 @@ class Gateway:
                 if entry is None and self.semantic is not None:
                     text = req.last_user_text()
                     if 0 < len(text) <= cfg.cache.semantic_max_prompt_chars:
-                        part = semantic_partition(logical, req)
-                        sem_vec = await asyncio.to_thread(self.semantic.embed, text)
-                        hit = self.semantic.lookup(part, sem_vec)
-                        if hit is not None:
-                            entry, sim, cache_state = hit.entry, hit.similarity, "hit-semantic"
+                        sem_vec = await asyncio.to_thread(self.semantic.embed_if_fits, text)
+                        if sem_vec is not None:
+                            part = semantic_partition(logical, req)
+                            hit = self.semantic.lookup(part, sem_vec)
+                            if hit is not None:
+                                entry, sim = hit.entry, hit.similarity
+                                cache_state = "hit-semantic"
             span.set_attribute("gateway.cache", cache_state)
             self.tel.cache_lookups.add(1, {"gateway.cache": cache_state})
             if entry is not None:
