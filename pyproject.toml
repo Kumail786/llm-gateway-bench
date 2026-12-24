@@ -1,0 +1,57 @@
+[project]
+name = "llm-gateway-bench"
+version = "0.1.0"
+description = "A streaming LLM gateway with a reproducible load and failure study"
+readme = "README.md"
+license = "Apache-2.0"
+authors = [{ name = "Kumail Raza" }]
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "aiohttp>=3.10",
+  "orjson>=3.10",
+  "pydantic>=2.7",
+  "pyyaml>=6",
+  "numpy>=1.26",
+  "opentelemetry-api>=1.27",
+  "opentelemetry-sdk>=1.27",
+  "opentelemetry-exporter-otlp-proto-http>=1.27",
+]
+
+[project.optional-dependencies]
+semantic = ["fastembed>=0.4"]
+bench = ["psutil>=5.9", "pyarrow>=15", "tiktoken>=0.7"]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "ruff>=0.6", "httpx>=0.27"]
+
+[project.scripts]
+llm-gateway = "gateway.__main__:main"
+mockllm = "mockllm.server:main"
+loadgen = "bench.loadgen:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gateway", "src/mockllm", "src/bench"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC", "SIM"]
+ignore = ["B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/bench/*" = ["ASYNC230", "ASYNC240"]
+"src/mockllm/server.py" = ["E501"]
+"scripts/*" = ["ASYNC230", "ASYNC240"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["src"]
