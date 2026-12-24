@@ -268,7 +268,8 @@ async def _replay(rows: list[dict], concurrency: int) -> list[dict]:
                 await r.read()
                 out[i] = {"i": i, "status": r.status,
                           "cache": r.headers.get("x-gateway-cache", "none"),
-                          "similarity": r.headers.get("x-gateway-cache-similarity")}
+                          "similarity": r.headers.get("x-gateway-cache-similarity"),
+                          "matched": r.headers.get("x-gateway-cache-matched")}
 
     async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=300)) as s:
         await asyncio.gather(*[worker(s) for _ in range(concurrency)])

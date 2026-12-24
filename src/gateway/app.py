@@ -292,7 +292,7 @@ class Gateway:
             # ---------------------------------------------------------- cache
             cacheable = (cfg.cache.exact_enabled or self.semantic is not None) and \
                 ctx.tenant_cfg.cache_enabled and not req.tools
-            ekey = sem_vec = part = None
+            ekey = sem_vec = part = matched_key = None
             entry: CacheEntry | None = None
             cache_state = "bypass"
             sim = None
@@ -313,6 +313,8 @@ class Gateway:
                             if hit is not None:
                                 entry, sim = hit.entry, hit.similarity
                                 cache_state = "hit-semantic"
+                                matched_key = hashlib.sha256(
+                                    hit.matched_text.encode()).hexdigest()[:16]
             span.set_attribute("gateway.cache", cache_state)
             self.tel.cache_lookups.add(1, {"gateway.cache": cache_state})
             if entry is not None:
@@ -324,6 +326,8 @@ class Gateway:
                         "x-gateway-upstream-model": entry.upstream_model, "x-gateway-attempts": "0"}
                 if sim is not None:
                     meta["x-gateway-cache-similarity"] = f"{sim:.4f}"
+                    # Hash of the stored prompt that matched, so hits can be audited offline.
+                    meta["x-gateway-cache-matched"] = matched_key or ""
                 yield meta
                 n = cfg.cache.replay_chunk_chars
                 for i in range(0, len(entry.text), n):
