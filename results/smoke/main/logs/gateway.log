@@ -1,0 +1,2152 @@
+{
+    "name": "chat haiku",
+    "context": {
+        "trace_id": "0xc5a3e6e890484bd1d09c6348196929f7",
+        "span_id": "0x5831c33f0f469920",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.CLIENT",
+    "parent_id": null,
+    "start_time": "2026-12-24T18:07:44.575027Z",
+    "end_time": "2026-12-24T18:07:47.809149Z",
+    "status": {
+        "status_code": "UNSET"
+    },
+    "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "claude-cli",
+        "gen_ai.system": "claude-cli",
+        "gen_ai.request.model": "haiku",
+        "server.address": "claude-cli",
+        "server.port": 0,
+        "gen_ai.response.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 69154,
+        "gen_ai.usage.output_tokens": 12,
+        "gen_ai.response.finish_reasons": [
+            "stop"
+        ],
+        "gateway.cost_usd": 0.0069214
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.2",
+            "service.instance.id": "b7a89c8e-8b94-4696-bc4d-af4d5b659cb3",
+            "service.name": "llm-gateway"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "name": "chat claude-haiku-real",
+    "context": {
+        "trace_id": "0x234bf7207ee1e3fb85be3287fb9350e6",
+        "span_id": "0x06cf142cd6e92ede",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.SERVER",
+    "parent_id": null,
+    "start_time": "2026-12-24T18:07:44.574315Z",
+    "end_time": "2026-12-24T18:07:47.809225Z",
+    "status": {
+        "status_code": "UNSET"
+    },
+    "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.request.model": "claude-haiku-real",
+        "gen_ai.request.max_tokens": 200,
+        "gateway.logical_model": "claude-haiku-real",
+        "gateway.route_reason": "explicit",
+        "gateway.tenant": "default",
+        "gateway.api": "openai",
+        "gateway.request_id": "ffd7eb7e3788497abbdb8c0581770e20",
+        "gateway.cache": "bypass",
+        "gateway.attempts": 1,
+        "gen_ai.response.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 69154,
+        "gen_ai.usage.output_tokens": 12,
+        "gen_ai.response.finish_reasons": [
+            "stop"
+        ],
+        "gateway.cost_usd": 0.0069214
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.2",
+            "service.instance.id": "b7a89c8e-8b94-4696-bc4d-af4d5b659cb3",
+            "service.name": "llm-gateway"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "resource_metrics": [
+        {
+            "resource": {
+                "attributes": {
+                    "telemetry.sdk.language": "python",
+                    "telemetry.sdk.name": "opentelemetry",
+                    "telemetry.sdk.version": "1.46.2",
+                    "service.instance.id": "b7a89c8e-8b94-4696-bc4d-af4d5b659cb3",
+                    "service.name": "llm-gateway"
+                },
+                "schema_url": ""
+            },
+            "scope_metrics": [
+                {
+                    "scope": {
+                        "name": "gateway",
+                        "version": null,
+                        "schema_url": "",
+                        "attributes": null
+                    },
+                    "metrics": [
+                        {
+                            "name": "gateway.cache.lookups",
+                            "description": "",
+                            "unit": "{lookup}",
+                            "data": {
+                                "data_points": [
+                                    {
+                                        "attributes": {
+                                            "gateway.cache": "bypass"
+                                        },
+                                        "start_time_unix_nano": 1798135664574393000,
+                                        "time_unix_nano": 1798135674501501000,
+                                        "value": 3,
+                                        "exemplars": []
+                                    }
+                                ],
+                                "aggregation_temporality": 2,
+                                "is_monotonic": true
+                            }
+                        },
+                        {
+                            "name": "gateway.upstream.attempts",
+                            "description": "",
+                            "unit": "{attempt}",
+                            "data": {
+                                "data_points": [
+                                    {
+                                        "attributes": {
+                                            "gen_ai.provider.name": "claude-cli",
+                                            "gateway.outcome": "ok"
+                                        },
+                                        "start_time_unix_nano": 1798135667711952000,
+                                        "time_unix_nano": 1798135674501501000,
+                                        "value": 2,
+                                        "exemplars": []
+                                    }
+                                ],
+                                "aggregation_temporality": 2,
+                                "is_monotonic": true
+                            }
+                        },
+                        {
+                            "name": "gateway.time_to_first_token",
+                            "description": "Gateway request start to first token sent to the client",
+                            "unit": "s",
+                            "data": {
+                                "data_points": [
+                                    {
+                                        "attributes": {
+                                            "gateway.cache": "bypass"
+                                        },
+                                        "start_time_unix_nano": 1798135667727638000,
+                                        "time_unix_nano": 1798135674501501000,
+                                        "count": 2,
+                                        "sum": 6.698259708995465,
+                                        "bucket_counts": [
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            2,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ],
+                                        "explicit_bounds": [
+                                            0.01,
+                                            0.02,
+                                            0.04,
+                                            0.08,
+                                            0.16,
+                                            0.32,
+                                            0.64,
+                                            1.28,
+                                            2.56,
+                                            5.12,
+                                            10.24,
+                                            20.48,
+                                            40.96,
+                                            81.92
+                                        ],
+                                        "min": 3.153329749999102,
+                                        "max": 3.544929958996363,
+                                        "exemplars": []
+                                    }
+                                ],
+                                "aggregation_temporality": 2
+                            }
+                        },
+                        {
+                            "name": "gen_ai.client.operation.duration",
+                            "description": "GenAI operation duration",
+                            "unit": "s",
+                            "data": {
+                                "data_points": [
+                                    {
+                                        "attributes": {
+                                            "gen_ai.operation.name": "chat",
+                                            "gen_ai.provider.name": "claude-cli",
+                                            "gen_ai.request.model": "haiku"
+                                        },
+                                        "start_time_unix_nano": 1798135667809017000,
+                                        "time_unix_nano": 1798135674501501000,
+                                        "count": 2,
+                                        "sum": 6.817441456951201,
+                                        "bucket_counts": [
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            2,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ],
+                                        "explicit_bounds": [
+                                            0.01,
+                                            0.02,
+                                            0.04,
+                                            0.08,
+                                            0.16,
+                                            0.32,
+                                            0.64,
+                                            1.28,
+                                            2.56,
+                                            5.12,
+                                            10.24,
+                                            20.48,
+                                            40.96,
+                                            81.92
+                                        ],
+                                        "min": 3.23453191597946,
+                                        "max": 3.582909540971741,
+                                        "exemplars": []
+                                    }
+                                ],
+                                "aggregation_temporality": 2
+                            }
+                        },
+                        {
+                            "name": "gen_ai.client.token.usage",
+                            "description": "Measures number of input and output tokens used",
+                            "unit": "{token}",
+                            "data": {
+                                "data_points": [
+                                    {
+                                        "attributes": {
+                                            "gen_ai.operation.name": "chat",
+                                            "gen_ai.provider.name": "claude-cli",
+                                            "gen_ai.request.model": "haiku",
+                                            "gen_ai.token.type": "input"
+                                        },
+                                        "start_time_unix_nano": 1798135667809086000,
+                                        "time_unix_nano": 1798135674501501000,
+                                        "count": 2,
+                                        "sum": 138314,
+                                        "bucket_counts": [
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            2,
+                                            0,
+                                            0
+                                        ],
+                                        "explicit_bounds": [
+                                            1,
+                                            4,
+                                            16,
+                                            64,
+                                            256,
+                                            1024,
+                                            4096,
+                                            16384,
+                                            65536,
+                                            262144,
+                                            1048576
+                                        ],
+                                        "min": 69154,
+                                        "max": 69160,
+                                        "exemplars": []
+                                    },
+                                    {
+                                        "attributes": {
+                                            "gen_ai.operation.name": "chat",
+                                            "gen_ai.provider.name": "claude-cli",
+                                            "gen_ai.request.model": "haiku",
+                                            "gen_ai.token.type": "output"
+                                        },
+                                        "start_time_unix_nano": 1798135667809102000,
+                                        "time_unix_nano": 1798135674501501000,
+                                        "count": 2,
+                                        "sum": 82,
+                                        "bucket_counts": [
+                                            0,
+                                            0,
+                                            1,
+                                            0,
+                                            1,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ],
+                                        "explicit_bounds": [
+                                            1,
+                                            4,
+                                            16,
+                                            64,
+                                            256,
+                                            1024,
+                                            4096,
+                                            16384,
+                                            65536,
+                                            262144,
+                                            1048576
+                                        ],
+                                        "min": 12,
+                                        "max": 70,
+                                        "exemplars": []
+                                    }
+                                ],
+                                "aggregation_temporality": 2
+                            }
+                        },
+                        {
+                            "name": "gateway.cost",
+                            "description": "",
+                            "unit": "USD",
+                            "data": {
+                                "data_points": [
+                                    {
+                                        "attributes": {
+                                            "gateway.tenant": "default"
+                                        },
+                                        "start_time_unix_nano": 1798135667809123000,
+                                        "time_unix_nano": 1798135674501501000,
+                                        "value": 0.0138724,
+                                        "exemplars": []
+                                    }
+                                ],
+                                "aggregation_temporality": 2,
+                                "is_monotonic": true
+                            }
+                        },
+                        {
+                            "name": "gateway.requests",
+                            "description": "",
+                            "unit": "{request}",
+                            "data": {
+                                "data_points": [
+                                    {
+                                        "attributes": {
+                                            "gateway.tenant": "default",
+                                            "gateway.cache": "bypass"
+                                        },
+                                        "start_time_unix_nano": 1798135667809221000,
+                                        "time_unix_nano": 1798135674501501000,
+                                        "value": 2,
+                                        "exemplars": []
+                                    }
+                                ],
+                                "aggregation_temporality": 2,
+                                "is_monotonic": true
+                            }
+                        }
+                    ],
+                    "schema_url": ""
+                }
+            ],
+            "schema_url": ""
+        }
+    ]
+}
+{
+    "name": "chat haiku",
+    "context": {
+        "trace_id": "0x8b486b6bdc2770b182acbc82ed3e0535",
+        "span_id": "0x68e30c1a76bd80fd",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.CLIENT",
+    "parent_id": null,
+    "start_time": "2026-12-24T18:07:47.810376Z",
+    "end_time": "2026-12-24T18:07:51.393357Z",
+    "status": {
+        "status_code": "UNSET"
+    },
+    "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "claude-cli",
+        "gen_ai.system": "claude-cli",
+        "gen_ai.request.model": "haiku",
+        "server.address": "claude-cli",
+        "server.port": 0,
+        "gen_ai.response.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 69160,
+        "gen_ai.usage.output_tokens": 70,
+        "gen_ai.response.finish_reasons": [
+            "stop"
+        ],
+        "gateway.cost_usd": 0.006951
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.2",
+            "service.instance.id": "b7a89c8e-8b94-4696-bc4d-af4d5b659cb3",
+            "service.name": "llm-gateway"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "name": "chat claude-haiku-real",
+    "context": {
+        "trace_id": "0x4233c2f0e46d2404b45f6661419f7609",
+        "span_id": "0x170425fe0c02c20a",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.SERVER",
+    "parent_id": null,
+    "start_time": "2026-12-24T18:07:47.810195Z",
+    "end_time": "2026-12-24T18:07:51.393471Z",
+    "status": {
+        "status_code": "UNSET"
+    },
+    "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.request.model": "claude-haiku-real",
+        "gen_ai.request.max_tokens": 200,
+        "gateway.logical_model": "claude-haiku-real",
+        "gateway.route_reason": "explicit",
+        "gateway.tenant": "default",
+        "gateway.api": "anthropic",
+        "gateway.request_id": "9a17233c6c5c4fd3a766640e1ee1e0e2",
+        "gateway.cache": "bypass",
+        "gateway.attempts": 1,
+        "gen_ai.response.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 69160,
+        "gen_ai.usage.output_tokens": 70,
+        "gen_ai.response.finish_reasons": [
+            "stop"
+        ],
+        "gateway.cost_usd": 0.006951
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.2",
+            "service.instance.id": "b7a89c8e-8b94-4696-bc4d-af4d5b659cb3",
+            "service.name": "llm-gateway"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "name": "chat haiku",
+    "context": {
+        "trace_id": "0xcf5165dae8ec38cf4786060fb4f51e63",
+        "span_id": "0x7c07cec8eae69116",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.CLIENT",
+    "parent_id": null,
+    "start_time": "2026-12-24T18:07:51.395119Z",
+    "end_time": "2026-12-24T18:07:54.868895Z",
+    "status": {
+        "status_code": "UNSET"
+    },
+    "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "claude-cli",
+        "gen_ai.system": "claude-cli",
+        "gen_ai.request.model": "haiku",
+        "server.address": "claude-cli",
+        "server.port": 0,
+        "gen_ai.response.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 69160,
+        "gen_ai.usage.output_tokens": 19,
+        "gen_ai.response.finish_reasons": [
+            "stop"
+        ],
+        "gateway.cost_usd": 0.0069255
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.2",
+            "service.instance.id": "b7a89c8e-8b94-4696-bc4d-af4d5b659cb3",
+            "service.name": "llm-gateway"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "name": "chat claude-haiku-real",
+    "context": {
+        "trace_id": "0xe6cf186d0a5de3d709dd704a7ef724c4",
+        "span_id": "0xb147d502bbba8c3d",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.SERVER",
+    "parent_id": null,
+    "start_time": "2026-12-24T18:07:51.394989Z",
+    "end_time": "2026-12-24T18:07:54.868977Z",
+    "status": {
+        "status_code": "UNSET"
+    },
+    "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.request.model": "claude-haiku-real",
+        "gen_ai.request.max_tokens": 200,
+        "gateway.logical_model": "claude-haiku-real",
+        "gateway.route_reason": "explicit",
+        "gateway.tenant": "default",
+        "gateway.api": "openai",
+        "gateway.request_id": "81020e50a17a47488fa893d08ad3ef9b",
+        "gateway.cache": "bypass",
+        "gateway.attempts": 1,
+        "gen_ai.response.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 69160,
+        "gen_ai.usage.output_tokens": 19,
+        "gen_ai.response.finish_reasons": [
+            "stop"
+        ],
+        "gateway.cost_usd": 0.0069255
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.2",
+            "service.instance.id": "b7a89c8e-8b94-4696-bc4d-af4d5b659cb3",
+            "service.name": "llm-gateway"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "name": "chat haiku",
+    "context": {
+        "trace_id": "0xbfb4b45e3e1bf85a6cb454ede03f66a7",
+        "span_id": "0x3ccc40b1906c9927",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.CLIENT",
+    "parent_id": null,
+    "start_time": "2026-12-24T18:07:54.869776Z",
+    "end_time": "2026-12-24T18:07:58.541114Z",
+    "status": {
+        "status_code": "UNSET"
+    },
+    "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "claude-cli",
+        "gen_ai.system": "claude-cli",
+        "gen_ai.request.model": "haiku",
+        "server.address": "claude-cli",
+        "server.port": 0,
+        "gen_ai.response.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 69162,
+        "gen_ai.usage.output_tokens": 99,
+        "gen_ai.response.finish_reasons": [
+            "stop"
+        ],
+        "gateway.cost_usd": 0.006965700000000001
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.2",
+            "service.instance.id": "b7a89c8e-8b94-4696-bc4d-af4d5b659cb3",
+            "service.name": "llm-gateway"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "name": "chat claude-haiku-real",
+    "context": {
+        "trace_id": "0xd493ff67f0c51e572952f252b40367b4",
+        "span_id": "0x64a38fa1ecc860cc",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.SERVER",
+    "parent_id": null,
+    "start_time": "2026-12-24T18:07:54.869676Z",
+    "end_time": "2026-12-24T18:07:58.541162Z",
+    "status": {
+        "status_code": "UNSET"
+    },
+    "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.request.model": "claude-haiku-real",
+        "gen_ai.request.max_tokens": 200,
+        "gateway.logical_model": "claude-haiku-real",
+        "gateway.route_reason": "explicit",
+        "gateway.tenant": "default",
+        "gateway.api": "anthropic",
+        "gateway.request_id": "249157c74fee44dd9c9192cc7e73307b",
+        "gateway.cache": "bypass",
+        "gateway.attempts": 1,
+        "gen_ai.response.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 69162,
+        "gen_ai.usage.output_tokens": 99,
+        "gen_ai.response.finish_reasons": [
+            "stop"
+        ],
+        "gateway.cost_usd": 0.006965700000000001
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.2",
+            "service.instance.id": "b7a89c8e-8b94-4696-bc4d-af4d5b659cb3",
+            "service.name": "llm-gateway"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "resource_metrics": [
+        {
+            "resource": {
+                "attributes": {
+                    "telemetry.sdk.language": "python",
+                    "telemetry.sdk.name": "opentelemetry",
+                    "telemetry.sdk.version": "1.46.2",
+                    "service.instance.id": "b7a89c8e-8b94-4696-bc4d-af4d5b659cb3",
+                    "service.name": "llm-gateway"
+                },
+                "schema_url": ""
+            },
+            "scope_metrics": [
+                {
+                    "scope": {
+                        "name": "gateway",
+                        "version": null,
+                        "schema_url": "",
+                        "attributes": null
+                    },
+                    "metrics": [
+                        {
+                            "name": "gateway.cache.lookups",
+                            "description": "",
+                            "unit": "{lookup}",
+                            "data": {
+                                "data_points": [
+                                    {
+                                        "attributes": {
+                                            "gateway.cache": "bypass"
+                                        },
+                                        "start_time_unix_nano": 1798135664574393000,
+                                        "time_unix_nano": 1798135684506261000,
+                                        "value": 6,
+                                        "exemplars": []
+                                    }
+                                ],
+                                "aggregation_temporality": 2,
+                                "is_monotonic": true
+                            }
+                        },
+                        {
+                            "name": "gateway.upstream.attempts",
+                            "description": "",
+                            "unit": "{attempt}",
+                            "data": {
+                                "data_points": [
+                                    {
+                                        "attributes": {
+                                            "gen_ai.provider.name": "claude-cli",
+                                            "gateway.outcome": "ok"
+                                        },
+                                        "start_time_unix_nano": 1798135667711952000,
+                                        "time_unix_nano": 1798135684506261000,
+                                        "value": 5,
+                                        "exemplars": []
+                                    }
+                                ],
+                                "aggregation_temporality": 2,
+                                "is_monotonic": true
+                            }
+                        },
+                        {
+                            "name": "gateway.time_to_first_token",
+                            "description": "Gateway request start to first token sent to the client",
+                            "unit": "s",
+                            "data": {
+                                "data_points": [
+                                    {
+                                        "attributes": {
+                                            "gateway.cache": "bypass"
+                                        },
+                                        "start_time_unix_nano": 1798135667727638000,
+                                        "time_unix_nano": 1798135684506261000,
+                                        "count": 5,
+                                        "sum": 16.322051085007843,
+                                        "bucket_counts": [
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            5,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ],
+                                        "explicit_bounds": [
+                                            0.01,
+                                            0.02,
+                                            0.04,
+                                            0.08,
+                                            0.16,
+                                            0.32,
+                                            0.64,
+                                            1.28,
+                                            2.56,
+                                            5.12,
+                                            10.24,
+                                            20.48,
+                                            40.96,
+                                            81.92
+                                        ],
+                                        "min": 3.1418875419767573,
+                                        "max": 3.544929958996363,
+                                        "exemplars": []
+                                    }
+                                ],
+                                "aggregation_temporality": 2
+                            }
+                        },
+                        {
+                            "name": "gen_ai.client.operation.duration",
+                            "description": "GenAI operation duration",
+                            "unit": "s",
+                            "data": {
+                                "data_points": [
+                                    {
+                                        "attributes": {
+                                            "gen_ai.operation.name": "chat",
+                                            "gen_ai.provider.name": "claude-cli",
+                                            "gen_ai.request.model": "haiku"
+                                        },
+                                        "start_time_unix_nano": 1798135667809017000,
+                                        "time_unix_nano": 1798135684506261000,
+                                        "count": 5,
+                                        "sum": 17.188462664955296,
+                                        "bucket_counts": [
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            5,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ],
+                                        "explicit_bounds": [
+                                            0.01,
+                                            0.02,
+                                            0.04,
+                                            0.08,
+                                            0.16,
+                                            0.32,
+                                            0.64,
+                                            1.28,
+                                            2.56,
+                                            5.12,
+                                            10.24,
+                                            20.48,
+                                            40.96,
+                                            81.92
+                                        ],
+                                        "min": 3.226071042008698,
+                                        "max": 3.6712751659797505,
+                                        "exemplars": []
+                                    }
+                                ],
+                                "aggregation_temporality": 2
+                            }
+                        },
+                        {
+                            "name": "gen_ai.client.token.usage",
+                            "description": "Measures number of input and output tokens used",
+                            "unit": "{token}",
+                            "data": {
+                                "data_points": [
+                                    {
+                                        "attributes": {
+                                            "gen_ai.operation.name": "chat",
+                                            "gen_ai.provider.name": "claude-cli",
+                                            "gen_ai.request.model": "haiku",
+                                            "gen_ai.token.type": "input"
+                                        },
+                                        "start_time_unix_nano": 1798135667809086000,
+                                        "time_unix_nano": 1798135684506261000,
+                                        "count": 5,
+                                        "sum": 345799,
+                                        "bucket_counts": [
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            5,
+                                            0,
+                                            0
+                                        ],
+                                        "explicit_bounds": [
+                                            1,
+                                            4,
+                                            16,
+                                            64,
+                                            256,
+                                            1024,
+                                            4096,
+                                            16384,
+                                            65536,
+                                            262144,
+                                            1048576
+                                        ],
+                                        "min": 69154,
+                                        "max": 69163,
+                                        "exemplars": []
+                                    },
+                                    {
+                                        "attributes": {
+                                            "gen_ai.operation.name": "chat",
+                                            "gen_ai.provider.name": "claude-cli",
+                                            "gen_ai.request.model": "haiku",
+                                            "gen_ai.token.type": "output"
+                                        },
+                                        "start_time_unix_nano": 1798135667809102000,
+                                        "time_unix_nano": 1798135684506261000,
+                                        "count": 5,
+                                        "sum": 207,
+                                        "bucket_counts": [
+                                            0,
+                                            0,
+                                            2,
+                                            1,
+                                            2,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ],
+                                        "explicit_bounds": [
+                                            1,
+                                            4,
+                                            16,
+                                            64,
+                                            256,
+                                            1024,
+                                            4096,
+                                            16384,
+                                            65536,
+                                            262144,
+                                            1048576
+                                        ],
+                                        "min": 7,
+                                        "max": 99,
+                                        "exemplars": []
+                                    }
+                                ],
+                                "aggregation_temporality": 2
+                            }
+                        },
+                        {
+                            "name": "gateway.cost",
+                            "description": "",
+                            "unit": "USD",
+                            "data": {
+                                "data_points": [
+                                    {
+                                        "attributes": {
+                                            "gateway.tenant": "default"
+                                        },
+                                        "start_time_unix_nano": 1798135667809123000,
+                                        "time_unix_nano": 1798135684506261000,
+                                        "value": 0.0346834,
+                                        "exemplars": []
+                                    }
+                                ],
+                                "aggregation_temporality": 2,
+                                "is_monotonic": true
+                            }
+                        },
+                        {
+                            "name": "gateway.requests",
+                            "description": "",
+                            "unit": "{request}",
+                            "data": {
+                                "data_points": [
+                                    {
+                                        "attributes": {
+                                            "gateway.tenant": "default",
+                                            "gateway.cache": "bypass"
+                                        },
+                                        "start_time_unix_nano": 1798135667809221000,
+                                        "time_unix_nano": 1798135684506261000,
+                                        "value": 5,
+                                        "exemplars": []
+                                    }
+                                ],
+                                "aggregation_temporality": 2,
+                                "is_monotonic": true
+                            }
+                        }
+                    ],
+                    "schema_url": ""
+                }
+            ],
+            "schema_url": ""
+        }
+    ]
+}
+{
+    "name": "chat haiku",
+    "context": {
+        "trace_id": "0x277d30573b03a22a237e22dac377a289",
+        "span_id": "0x394583cdea3aec9b",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.CLIENT",
+    "parent_id": null,
+    "start_time": "2026-12-24T18:07:58.541963Z",
+    "end_time": "2026-12-24T18:08:01.768078Z",
+    "status": {
+        "status_code": "UNSET"
+    },
+    "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "claude-cli",
+        "gen_ai.system": "claude-cli",
+        "gen_ai.request.model": "haiku",
+        "server.address": "claude-cli",
+        "server.port": 0,
+        "gen_ai.response.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 69163,
+        "gen_ai.usage.output_tokens": 7,
+        "gen_ai.response.finish_reasons": [
+            "stop"
+        ],
+        "gateway.cost_usd": 0.0069198
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.2",
+            "service.instance.id": "b7a89c8e-8b94-4696-bc4d-af4d5b659cb3",
+            "service.name": "llm-gateway"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "name": "chat claude-haiku-real",
+    "context": {
+        "trace_id": "0x9c728cd930d46711dc0a2a6733d10ed5",
+        "span_id": "0x6375c1edecadbaa5",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.SERVER",
+    "parent_id": null,
+    "start_time": "2026-12-24T18:07:58.541883Z",
+    "end_time": "2026-12-24T18:08:01.768132Z",
+    "status": {
+        "status_code": "UNSET"
+    },
+    "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.request.model": "claude-haiku-real",
+        "gen_ai.request.max_tokens": 200,
+        "gateway.logical_model": "claude-haiku-real",
+        "gateway.route_reason": "explicit",
+        "gateway.tenant": "default",
+        "gateway.api": "openai",
+        "gateway.request_id": "54cfd7215a26458bafb0d634e5d54b69",
+        "gateway.cache": "bypass",
+        "gateway.attempts": 1,
+        "gen_ai.response.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 69163,
+        "gen_ai.usage.output_tokens": 7,
+        "gen_ai.response.finish_reasons": [
+            "stop"
+        ],
+        "gateway.cost_usd": 0.0069198
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.2",
+            "service.instance.id": "b7a89c8e-8b94-4696-bc4d-af4d5b659cb3",
+            "service.name": "llm-gateway"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "name": "chat haiku",
+    "context": {
+        "trace_id": "0x06e94d15ea90cf173da37888cddeb35d",
+        "span_id": "0xf447ac292c39d637",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.CLIENT",
+    "parent_id": null,
+    "start_time": "2026-12-24T18:08:01.768991Z",
+    "end_time": "2026-12-24T18:08:05.224452Z",
+    "status": {
+        "status_code": "UNSET"
+    },
+    "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "claude-cli",
+        "gen_ai.system": "claude-cli",
+        "gen_ai.request.model": "haiku",
+        "server.address": "claude-cli",
+        "server.port": 0,
+        "gen_ai.response.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 63753,
+        "gen_ai.usage.output_tokens": 12,
+        "gen_ai.response.finish_reasons": [
+            "stop"
+        ],
+        "gateway.cost_usd": 0.0063813
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.2",
+            "service.instance.id": "b7a89c8e-8b94-4696-bc4d-af4d5b659cb3",
+            "service.name": "llm-gateway"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "name": "chat claude-haiku-real",
+    "context": {
+        "trace_id": "0xafa1618d4266a7815740c41fd3dbc785",
+        "span_id": "0xc7cae6f688365fe3",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.SERVER",
+    "parent_id": null,
+    "start_time": "2026-12-24T18:08:01.768884Z",
+    "end_time": "2026-12-24T18:08:05.224527Z",
+    "status": {
+        "status_code": "UNSET"
+    },
+    "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.request.model": "claude-haiku-real",
+        "gen_ai.request.max_tokens": 200,
+        "gateway.logical_model": "claude-haiku-real",
+        "gateway.route_reason": "explicit",
+        "gateway.tenant": "default",
+        "gateway.api": "anthropic",
+        "gateway.request_id": "efb0f1f6520348858eca09346bc877f2",
+        "gateway.cache": "bypass",
+        "gateway.attempts": 1,
+        "gen_ai.response.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 63753,
+        "gen_ai.usage.output_tokens": 12,
+        "gen_ai.response.finish_reasons": [
+            "stop"
+        ],
+        "gateway.cost_usd": 0.0063813
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.2",
+            "service.instance.id": "b7a89c8e-8b94-4696-bc4d-af4d5b659cb3",
+            "service.name": "llm-gateway"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "name": "chat haiku",
+    "context": {
+        "trace_id": "0xb837ac9e97ea10d159b8ebb8c4a7798b",
+        "span_id": "0xf8f2af44a3c95a4f",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.CLIENT",
+    "parent_id": null,
+    "start_time": "2026-12-24T18:08:05.225662Z",
+    "end_time": "2026-12-24T18:08:08.577953Z",
+    "status": {
+        "status_code": "UNSET"
+    },
+    "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "claude-cli",
+        "gen_ai.system": "claude-cli",
+        "gen_ai.request.model": "haiku",
+        "server.address": "claude-cli",
+        "server.port": 0,
+        "gen_ai.response.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 69160,
+        "gen_ai.usage.output_tokens": 43,
+        "gen_ai.response.finish_reasons": [
+            "stop"
+        ],
+        "gateway.cost_usd": 0.0069375
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.2",
+            "service.instance.id": "b7a89c8e-8b94-4696-bc4d-af4d5b659cb3",
+            "service.name": "llm-gateway"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "name": "chat claude-haiku-real",
+    "context": {
+        "trace_id": "0x3049fd9d586f2fee1b71182a9f1938ce",
+        "span_id": "0xbec8f06031603aee",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.SERVER",
+    "parent_id": null,
+    "start_time": "2026-12-24T18:08:05.225512Z",
+    "end_time": "2026-12-24T18:08:08.578008Z",
+    "status": {
+        "status_code": "UNSET"
+    },
+    "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.request.model": "claude-haiku-real",
+        "gen_ai.request.max_tokens": 200,
+        "gateway.logical_model": "claude-haiku-real",
+        "gateway.route_reason": "explicit",
+        "gateway.tenant": "default",
+        "gateway.api": "openai",
+        "gateway.request_id": "06535f593d4040988fdc955e47aac969",
+        "gateway.cache": "bypass",
+        "gateway.attempts": 1,
+        "gen_ai.response.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 69160,
+        "gen_ai.usage.output_tokens": 43,
+        "gen_ai.response.finish_reasons": [
+            "stop"
+        ],
+        "gateway.cost_usd": 0.0069375
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.2",
+            "service.instance.id": "b7a89c8e-8b94-4696-bc4d-af4d5b659cb3",
+            "service.name": "llm-gateway"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "resource_metrics": [
+        {
+            "resource": {
+                "attributes": {
+                    "telemetry.sdk.language": "python",
+                    "telemetry.sdk.name": "opentelemetry",
+                    "telemetry.sdk.version": "1.46.2",
+                    "service.instance.id": "b7a89c8e-8b94-4696-bc4d-af4d5b659cb3",
+                    "service.name": "llm-gateway"
+                },
+                "schema_url": ""
+            },
+            "scope_metrics": [
+                {
+                    "scope": {
+                        "name": "gateway",
+                        "version": null,
+                        "schema_url": "",
+                        "attributes": null
+                    },
+                    "metrics": [
+                        {
+                            "name": "gateway.cache.lookups",
+                            "description": "",
+                            "unit": "{lookup}",
+                            "data": {
+                                "data_points": [
+                                    {
+                                        "attributes": {
+                                            "gateway.cache": "bypass"
+                                        },
+                                        "start_time_unix_nano": 1798135664574393000,
+                                        "time_unix_nano": 1798135694514660000,
+                                        "value": 9,
+                                        "exemplars": []
+                                    }
+                                ],
+                                "aggregation_temporality": 2,
+                                "is_monotonic": true
+                            }
+                        },
+                        {
+                            "name": "gateway.upstream.attempts",
+                            "description": "",
+                            "unit": "{attempt}",
+                            "data": {
+                                "data_points": [
+                                    {
+                                        "attributes": {
+                                            "gen_ai.provider.name": "claude-cli",
+                                            "gateway.outcome": "ok"
+                                        },
+                                        "start_time_unix_nano": 1798135667711952000,
+                                        "time_unix_nano": 1798135694514660000,
+                                        "value": 8,
+                                        "exemplars": []
+                                    }
+                                ],
+                                "aggregation_temporality": 2,
+                                "is_monotonic": true
+                            }
+                        },
+                        {
+                            "name": "gateway.time_to_first_token",
+                            "description": "Gateway request start to first token sent to the client",
+                            "unit": "s",
+                            "data": {
+                                "data_points": [
+                                    {
+                                        "attributes": {
+                                            "gateway.cache": "bypass"
+                                        },
+                                        "start_time_unix_nano": 1798135667727638000,
+                                        "time_unix_nano": 1798135694514660000,
+                                        "count": 8,
+                                        "sum": 26.520401585963555,
+                                        "bucket_counts": [
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            8,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ],
+                                        "explicit_bounds": [
+                                            0.01,
+                                            0.02,
+                                            0.04,
+                                            0.08,
+                                            0.16,
+                                            0.32,
+                                            0.64,
+                                            1.28,
+                                            2.56,
+                                            5.12,
+                                            10.24,
+                                            20.48,
+                                            40.96,
+                                            81.92
+                                        ],
+                                        "min": 3.1418875419767573,
+                                        "max": 3.544929958996363,
+                                        "exemplars": []
+                                    }
+                                ],
+                                "aggregation_temporality": 2
+                            }
+                        },
+                        {
+                            "name": "gen_ai.client.operation.duration",
+                            "description": "GenAI operation duration",
+                            "unit": "s",
+                            "data": {
+                                "data_points": [
+                                    {
+                                        "attributes": {
+                                            "gen_ai.operation.name": "chat",
+                                            "gen_ai.provider.name": "claude-cli",
+                                            "gen_ai.request.model": "haiku"
+                                        },
+                                        "start_time_unix_nano": 1798135667809017000,
+                                        "time_unix_nano": 1798135694514660000,
+                                        "count": 8,
+                                        "sum": 27.48853595694527,
+                                        "bucket_counts": [
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            8,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ],
+                                        "explicit_bounds": [
+                                            0.01,
+                                            0.02,
+                                            0.04,
+                                            0.08,
+                                            0.16,
+                                            0.32,
+                                            0.64,
+                                            1.28,
+                                            2.56,
+                                            5.12,
+                                            10.24,
+                                            20.48,
+                                            40.96,
+                                            81.92
+                                        ],
+                                        "min": 3.226071042008698,
+                                        "max": 3.6712751659797505,
+                                        "exemplars": []
+                                    }
+                                ],
+                                "aggregation_temporality": 2
+                            }
+                        },
+                        {
+                            "name": "gen_ai.client.token.usage",
+                            "description": "Measures number of input and output tokens used",
+                            "unit": "{token}",
+                            "data": {
+                                "data_points": [
+                                    {
+                                        "attributes": {
+                                            "gen_ai.operation.name": "chat",
+                                            "gen_ai.provider.name": "claude-cli",
+                                            "gen_ai.request.model": "haiku",
+                                            "gen_ai.token.type": "input"
+                                        },
+                                        "start_time_unix_nano": 1798135667809086000,
+                                        "time_unix_nano": 1798135694514660000,
+                                        "count": 8,
+                                        "sum": 522421,
+                                        "bucket_counts": [
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            2,
+                                            6,
+                                            0,
+                                            0
+                                        ],
+                                        "explicit_bounds": [
+                                            1,
+                                            4,
+                                            16,
+                                            64,
+                                            256,
+                                            1024,
+                                            4096,
+                                            16384,
+                                            65536,
+                                            262144,
+                                            1048576
+                                        ],
+                                        "min": 43709,
+                                        "max": 69163,
+                                        "exemplars": []
+                                    },
+                                    {
+                                        "attributes": {
+                                            "gen_ai.operation.name": "chat",
+                                            "gen_ai.provider.name": "claude-cli",
+                                            "gen_ai.request.model": "haiku",
+                                            "gen_ai.token.type": "output"
+                                        },
+                                        "start_time_unix_nano": 1798135667809102000,
+                                        "time_unix_nano": 1798135694514660000,
+                                        "count": 8,
+                                        "sum": 347,
+                                        "bucket_counts": [
+                                            0,
+                                            0,
+                                            3,
+                                            2,
+                                            3,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ],
+                                        "explicit_bounds": [
+                                            1,
+                                            4,
+                                            16,
+                                            64,
+                                            256,
+                                            1024,
+                                            4096,
+                                            16384,
+                                            65536,
+                                            262144,
+                                            1048576
+                                        ],
+                                        "min": 7,
+                                        "max": 99,
+                                        "exemplars": []
+                                    }
+                                ],
+                                "aggregation_temporality": 2
+                            }
+                        },
+                        {
+                            "name": "gateway.cost",
+                            "description": "",
+                            "unit": "USD",
+                            "data": {
+                                "data_points": [
+                                    {
+                                        "attributes": {
+                                            "gateway.tenant": "default"
+                                        },
+                                        "start_time_unix_nano": 1798135667809123000,
+                                        "time_unix_nano": 1798135694514660000,
+                                        "value": 0.05241560000000001,
+                                        "exemplars": []
+                                    }
+                                ],
+                                "aggregation_temporality": 2,
+                                "is_monotonic": true
+                            }
+                        },
+                        {
+                            "name": "gateway.requests",
+                            "description": "",
+                            "unit": "{request}",
+                            "data": {
+                                "data_points": [
+                                    {
+                                        "attributes": {
+                                            "gateway.tenant": "default",
+                                            "gateway.cache": "bypass"
+                                        },
+                                        "start_time_unix_nano": 1798135667809221000,
+                                        "time_unix_nano": 1798135694514660000,
+                                        "value": 8,
+                                        "exemplars": []
+                                    }
+                                ],
+                                "aggregation_temporality": 2,
+                                "is_monotonic": true
+                            }
+                        }
+                    ],
+                    "schema_url": ""
+                }
+            ],
+            "schema_url": ""
+        }
+    ]
+}
+{
+    "name": "chat haiku",
+    "context": {
+        "trace_id": "0xf5d7fd70c353f14fad192e90e69a74a5",
+        "span_id": "0x0d0503b036bc60df",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.CLIENT",
+    "parent_id": null,
+    "start_time": "2026-12-24T18:08:08.578786Z",
+    "end_time": "2026-12-24T18:08:12.071218Z",
+    "status": {
+        "status_code": "UNSET"
+    },
+    "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "claude-cli",
+        "gen_ai.system": "claude-cli",
+        "gen_ai.request.model": "haiku",
+        "server.address": "claude-cli",
+        "server.port": 0,
+        "gen_ai.response.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 43709,
+        "gen_ai.usage.output_tokens": 85,
+        "gen_ai.response.finish_reasons": [
+            "stop"
+        ],
+        "gateway.cost_usd": 0.0044134000000000005
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.2",
+            "service.instance.id": "b7a89c8e-8b94-4696-bc4d-af4d5b659cb3",
+            "service.name": "llm-gateway"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "name": "chat claude-haiku-real",
+    "context": {
+        "trace_id": "0x68308b64ecfacc4b59323d96a0b88f95",
+        "span_id": "0xadbf2f9a7b84e1bc",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.SERVER",
+    "parent_id": null,
+    "start_time": "2026-12-24T18:08:08.578691Z",
+    "end_time": "2026-12-24T18:08:12.071285Z",
+    "status": {
+        "status_code": "UNSET"
+    },
+    "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.request.model": "claude-haiku-real",
+        "gen_ai.request.max_tokens": 200,
+        "gateway.logical_model": "claude-haiku-real",
+        "gateway.route_reason": "explicit",
+        "gateway.tenant": "default",
+        "gateway.api": "anthropic",
+        "gateway.request_id": "741ac47c25ee4c19ae468c5cf800337c",
+        "gateway.cache": "bypass",
+        "gateway.attempts": 1,
+        "gen_ai.response.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 43709,
+        "gen_ai.usage.output_tokens": 85,
+        "gen_ai.response.finish_reasons": [
+            "stop"
+        ],
+        "gateway.cost_usd": 0.0044134000000000005
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.2",
+            "service.instance.id": "b7a89c8e-8b94-4696-bc4d-af4d5b659cb3",
+            "service.name": "llm-gateway"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "name": "chat haiku",
+    "context": {
+        "trace_id": "0x426a3cbd4870e7ec5291c26e8aa09cbc",
+        "span_id": "0x9bd67bbabfd6dd73",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.CLIENT",
+    "parent_id": null,
+    "start_time": "2026-12-24T18:08:12.072289Z",
+    "end_time": "2026-12-24T18:08:15.628002Z",
+    "status": {
+        "status_code": "UNSET"
+    },
+    "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "claude-cli",
+        "gen_ai.system": "claude-cli",
+        "gen_ai.request.model": "haiku",
+        "server.address": "claude-cli",
+        "server.port": 0,
+        "gen_ai.response.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 69162,
+        "gen_ai.usage.output_tokens": 90,
+        "gen_ai.response.finish_reasons": [
+            "stop"
+        ],
+        "gateway.cost_usd": 0.006961200000000001
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.2",
+            "service.instance.id": "b7a89c8e-8b94-4696-bc4d-af4d5b659cb3",
+            "service.name": "llm-gateway"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "name": "chat claude-haiku-real",
+    "context": {
+        "trace_id": "0x26ef6d3c565c91f6b2558c52b54f2bb8",
+        "span_id": "0x7026d680d244f29b",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.SERVER",
+    "parent_id": null,
+    "start_time": "2026-12-24T18:08:12.072102Z",
+    "end_time": "2026-12-24T18:08:15.628080Z",
+    "status": {
+        "status_code": "UNSET"
+    },
+    "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.request.model": "claude-haiku-real",
+        "gen_ai.request.max_tokens": 200,
+        "gateway.logical_model": "claude-haiku-real",
+        "gateway.route_reason": "explicit",
+        "gateway.tenant": "default",
+        "gateway.api": "openai",
+        "gateway.request_id": "3725869f32f44298a7b1296a4bbfec00",
+        "gateway.cache": "bypass",
+        "gateway.attempts": 1,
+        "gen_ai.response.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 69162,
+        "gen_ai.usage.output_tokens": 90,
+        "gen_ai.response.finish_reasons": [
+            "stop"
+        ],
+        "gateway.cost_usd": 0.006961200000000001
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.2",
+            "service.instance.id": "b7a89c8e-8b94-4696-bc4d-af4d5b659cb3",
+            "service.name": "llm-gateway"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "name": "chat haiku",
+    "context": {
+        "trace_id": "0x626bc5cf6f04b2560a66fe0c754175a4",
+        "span_id": "0x6c90e3de1a7b406f",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.CLIENT",
+    "parent_id": null,
+    "start_time": "2026-12-24T18:08:15.629341Z",
+    "end_time": "2026-12-24T18:08:18.840167Z",
+    "status": {
+        "status_code": "UNSET"
+    },
+    "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "claude-cli",
+        "gen_ai.system": "claude-cli",
+        "gen_ai.request.model": "haiku",
+        "server.address": "claude-cli",
+        "server.port": 0,
+        "gen_ai.response.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 69163,
+        "gen_ai.usage.output_tokens": 7,
+        "gen_ai.response.finish_reasons": [
+            "stop"
+        ],
+        "gateway.cost_usd": 0.0069198
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.2",
+            "service.instance.id": "b7a89c8e-8b94-4696-bc4d-af4d5b659cb3",
+            "service.name": "llm-gateway"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "name": "chat claude-haiku-real",
+    "context": {
+        "trace_id": "0x9cb551e438c6f4dcc42a9d77d149dd78",
+        "span_id": "0x275afa4e447f44a7",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.SERVER",
+    "parent_id": null,
+    "start_time": "2026-12-24T18:08:15.629198Z",
+    "end_time": "2026-12-24T18:08:18.840264Z",
+    "status": {
+        "status_code": "UNSET"
+    },
+    "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.request.model": "claude-haiku-real",
+        "gen_ai.request.max_tokens": 200,
+        "gateway.logical_model": "claude-haiku-real",
+        "gateway.route_reason": "explicit",
+        "gateway.tenant": "default",
+        "gateway.api": "anthropic",
+        "gateway.request_id": "bf8d31be2282409b9e08e9f4dc3ba1ae",
+        "gateway.cache": "bypass",
+        "gateway.attempts": 1,
+        "gen_ai.response.model": "claude-haiku-5-5",
+        "gen_ai.usage.input_tokens": 69163,
+        "gen_ai.usage.output_tokens": 7,
+        "gen_ai.response.finish_reasons": [
+            "stop"
+        ],
+        "gateway.cost_usd": 0.0069198
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.46.2",
+            "service.instance.id": "b7a89c8e-8b94-4696-bc4d-af4d5b659cb3",
+            "service.name": "llm-gateway"
+        },
+        "schema_url": ""
+    }
+}
+{
+    "resource_metrics": [
+        {
+            "resource": {
+                "attributes": {
+                    "telemetry.sdk.language": "python",
+                    "telemetry.sdk.name": "opentelemetry",
+                    "telemetry.sdk.version": "1.46.2",
+                    "service.instance.id": "b7a89c8e-8b94-4696-bc4d-af4d5b659cb3",
+                    "service.name": "llm-gateway"
+                },
+                "schema_url": ""
+            },
+            "scope_metrics": [
+                {
+                    "scope": {
+                        "name": "gateway",
+                        "version": null,
+                        "schema_url": "",
+                        "attributes": null
+                    },
+                    "metrics": [
+                        {
+                            "name": "gateway.cache.lookups",
+                            "description": "",
+                            "unit": "{lookup}",
+                            "data": {
+                                "data_points": [
+                                    {
+                                        "attributes": {
+                                            "gateway.cache": "bypass"
+                                        },
+                                        "start_time_unix_nano": 1798135664574393000,
+                                        "time_unix_nano": 1798135699011095000,
+                                        "value": 10,
+                                        "exemplars": []
+                                    }
+                                ],
+                                "aggregation_temporality": 2,
+                                "is_monotonic": true
+                            }
+                        },
+                        {
+                            "name": "gateway.upstream.attempts",
+                            "description": "",
+                            "unit": "{attempt}",
+                            "data": {
+                                "data_points": [
+                                    {
+                                        "attributes": {
+                                            "gen_ai.provider.name": "claude-cli",
+                                            "gateway.outcome": "ok"
+                                        },
+                                        "start_time_unix_nano": 1798135667711952000,
+                                        "time_unix_nano": 1798135699011095000,
+                                        "value": 10,
+                                        "exemplars": []
+                                    }
+                                ],
+                                "aggregation_temporality": 2,
+                                "is_monotonic": true
+                            }
+                        },
+                        {
+                            "name": "gateway.time_to_first_token",
+                            "description": "Gateway request start to first token sent to the client",
+                            "unit": "s",
+                            "data": {
+                                "data_points": [
+                                    {
+                                        "attributes": {
+                                            "gateway.cache": "bypass"
+                                        },
+                                        "start_time_unix_nano": 1798135667727638000,
+                                        "time_unix_nano": 1798135699011095000,
+                                        "count": 10,
+                                        "sum": 32.76816796098137,
+                                        "bucket_counts": [
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            10,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ],
+                                        "explicit_bounds": [
+                                            0.01,
+                                            0.02,
+                                            0.04,
+                                            0.08,
+                                            0.16,
+                                            0.32,
+                                            0.64,
+                                            1.28,
+                                            2.56,
+                                            5.12,
+                                            10.24,
+                                            20.48,
+                                            40.96,
+                                            81.92
+                                        ],
+                                        "min": 3.120360042026732,
+                                        "max": 3.544929958996363,
+                                        "exemplars": []
+                                    }
+                                ],
+                                "aggregation_temporality": 2
+                            }
+                        },
+                        {
+                            "name": "gen_ai.client.operation.duration",
+                            "description": "GenAI operation duration",
+                            "unit": "s",
+                            "data": {
+                                "data_points": [
+                                    {
+                                        "attributes": {
+                                            "gen_ai.operation.name": "chat",
+                                            "gen_ai.provider.name": "claude-cli",
+                                            "gen_ai.request.model": "haiku"
+                                        },
+                                        "start_time_unix_nano": 1798135667809017000,
+                                        "time_unix_nano": 1798135699011095000,
+                                        "count": 10,
+                                        "sum": 34.25482904090313,
+                                        "bucket_counts": [
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            10,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ],
+                                        "explicit_bounds": [
+                                            0.01,
+                                            0.02,
+                                            0.04,
+                                            0.08,
+                                            0.16,
+                                            0.32,
+                                            0.64,
+                                            1.28,
+                                            2.56,
+                                            5.12,
+                                            10.24,
+                                            20.48,
+                                            40.96,
+                                            81.92
+                                        ],
+                                        "min": 3.210591791954357,
+                                        "max": 3.6712751659797505,
+                                        "exemplars": []
+                                    }
+                                ],
+                                "aggregation_temporality": 2
+                            }
+                        },
+                        {
+                            "name": "gen_ai.client.token.usage",
+                            "description": "Measures number of input and output tokens used",
+                            "unit": "{token}",
+                            "data": {
+                                "data_points": [
+                                    {
+                                        "attributes": {
+                                            "gen_ai.operation.name": "chat",
+                                            "gen_ai.provider.name": "claude-cli",
+                                            "gen_ai.request.model": "haiku",
+                                            "gen_ai.token.type": "input"
+                                        },
+                                        "start_time_unix_nano": 1798135667809086000,
+                                        "time_unix_nano": 1798135699011095000,
+                                        "count": 10,
+                                        "sum": 660746,
+                                        "bucket_counts": [
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            2,
+                                            8,
+                                            0,
+                                            0
+                                        ],
+                                        "explicit_bounds": [
+                                            1,
+                                            4,
+                                            16,
+                                            64,
+                                            256,
+                                            1024,
+                                            4096,
+                                            16384,
+                                            65536,
+                                            262144,
+                                            1048576
+                                        ],
+                                        "min": 43709,
+                                        "max": 69163,
+                                        "exemplars": []
+                                    },
+                                    {
+                                        "attributes": {
+                                            "gen_ai.operation.name": "chat",
+                                            "gen_ai.provider.name": "claude-cli",
+                                            "gen_ai.request.model": "haiku",
+                                            "gen_ai.token.type": "output"
+                                        },
+                                        "start_time_unix_nano": 1798135667809102000,
+                                        "time_unix_nano": 1798135699011095000,
+                                        "count": 10,
+                                        "sum": 444,
+                                        "bucket_counts": [
+                                            0,
+                                            0,
+                                            4,
+                                            2,
+                                            4,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0,
+                                            0
+                                        ],
+                                        "explicit_bounds": [
+                                            1,
+                                            4,
+                                            16,
+                                            64,
+                                            256,
+                                            1024,
+                                            4096,
+                                            16384,
+                                            65536,
+                                            262144,
+                                            1048576
+                                        ],
+                                        "min": 7,
+                                        "max": 99,
+                                        "exemplars": []
+                                    }
+                                ],
+                                "aggregation_temporality": 2
+                            }
+                        },
+                        {
+                            "name": "gateway.cost",
+                            "description": "",
+                            "unit": "USD",
+                            "data": {
+                                "data_points": [
+                                    {
+                                        "attributes": {
+                                            "gateway.tenant": "default"
+                                        },
+                                        "start_time_unix_nano": 1798135667809123000,
+                                        "time_unix_nano": 1798135699011095000,
+                                        "value": 0.06629660000000001,
+                                        "exemplars": []
+                                    }
+                                ],
+                                "aggregation_temporality": 2,
+                                "is_monotonic": true
+                            }
+                        },
+                        {
+                            "name": "gateway.requests",
+                            "description": "",
+                            "unit": "{request}",
+                            "data": {
+                                "data_points": [
+                                    {
+                                        "attributes": {
+                                            "gateway.tenant": "default",
+                                            "gateway.cache": "bypass"
+                                        },
+                                        "start_time_unix_nano": 1798135667809221000,
+                                        "time_unix_nano": 1798135699011095000,
+                                        "value": 10,
+                                        "exemplars": []
+                                    }
+                                ],
+                                "aggregation_temporality": 2,
+                                "is_monotonic": true
+                            }
+                        }
+                    ],
+                    "schema_url": ""
+                }
+            ],
+            "schema_url": ""
+        }
+    ]
+}

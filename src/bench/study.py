@@ -386,7 +386,7 @@ def analyze_burst(raw, burst_start, burst_end, sustain_start, sustain_end, a) ->
         for i, t in enumerate(admitted):
             j = bisect.bisect_right(admitted, t + w)
             mx = max(mx, j - i)
-        worst[str(w)] = {"max_admitted": mx, "bound_burst_plus_rate_w": burst + rate * w + 1}
+        worst[str(w)] = {"max_admitted": mx, "bound_burst_plus_rate_w": burst + rate * w}
     burst_phase = [r for r in bt if r["phase"] == "burst"]
     sus = [r for r in bt if r["phase"] == "sustained"]
     quiet = [r for r in raw if r["tenant"] == "quiet-tenant"]

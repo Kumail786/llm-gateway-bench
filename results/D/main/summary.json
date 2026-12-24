@@ -1,0 +1,113 @@
+{
+  "burst_phase": {
+    "sent": 1000,
+    "admitted": 105,
+    "rejected_429": 895,
+    "other_status": 0,
+    "wall_s": 0.21038508415222168
+  },
+  "sustained_phase": {
+    "sent": 2001,
+    "admitted": 500,
+    "rejected_429": 1501,
+    "wall_s": 10.003195762634277,
+    "admitted_per_s": 49.98402629164664
+  },
+  "total_admitted": 605,
+  "decision_span_s": 10.205940008163452,
+  "theoretical_max_admitted": 610.2970004081726,
+  "admitted_over_bound": -5.297000408172607,
+  "sliding_window_check": {
+    "0.1": {
+      "max_admitted": 104,
+      "bound_burst_plus_rate_w": 105.0
+    },
+    "0.5": {
+      "max_admitted": 124,
+      "bound_burst_plus_rate_w": 125.0
+    },
+    "1.0": {
+      "max_admitted": 149,
+      "bound_burst_plus_rate_w": 150.0
+    },
+    "2.0": {
+      "max_admitted": 199,
+      "bound_burst_plus_rate_w": 200.0
+    },
+    "5.0": {
+      "max_admitted": 349,
+      "bound_burst_plus_rate_w": 350.0
+    }
+  },
+  "quiet_tenant": {
+    "sent": 119,
+    "rejected_429": 0,
+    "other_errors": 0
+  },
+  "retry_after_values_seen": [
+    1
+  ],
+  "request_after_waiting_retry_after": [
+    200
+  ],
+  "gateway_stats": {
+    "stats": {
+      "requests": 3121,
+      "rejected_rate_limit": 2396,
+      "cache_exact_hits": 0,
+      "cache_semantic_hits": 0,
+      "cache_misses": 0,
+      "upstream_attempts": 725,
+      "upstream_failures": 0,
+      "fallback_successes": 0,
+      "failed_requests": 0,
+      "midstream_failures": 0,
+      "idempotent_replays": 0,
+      "idempotency_conflicts": 0,
+      "client_disconnects": 0
+    },
+    "usage": {
+      "quiet-tenant": {
+        "requests": 119,
+        "upstream_calls_billed": 119,
+        "cache_hits": 0,
+        "input_tokens": 119,
+        "output_tokens": 1904,
+        "cost_usd": 0.0009639000000000016,
+        "saved_usd": 0.0
+      },
+      "burst-tenant": {
+        "requests": 606,
+        "upstream_calls_billed": 606,
+        "cache_hits": 0,
+        "input_tokens": 606,
+        "output_tokens": 9696,
+        "cost_usd": 0.004908599999999964,
+        "saved_usd": 0.0
+      }
+    },
+    "retry_budget": {
+      "tokens": 100.0,
+      "spent": 0,
+      "denied": 0
+    },
+    "cache": {
+      "exact_entries": 0,
+      "semantic_entries": 0,
+      "embedder": null
+    },
+    "idempotency_jobs": 0,
+    "spans_exported": null
+  },
+  "settings": {
+    "tenant": "burst-tenant",
+    "rate_per_s": 50,
+    "burst": 100,
+    "burst_requests": 1000,
+    "sustained_rps": 200,
+    "sustained_s": 10,
+    "quiet_tenant_rps": 10,
+    "mock_profile": "configs/mock-instant.yaml",
+    "stream": false
+  }
+}

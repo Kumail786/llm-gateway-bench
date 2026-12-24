@@ -1,0 +1,553 @@
+{
+  "settings": {
+    "concurrency": 100,
+    "duration_s": 90,
+    "error_mix": "429:500:timeout = 1:1:1 (before first byte)",
+    "gateway_ttft_timeout_s": 2.0,
+    "mock_hang_s": 60,
+    "max_attempts": 3,
+    "backoff": "full jitter, base 0.05 s, cap 1 s",
+    "retry_budget": "ratio 0.2, floor 10/s, max 100",
+    "scenarios": [
+      "baseline_0pct_fallback_on",
+      "err10_fallback_off",
+      "err10_fallback_on",
+      "err10_drop5_retry_idem_off",
+      "err10_drop5_retry_idem_on"
+    ],
+    "providers": "mock-a (OpenAI format) then mock-b (Anthropic format), same profile"
+  },
+  "runs": [
+    {
+      "logical_requests": 2407,
+      "http_requests": 2407,
+      "logical_success_rate": 1.0,
+      "first_attempt_success_rate": 1.0,
+      "client_errors_first_attempt": {},
+      "ttft_s_success": {
+        "p50": 0.5019586250418797,
+        "p95": 0.8967406124982517,
+        "p99": 1.135223509982461,
+        "mean": 0.5326832644360396,
+        "n": 2407
+      },
+      "total_s_success": {
+        "p50": 2.7959042920265347,
+        "p95": 10.678535679506602,
+        "p99": 15.762978356935784,
+        "mean": 3.8390794223916425,
+        "n": 2407
+      },
+      "ttft_s_by_gateway_attempts": {
+        "1": {
+          "p50": 0.5019586250418797,
+          "p95": 0.8967406124982517,
+          "p99": 1.135223509982461,
+          "mean": 0.5326832644360396,
+          "n": 2407
+        }
+      },
+      "gateway_attempts_hist_success": {
+        "1": 2407
+      },
+      "upstream_faults_injected": {},
+      "upstream_calls_total": 2407,
+      "upstream_fault_rate_observed": 0.0,
+      "billed_upstream_records": 2407,
+      "billed_logical_ids": 2407,
+      "duplicate_billed_logical": 0,
+      "duplicate_extra_billed_calls": 0,
+      "duplicate_extra_input_tokens": 0,
+      "duplicate_extra_output_tokens": 0,
+      "idempotent_replays_seen_by_client": 0,
+      "gateway_stats": {
+        "stats": {
+          "requests": 2407,
+          "rejected_rate_limit": 0,
+          "cache_exact_hits": 0,
+          "cache_semantic_hits": 0,
+          "cache_misses": 0,
+          "upstream_attempts": 2407,
+          "upstream_failures": 0,
+          "fallback_successes": 0,
+          "failed_requests": 0,
+          "midstream_failures": 0,
+          "idempotent_replays": 0,
+          "idempotency_conflicts": 0,
+          "client_disconnects": 0
+        },
+        "usage": {
+          "default": {
+            "requests": 2407,
+            "upstream_calls_billed": 2407,
+            "cache_hits": 0,
+            "input_tokens": 36005,
+            "output_tokens": 510993,
+            "cost_usd": 0.2590969999999999,
+            "saved_usd": 0.0
+          }
+        },
+        "retry_budget": {
+          "tokens": 100.0,
+          "spent": 0,
+          "denied": 0
+        },
+        "cache": {
+          "exact_entries": 0,
+          "semantic_entries": 0,
+          "embedder": null
+        },
+        "idempotency_jobs": 0,
+        "spans_exported": 4808
+      },
+      "name": "baseline_0pct_fallback_on",
+      "error_rate": 0.0,
+      "fallback": true,
+      "idempotency": true,
+      "client_flags": []
+    },
+    {
+      "logical_requests": 2615,
+      "http_requests": 2615,
+      "logical_success_rate": 0.8906309751434034,
+      "first_attempt_success_rate": 0.8906309751434034,
+      "client_errors_first_attempt": {
+        "http_502": 106,
+        "http_429": 87,
+        "http_504": 93
+      },
+      "ttft_s_success": {
+        "p50": 0.503041707968805,
+        "p95": 0.8946424917783588,
+        "p99": 1.1355549432593397,
+        "mean": 0.5326543313534287,
+        "n": 2329
+      },
+      "total_s_success": {
+        "p50": 2.786943833983969,
+        "p95": 10.764074716600588,
+        "p99": 16.206803311493708,
+        "mean": 3.8682241850383288,
+        "n": 2329
+      },
+      "ttft_s_by_gateway_attempts": {
+        "1": {
+          "p50": 0.503041707968805,
+          "p95": 0.8946424917783588,
+          "p99": 1.1355549432593397,
+          "mean": 0.5326543313534287,
+          "n": 2329
+        }
+      },
+      "gateway_attempts_hist_success": {
+        "1": 2329
+      },
+      "upstream_faults_injected": {
+        "500": 106,
+        "timeout": 93,
+        "429": 87
+      },
+      "upstream_calls_total": 2615,
+      "upstream_fault_rate_observed": 0.10936902485659655,
+      "billed_upstream_records": 2329,
+      "billed_logical_ids": 2329,
+      "duplicate_billed_logical": 0,
+      "duplicate_extra_billed_calls": 0,
+      "duplicate_extra_input_tokens": 0,
+      "duplicate_extra_output_tokens": 0,
+      "idempotent_replays_seen_by_client": 0,
+      "gateway_stats": {
+        "stats": {
+          "requests": 2615,
+          "rejected_rate_limit": 0,
+          "cache_exact_hits": 0,
+          "cache_semantic_hits": 0,
+          "cache_misses": 0,
+          "upstream_attempts": 2615,
+          "upstream_failures": 286,
+          "fallback_successes": 0,
+          "failed_requests": 286,
+          "midstream_failures": 0,
+          "idempotent_replays": 0,
+          "idempotency_conflicts": 0,
+          "client_disconnects": 0
+        },
+        "usage": {
+          "default": {
+            "requests": 2615,
+            "upstream_calls_billed": 2329,
+            "cache_hits": 0,
+            "input_tokens": 34845,
+            "output_tokens": 498159,
+            "cost_usd": 0.2525639999999997,
+            "saved_usd": 0.0
+          }
+        },
+        "retry_budget": {
+          "tokens": 100.0,
+          "spent": 0,
+          "denied": 0
+        },
+        "cache": {
+          "exact_entries": 0,
+          "semantic_entries": 0,
+          "embedder": null
+        },
+        "idempotency_jobs": 0,
+        "spans_exported": 5226
+      },
+      "name": "err10_fallback_off",
+      "error_rate": 0.1,
+      "fallback": false,
+      "idempotency": true,
+      "client_flags": []
+    },
+    {
+      "logical_requests": 2351,
+      "http_requests": 2351,
+      "logical_success_rate": 0.9991492981709911,
+      "first_attempt_success_rate": 0.9991492981709911,
+      "client_errors_first_attempt": {
+        "http_502": 2
+      },
+      "ttft_s_success": {
+        "p50": 0.5195564159657806,
+        "p95": 1.166896175022702,
+        "p99": 2.607677414668724,
+        "mean": 0.6267383207232559,
+        "n": 2349
+      },
+      "total_s_success": {
+        "p50": 2.9488485830370337,
+        "p95": 10.74271801699651,
+        "p99": 16.055137530162458,
+        "mean": 3.9234053484209923,
+        "n": 2349
+      },
+      "ttft_s_by_gateway_attempts": {
+        "1": {
+          "p50": 0.5042902919813059,
+          "p95": 0.896485025214497,
+          "p99": 1.1433773080585525,
+          "mean": 0.5346770692420648,
+          "n": 2105
+        },
+        "2": {
+          "p50": 0.8850191870005801,
+          "p95": 2.6896355580829545,
+          "p99": 2.8509861071722122,
+          "mean": 1.3859140930110567,
+          "n": 224
+        },
+        "3": {
+          "p50": 1.6978508119645994,
+          "p95": 3.145310539274943,
+          "p99": 4.453832274253943,
+          "mean": 1.8134163894952509,
+          "n": 20
+        }
+      },
+      "gateway_attempts_hist_success": {
+        "1": 2105,
+        "2": 224,
+        "3": 20
+      },
+      "upstream_faults_injected": {
+        "429": 82,
+        "timeout": 99,
+        "500": 89
+      },
+      "upstream_calls_total": 2619,
+      "upstream_fault_rate_observed": 0.10309278350515463,
+      "billed_upstream_records": 2349,
+      "billed_logical_ids": 2349,
+      "duplicate_billed_logical": 0,
+      "duplicate_extra_billed_calls": 0,
+      "duplicate_extra_input_tokens": 0,
+      "duplicate_extra_output_tokens": 0,
+      "idempotent_replays_seen_by_client": 0,
+      "gateway_stats": {
+        "stats": {
+          "requests": 2351,
+          "rejected_rate_limit": 0,
+          "cache_exact_hits": 0,
+          "cache_semantic_hits": 0,
+          "cache_misses": 0,
+          "upstream_attempts": 2619,
+          "upstream_failures": 270,
+          "fallback_successes": 244,
+          "failed_requests": 2,
+          "midstream_failures": 0,
+          "idempotent_replays": 0,
+          "idempotency_conflicts": 0,
+          "client_disconnects": 0
+        },
+        "usage": {
+          "default": {
+            "requests": 2351,
+            "upstream_calls_billed": 2349,
+            "cache_hits": 0,
+            "input_tokens": 35135,
+            "output_tokens": 497900,
+            "cost_usd": 0.2524634999999997,
+            "saved_usd": 0.0
+          }
+        },
+        "retry_budget": {
+          "tokens": 99.0,
+          "spent": 268,
+          "denied": 0
+        },
+        "cache": {
+          "exact_entries": 0,
+          "semantic_entries": 0,
+          "embedder": null
+        },
+        "idempotency_jobs": 0,
+        "spans_exported": 4964
+      },
+      "name": "err10_fallback_on",
+      "error_rate": 0.1,
+      "fallback": true,
+      "idempotency": true,
+      "client_flags": []
+    },
+    {
+      "logical_requests": 2337,
+      "http_requests": 2474,
+      "logical_success_rate": 1.0,
+      "first_attempt_success_rate": 0.9452289259734703,
+      "client_errors_first_attempt": {
+        "client_drop": 125,
+        "http_502": 3
+      },
+      "ttft_s_success": {
+        "p50": 0.5138868750073016,
+        "p95": 1.0477837661979719,
+        "p99": 2.659217041344381,
+        "mean": 0.6053257320045292,
+        "n": 2337
+      },
+      "total_s_success": {
+        "p50": 2.869560791994445,
+        "p95": 10.682638608617706,
+        "p99": 16.286681296343435,
+        "mean": 3.909094982301181,
+        "n": 2337
+      },
+      "ttft_s_by_gateway_attempts": {
+        "1": {
+          "p50": 0.5013523750239983,
+          "p95": 0.892014521494275,
+          "p99": 1.1349797457165547,
+          "mean": 0.5314174494272337,
+          "n": 2131
+        },
+        "2": {
+          "p50": 0.8049494170118123,
+          "p95": 2.83037666681339,
+          "p99": 3.105140881416154,
+          "mean": 1.3091349605935312,
+          "n": 187
+        },
+        "3": {
+          "p50": 2.4800168339861557,
+          "p95": 3.074627562495876,
+          "p99": 4.336707012508996,
+          "mean": 1.9677585965347182,
+          "n": 19
+        }
+      },
+      "gateway_attempts_hist_success": {
+        "1": 2131,
+        "2": 187,
+        "3": 19
+      },
+      "upstream_faults_injected": {
+        "timeout": 81,
+        "500": 101,
+        "429": 67
+      },
+      "upstream_calls_total": 2720,
+      "upstream_fault_rate_observed": 0.09154411764705882,
+      "billed_upstream_records": 2471,
+      "billed_logical_ids": 2337,
+      "duplicate_billed_logical": 125,
+      "duplicate_extra_billed_calls": 134,
+      "duplicate_extra_input_tokens": 2004,
+      "duplicate_extra_output_tokens": 2719,
+      "idempotent_replays_seen_by_client": 0,
+      "gateway_stats": {
+        "stats": {
+          "requests": 2474,
+          "rejected_rate_limit": 0,
+          "cache_exact_hits": 0,
+          "cache_semantic_hits": 0,
+          "cache_misses": 0,
+          "upstream_attempts": 2720,
+          "upstream_failures": 249,
+          "fallback_successes": 220,
+          "failed_requests": 3,
+          "midstream_failures": 0,
+          "idempotent_replays": 0,
+          "idempotency_conflicts": 0,
+          "client_disconnects": 133
+        },
+        "usage": {
+          "default": {
+            "requests": 2474,
+            "upstream_calls_billed": 2471,
+            "cache_hits": 0,
+            "input_tokens": 36965,
+            "output_tokens": 498998,
+            "cost_usd": 0.2531954999999999,
+            "saved_usd": 0.0
+          }
+        },
+        "retry_budget": {
+          "tokens": 100.0,
+          "spent": 246,
+          "denied": 0
+        },
+        "cache": {
+          "exact_entries": 0,
+          "semantic_entries": 0,
+          "embedder": null
+        },
+        "idempotency_jobs": 0,
+        "spans_exported": 5192
+      },
+      "name": "err10_drop5_retry_idem_off",
+      "error_rate": 0.1,
+      "fallback": true,
+      "idempotency": false,
+      "client_flags": [
+        "--drop-rate",
+        "0.05",
+        "--client-retries",
+        "2",
+        "--client-timeout",
+        "30"
+      ]
+    },
+    {
+      "logical_requests": 2356,
+      "http_requests": 2499,
+      "logical_success_rate": 1.0,
+      "first_attempt_success_rate": 0.9435483870967742,
+      "client_errors_first_attempt": {
+        "client_drop": 127,
+        "http_502": 6
+      },
+      "ttft_s_success": {
+        "p50": 0.5086802915029693,
+        "p95": 1.067894260500907,
+        "p99": 2.699070249855867,
+        "mean": 0.5893785359490561,
+        "n": 2356
+      },
+      "total_s_success": {
+        "p50": 2.8719185205118265,
+        "p95": 10.624626937496942,
+        "p99": 15.729091626880106,
+        "mean": 3.861993094325592,
+        "n": 2356
+      },
+      "ttft_s_by_gateway_attempts": {
+        "1": {
+          "p50": 0.49041691597085446,
+          "p95": 0.8928308414411728,
+          "p99": 1.1362342910002918,
+          "mean": 0.5055016995927957,
+          "n": 2113
+        },
+        "2": {
+          "p50": 0.768179832957685,
+          "p95": 2.7151662456279153,
+          "p99": 3.1178565860295198,
+          "mean": 1.2477325098870797,
+          "n": 219
+        },
+        "3": {
+          "p50": 1.7603338334884029,
+          "p95": 4.658881727646803,
+          "p99": 4.935914893061854,
+          "mean": 1.9665549912970164,
+          "n": 24
+        }
+      },
+      "gateway_attempts_hist_success": {
+        "1": 2113,
+        "2": 219,
+        "3": 24
+      },
+      "upstream_faults_injected": {
+        "timeout": 99,
+        "500": 93,
+        "429": 93
+      },
+      "upstream_calls_total": 2641,
+      "upstream_fault_rate_observed": 0.1079136690647482,
+      "billed_upstream_records": 2356,
+      "billed_logical_ids": 2356,
+      "duplicate_billed_logical": 0,
+      "duplicate_extra_billed_calls": 0,
+      "duplicate_extra_input_tokens": 0,
+      "duplicate_extra_output_tokens": 0,
+      "idempotent_replays_seen_by_client": 137,
+      "gateway_stats": {
+        "stats": {
+          "requests": 2499,
+          "rejected_rate_limit": 0,
+          "cache_exact_hits": 0,
+          "cache_semantic_hits": 0,
+          "cache_misses": 0,
+          "upstream_attempts": 2641,
+          "upstream_failures": 285,
+          "fallback_successes": 243,
+          "failed_requests": 6,
+          "midstream_failures": 0,
+          "idempotent_replays": 137,
+          "idempotency_conflicts": 0,
+          "client_disconnects": 0
+        },
+        "usage": {
+          "default": {
+            "requests": 2499,
+            "upstream_calls_billed": 2356,
+            "cache_hits": 0,
+            "input_tokens": 35240,
+            "output_tokens": 498872,
+            "cost_usd": 0.2529599999999998,
+            "saved_usd": 0.0
+          }
+        },
+        "retry_budget": {
+          "tokens": 99.0,
+          "spent": 279,
+          "denied": 0
+        },
+        "cache": {
+          "exact_entries": 0,
+          "semantic_entries": 0,
+          "embedder": null
+        },
+        "idempotency_jobs": 2356,
+        "spans_exported": 4999
+      },
+      "name": "err10_drop5_retry_idem_on",
+      "error_rate": 0.1,
+      "fallback": true,
+      "idempotency": true,
+      "client_flags": [
+        "--drop-rate",
+        "0.05",
+        "--client-retries",
+        "2",
+        "--client-timeout",
+        "30",
+        "--idempotency"
+      ]
+    }
+  ]
+}

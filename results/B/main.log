@@ -1,0 +1,11 @@
+[B] baseline_0pct_fallback_on
+{"logical_success_rate": 1.0, "duplicate_billed_logical": 0, "first_attempt_success_rate": 1.0}
+[B] err10_fallback_off
+{"logical_success_rate": 0.8906309751434034, "duplicate_billed_logical": 0, "first_attempt_success_rate": 0.8906309751434034}
+[B] err10_fallback_on
+{"logical_success_rate": 0.9991492981709911, "duplicate_billed_logical": 0, "first_attempt_success_rate": 0.9991492981709911}
+[B] err10_drop5_retry_idem_off
+{"logical_success_rate": 1.0, "duplicate_billed_logical": 125, "first_attempt_success_rate": 0.9452289259734703}
+[B] err10_drop5_retry_idem_on
+{"logical_success_rate": 1.0, "duplicate_billed_logical": 0, "first_attempt_success_rate": 0.9435483870967742}
+[B] done: ~/Development/llm-gateway-bench/results/B/main

@@ -211,6 +211,9 @@ async def test_genai_semconv_spans(stack):
     server = [s for s in spans if s.name == "chat cheap"]
     client = [s for s in spans if s.name == "chat claude-haiku-5-5"]
     assert server and client
+    assert client[0].parent is not None
+    assert client[0].parent.span_id == server[0].context.span_id
+    assert client[0].context.trace_id == server[0].context.trace_id
     a = dict(client[0].attributes)
     assert a["gen_ai.operation.name"] == "chat"
     assert a["gen_ai.provider.name"] == "mock-a"
@@ -243,3 +246,11 @@ async def test_seeded_requests_get_independent_faults_per_attempt(stack):
         oks += r.status_code == 200
     assert oks >= 18  # P(6 failures in a row) = 1/64 per request
     assert gw.stats.client_disconnects == 0
+
+
+async def test_incoming_traceparent_is_continued(stack):
+    c, gw, _ = await stack()
+    tp = "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01"
+    await c.post("/v1/chat/completions", json=OA, headers={"traceparent": tp})
+    server = [s for s in gw.tel.memory.get_finished_spans() if s.name == "chat cheap"][0]
+    assert format(server.context.trace_id, "032x") == "0af7651916cd43dd8448eb211c80319c"

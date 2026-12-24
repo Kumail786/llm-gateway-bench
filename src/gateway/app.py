@@ -22,6 +22,7 @@ import aiohttp
 import orjson
 from fastapi import FastAPI, Request
 from fastapi.responses import Response, StreamingResponse
+from opentelemetry import propagate, trace
 from opentelemetry.trace import SpanKind, Status, StatusCode
 
 from .cache import (
@@ -78,6 +79,7 @@ class Ctx:
     t_start: float
     admit_ts: float
     meta: dict[str, str] = field(default_factory=dict)
+    otel_parent: Any = None  # W3C trace context extracted from the client request
 
 
 @dataclass
@@ -193,6 +195,8 @@ class Gateway:
         rid = uuid.uuid4().hex
         fwd["x-gateway-request-id"] = rid
         ctx = Ctx(api, tenant, tcfg, req, decision, fwd, rid, t_start, admit_ts)
+        if self.tel.enabled:
+            ctx.otel_parent = propagate.extract(request.headers)
         self.ledger.record_request(tenant)
 
         idem_key = request.headers.get("idempotency-key")
@@ -260,7 +264,7 @@ class Gateway:
         req = ctx.req
         logical = ctx.decision.logical_model
         span = self.tel.tracer.start_span(
-            f"chat {logical}", kind=SpanKind.SERVER,
+            f"chat {logical}", kind=SpanKind.SERVER, context=ctx.otel_parent,
             attributes={
                 "gen_ai.operation.name": "chat",
                 "gen_ai.request.model": req.model,
@@ -273,6 +277,9 @@ class Gateway:
             })
         if req.temperature is not None:
             span.set_attribute("gen_ai.request.temperature", req.temperature)
+        span_ctx = trace.set_span_in_context(span)
+        if self.tel.enabled:
+            propagate.inject(ctx.fwd_headers, context=span_ctx)  # traceparent to the upstream
         base_meta = {
             "x-gateway-request-id": ctx.request_id,
             "x-gateway-logical-model": logical,
@@ -342,7 +349,7 @@ class Gateway:
                     self.stats.upstream_failures += 1
                     host, port = self.providers[a.provider].host_port()
                     s = self.tel.tracer.start_span(
-                        f"chat {a.model}", kind=SpanKind.CLIENT,
+                        f"chat {a.model}", kind=SpanKind.CLIENT, context=span_ctx,
                         start_time=int((time.time() - a.duration_s) * 1e9),
                         attributes={"gen_ai.operation.name": "chat",
                                     "gen_ai.provider.name": a.provider, "gen_ai.system": a.provider,
@@ -386,7 +393,7 @@ class Gateway:
             host, port = prov.host_port()
             att = res.attempts[-1]
             up_span = self.tel.tracer.start_span(
-                f"chat {stream.model}", kind=SpanKind.CLIENT,
+                f"chat {stream.model}", kind=SpanKind.CLIENT, context=span_ctx,
                 start_time=int((time.time() - att.duration_s) * 1e9),
                 attributes={"gen_ai.operation.name": "chat", "gen_ai.provider.name": stream.provider,
                             "gen_ai.system": stream.provider, "gen_ai.request.model": stream.model,
