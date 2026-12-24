@@ -1,0 +1,21 @@
+[A] direct c=100 other_cpu=44.5%
+    rps=24.9 ttft_p50=0.5089379589771852 p99=1.078455083048902 errors={}
+[A] gateway c=100 other_cpu=63.8%
+    rps=24.9 ttft_p50=0.5099327089847066 p99=1.0793389749946067 errors={}
+[A] direct c=250 other_cpu=47.4%
+    rps=65.4 ttft_p50=0.5031235419446602 p99=1.1116456159739747 errors={}
+[A] gateway c=250 other_cpu=55.3%
+    rps=65.3 ttft_p50=0.5034829169744626 p99=1.1120532485551657 errors={}
+[A] direct c=500 other_cpu=73.6%
+    rps=129.7 ttft_p50=0.4997585419914685 p99=1.1477526545594443 errors={}
+[A] gateway c=500 other_cpu=69.8%
+    rps=129.5 ttft_p50=0.5025362494925503 p99=1.1499639267422026 errors={}
+[A] direct c=750 other_cpu=60.6%
+    rps=193.0 ttft_p50=0.5023451250162907 p99=1.1439032390969806 errors={}
+[A] gateway c=750 other_cpu=34.9%
+    rps=192.0 ttft_p50=0.5432501879695337 p99=1.1893576061952627 errors={}
+[A] direct c=1000 other_cpu=158.3%
+    rps=259.5 ttft_p50=0.5014314584841486 p99=1.1243736780958713 errors={}
+[A] gateway c=1000 other_cpu=56.9%
+    rps=251.5 ttft_p50=0.6679625624965411 p99=1.3405704035045352 errors={}
+[A] done: ~/Development/llm-gateway-bench/results/A/main

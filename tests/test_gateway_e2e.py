@@ -229,3 +229,17 @@ async def test_midstream_failure_is_reported_not_retried(stack):
     assert b'"error"' in r.content
     assert gw.stats.midstream_failures == 1
     assert r.headers["x-gateway-attempts"] == "1"
+
+
+async def test_seeded_requests_get_independent_faults_per_attempt(stack):
+    # Same x-mock-seed on every attempt must not mean the same fault on every attempt.
+    flaky = {"error_rate": 0.5, "error_mix": {"500": 1}}
+    c, gw, _ = await stack(mock_a=flaky, mock_b=flaky,
+                           cfg={"cache": {"exact_enabled": False},
+                                "resilience": {"max_attempts": 6}})
+    oks = 0
+    for i in range(20):
+        r = await c.post("/v1/chat/completions", json=OA, headers={"x-mock-seed": f"s{i}"})
+        oks += r.status_code == 200
+    assert oks >= 18  # P(6 failures in a row) = 1/64 per request
+    assert gw.stats.client_disconnects == 0

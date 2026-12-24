@@ -77,16 +77,22 @@ class Draw:
     cut_at: int
 
 
-def draw(p: Profile, rng: random.Random, max_tokens: int, overrides: dict[str, str]) -> Draw:
+def draw(p: Profile, rng: random.Random, max_tokens: int, overrides: dict[str, str],
+         fault_rng: random.Random | None = None) -> Draw:
+    """Timing and length come from `rng` (seeded per request when the client sends
+    x-mock-seed). Faults come from `fault_rng`, which is never seeded per request:
+    otherwise a retry of the same request would hit the same fault on every
+    attempt and every provider."""
+    fault_rng = fault_rng or rng
     ttft = max(p.ttft_min_s, p.ttft_median_s * math.exp(rng.gauss(0.0, p.ttft_sigma)))
     tps = max(p.tps_min, rng.gauss(p.tps_mean, p.tps_sd))
     n = int(round(p.out_median_tokens * math.exp(rng.gauss(0.0, p.out_sigma))))
     n = max(p.out_min_tokens, min(max_tokens, n))
     fault = None
-    u = rng.random()
+    u = fault_rng.random()
     if u < p.error_rate:
         kinds = list(p.error_mix)
-        fault = rng.choices(kinds, weights=[p.error_mix[k] for k in kinds])[0]
+        fault = fault_rng.choices(kinds, weights=[p.error_mix[k] for k in kinds])[0]
     elif u < p.error_rate + p.midstream_error_rate:
         fault = "midstream"
     cut_at = rng.randint(1, max(1, n - 1))
@@ -144,7 +150,7 @@ class MockProvider:
         max_tokens = int(body.get("max_tokens") or body.get("max_completion_tokens") or 4096)
         ov = {k: v for k, v in request.headers.items() if k.lower().startswith("x-mock-")}
         ov = {k.lower(): v for k, v in ov.items()}
-        d = draw(self.p, rng, max_tokens, ov)
+        d = draw(self.p, rng, max_tokens, ov, fault_rng=self.rng)
         model = body.get("model", "mock")
         in_tok = _prompt_tokens(body)
         rec = {"ts": time.time(), "provider": self.name, "pid": os.getpid(),
@@ -152,7 +158,7 @@ class MockProvider:
                "gateway_request_id": request.headers.get("x-gateway-request-id"),
                "model": model}
         if d.fault in ("429", "500"):
-            await asyncio.sleep(min(d.ttft, 0.2) * rng.random())  # errors come back fast
+            await asyncio.sleep(min(d.ttft, 0.2) * self.rng.random())  # errors come back fast
             self.ledger.write({**rec, "fault": d.fault, "billed": False})
             status = int(d.fault)
             headers = {"retry-after": str(self.p.retry_after_s)} if status == 429 else {}

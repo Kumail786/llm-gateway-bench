@@ -1,0 +1,1367 @@
+{
+  "settings": {
+    "levels": [
+      100,
+      250,
+      500,
+      750,
+      1000
+    ],
+    "duration_s": 60,
+    "warmup_s": 15,
+    "ramp_s": 5,
+    "loadgen_procs": 4,
+    "mock_workers": 4,
+    "gateway_workers": 1,
+    "telemetry": "counting",
+    "max_tokens": 1024,
+    "mock_profile": "configs/mock-realistic.yaml",
+    "modes": [
+      "direct",
+      "gateway"
+    ]
+  },
+  "machine": {
+    "cpu": "Apple M2 Pro",
+    "logical_cpus": 10,
+    "physical_cpus": 10,
+    "perf_cores": "6",
+    "eff_cores": "4",
+    "mem_gb": 16.0,
+    "os": "Darwin 15.7.4",
+    "python": "3.12.11",
+    "fd_limit": [
+      1048576,
+      9223372036854775807
+    ]
+  },
+  "runs": [
+    {
+      "file": "~/Development/llm-gateway-bench/results/A/main/direct-c100.jsonl",
+      "concurrency": 100,
+      "requests_total": 1526,
+      "requests_in_window": 1121,
+      "window_s": 45.0,
+      "success_in_window": 1121,
+      "success_rate_in_window": 1.0,
+      "rps_completed": 24.91111111111111,
+      "tokens_per_s_delivered": 5501.0,
+      "ttft_s": {
+        "p50": 0.5089379589771852,
+        "p95": 0.8925824579782784,
+        "p99": 1.078455083048902,
+        "mean": 0.5357815424254206,
+        "n": 1121
+      },
+      "total_s": {
+        "p50": 2.853426292014774,
+        "p95": 10.77449754200643,
+        "p99": 16.006527866586094,
+        "mean": 3.9955991795189956,
+        "n": 1121
+      },
+      "errors": {},
+      "mode": "direct",
+      "resources": {
+        "system_cpu_pct": {
+          "mean": 26.2,
+          "max": 46.5
+        },
+        "load1": {
+          "mean": 3.4,
+          "max": 4.0
+        },
+        "mem_available_mb": {
+          "mean": 3988.9,
+          "max": 4278.0
+        },
+        "mock_cpu_pct": {
+          "mean": 12.7,
+          "max": 16.9
+        },
+        "mock_rss_mb": {
+          "mean": 95.6,
+          "max": 111.8
+        },
+        "loadgen_cpu_pct": {
+          "mean": 22.6,
+          "max": 30.2
+        },
+        "loadgen_rss_mb": {
+          "mean": 149.3,
+          "max": 150.7
+        }
+      },
+      "contention_before": {
+        "other_cpu_pct_total": 44.5,
+        "top": [
+          {
+            "name": "2.1.358",
+            "cpu_pct": 11.4
+          },
+          {
+            "name": "Google Chrome",
+            "cpu_pct": 10.9
+          },
+          {
+            "name": "2.1.353",
+            "cpu_pct": 2.9
+          },
+          {
+            "name": "Terminal",
+            "cpu_pct": 2.1
+          },
+          {
+            "name": "logioptionsplus_agent",
+            "cpu_pct": 1.6
+          },
+          {
+            "name": "WindowManager",
+            "cpu_pct": 1.6
+          },
+          {
+            "name": "Python",
+            "cpu_pct": 1.6
+          },
+          {
+            "name": "2.1.358",
+            "cpu_pct": 1.6
+          }
+        ],
+        "load_avg": [
+          3.5205078125,
+          2.77197265625,
+          2.39990234375
+        ],
+        "logical_cpus": 10
+      }
+    },
+    {
+      "file": "~/Development/llm-gateway-bench/results/A/main/gateway-c100.jsonl",
+      "concurrency": 100,
+      "requests_total": 1526,
+      "requests_in_window": 1121,
+      "window_s": 45.0,
+      "success_in_window": 1121,
+      "success_rate_in_window": 1.0,
+      "rps_completed": 24.91111111111111,
+      "tokens_per_s_delivered": 5501.0,
+      "ttft_s": {
+        "p50": 0.5099327089847066,
+        "p95": 0.893520166981034,
+        "p99": 1.0793389749946067,
+        "mean": 0.5368968685459072,
+        "n": 1121
+      },
+      "total_s": {
+        "p50": 2.8523898330167867,
+        "p95": 10.776615125010721,
+        "p99": 16.007965733180733,
+        "mean": 3.9965157785339085,
+        "n": 1121
+      },
+      "errors": {},
+      "mode": "gateway",
+      "resources": {
+        "system_cpu_pct": {
+          "mean": 28.4,
+          "max": 75.4
+        },
+        "load1": {
+          "mean": 3.0,
+          "max": 3.5
+        },
+        "mem_available_mb": {
+          "mean": 4060.8,
+          "max": 4498.5
+        },
+        "mock_cpu_pct": {
+          "mean": 11.4,
+          "max": 17.1
+        },
+        "mock_rss_mb": {
+          "mean": 108.3,
+          "max": 108.7
+        },
+        "gateway_cpu_pct": {
+          "mean": 19.6,
+          "max": 29.0
+        },
+        "gateway_rss_mb": {
+          "mean": 76.8,
+          "max": 79.3
+        },
+        "loadgen_cpu_pct": {
+          "mean": 25.2,
+          "max": 35.8
+        },
+        "loadgen_rss_mb": {
+          "mean": 164.5,
+          "max": 165.3
+        }
+      },
+      "contention_before": {
+        "other_cpu_pct_total": 63.8,
+        "top": [
+          {
+            "name": "Google Chrome",
+            "cpu_pct": 15.9
+          },
+          {
+            "name": "2.1.358",
+            "cpu_pct": 15.2
+          },
+          {
+            "name": "git",
+            "cpu_pct": 5.2
+          },
+          {
+            "name": "Finder",
+            "cpu_pct": 4.6
+          },
+          {
+            "name": "git-remote-https",
+            "cpu_pct": 2.8
+          },
+          {
+            "name": "2.1.358",
+            "cpu_pct": 2.2
+          },
+          {
+            "name": "2.1.358",
+            "cpu_pct": 1.6
+          },
+          {
+            "name": "WhatsApp",
+            "cpu_pct": 1.5
+          }
+        ],
+        "load_avg": [
+          3.04345703125,
+          2.81640625,
+          2.44970703125
+        ],
+        "logical_cpus": 10
+      },
+      "gateway_stats": {
+        "stats": {
+          "requests": 1526,
+          "rejected_rate_limit": 0,
+          "cache_exact_hits": 0,
+          "cache_semantic_hits": 0,
+          "cache_misses": 1526,
+          "upstream_attempts": 1526,
+          "upstream_failures": 0,
+          "fallback_successes": 0,
+          "failed_requests": 0,
+          "midstream_failures": 0,
+          "idempotent_replays": 0,
+          "idempotency_conflicts": 0,
+          "client_disconnects": 0
+        },
+        "usage": {
+          "default": {
+            "requests": 1526,
+            "upstream_calls_billed": 1526,
+            "cache_hits": 0,
+            "input_tokens": 22790,
+            "output_tokens": 337175,
+            "cost_usd": 0.1708665000000003,
+            "saved_usd": 0.0
+          }
+        },
+        "retry_budget": {
+          "tokens": 100.0,
+          "spent": 0,
+          "denied": 0
+        },
+        "cache": {
+          "exact_entries": 1526,
+          "semantic_entries": 0,
+          "embedder": null
+        },
+        "idempotency_jobs": 0,
+        "spans_exported": 3046
+      }
+    },
+    {
+      "file": "~/Development/llm-gateway-bench/results/A/main/direct-c250.jsonl",
+      "concurrency": 250,
+      "requests_total": 3945,
+      "requests_in_window": 2941,
+      "window_s": 45.0,
+      "success_in_window": 2941,
+      "success_rate_in_window": 1.0,
+      "rps_completed": 65.35555555555555,
+      "tokens_per_s_delivered": 13773.022222222222,
+      "ttft_s": {
+        "p50": 0.5031235419446602,
+        "p95": 0.8820940000005066,
+        "p99": 1.1116456159739747,
+        "mean": 0.5320323828952531,
+        "n": 2941
+      },
+      "total_s": {
+        "p50": 2.8128815829986706,
+        "p95": 10.432146416977048,
+        "p99": 15.47112740039592,
+        "mean": 3.8459865768730097,
+        "n": 2941
+      },
+      "errors": {},
+      "mode": "direct",
+      "resources": {
+        "system_cpu_pct": {
+          "mean": 24.0,
+          "max": 69.5
+        },
+        "load1": {
+          "mean": 2.6,
+          "max": 3.3
+        },
+        "mem_available_mb": {
+          "mean": 4215.7,
+          "max": 4379.2
+        },
+        "mock_cpu_pct": {
+          "mean": 26.1,
+          "max": 40.9
+        },
+        "mock_rss_mb": {
+          "mean": 140.5,
+          "max": 143.9
+        },
+        "loadgen_cpu_pct": {
+          "mean": 52.1,
+          "max": 77.0
+        },
+        "loadgen_rss_mb": {
+          "mean": 207.8,
+          "max": 208.7
+        }
+      },
+      "contention_before": {
+        "other_cpu_pct_total": 47.4,
+        "top": [
+          {
+            "name": "Google Chrome",
+            "cpu_pct": 15.5
+          },
+          {
+            "name": "2.1.358",
+            "cpu_pct": 6.7
+          },
+          {
+            "name": "Finder",
+            "cpu_pct": 5.3
+          },
+          {
+            "name": "2.1.358",
+            "cpu_pct": 2.7
+          },
+          {
+            "name": "Terminal",
+            "cpu_pct": 2.0
+          },
+          {
+            "name": "logioptionsplus_agent",
+            "cpu_pct": 1.8
+          },
+          {
+            "name": "WhatsApp",
+            "cpu_pct": 1.4
+          },
+          {
+            "name": "Python",
+            "cpu_pct": 1.2
+          }
+        ],
+        "load_avg": [
+          2.77685546875,
+          2.783203125,
+          2.466796875
+        ],
+        "logical_cpus": 10
+      }
+    },
+    {
+      "file": "~/Development/llm-gateway-bench/results/A/main/gateway-c250.jsonl",
+      "concurrency": 250,
+      "requests_total": 3942,
+      "requests_in_window": 2939,
+      "window_s": 45.0,
+      "success_in_window": 2939,
+      "success_rate_in_window": 1.0,
+      "rps_completed": 65.31111111111112,
+      "tokens_per_s_delivered": 13766.711111111112,
+      "ttft_s": {
+        "p50": 0.5034829169744626,
+        "p95": 0.8840179006103425,
+        "p99": 1.1120532485551657,
+        "mean": 0.5327899849100167,
+        "n": 2939
+      },
+      "total_s": {
+        "p50": 2.8151305409846827,
+        "p95": 10.441375579097075,
+        "p99": 15.47281119767343,
+        "mean": 3.8473944669523963,
+        "n": 2939
+      },
+      "errors": {},
+      "mode": "gateway",
+      "resources": {
+        "system_cpu_pct": {
+          "mean": 30.4,
+          "max": 50.7
+        },
+        "load1": {
+          "mean": 4.0,
+          "max": 4.6
+        },
+        "mem_available_mb": {
+          "mean": 4127.3,
+          "max": 4366.2
+        },
+        "mock_cpu_pct": {
+          "mean": 19.7,
+          "max": 24.2
+        },
+        "mock_rss_mb": {
+          "mean": 103.3,
+          "max": 105.5
+        },
+        "gateway_cpu_pct": {
+          "mean": 35.1,
+          "max": 40.0
+        },
+        "gateway_rss_mb": {
+          "mean": 89.0,
+          "max": 93.0
+        },
+        "loadgen_cpu_pct": {
+          "mean": 47.2,
+          "max": 57.4
+        },
+        "loadgen_rss_mb": {
+          "mean": 167.4,
+          "max": 173.3
+        }
+      },
+      "contention_before": {
+        "other_cpu_pct_total": 55.3,
+        "top": [
+          {
+            "name": "Google Chrome",
+            "cpu_pct": 13.0
+          },
+          {
+            "name": "2.1.358",
+            "cpu_pct": 8.9
+          },
+          {
+            "name": "Finder",
+            "cpu_pct": 8.4
+          },
+          {
+            "name": "uv",
+            "cpu_pct": 5.3
+          },
+          {
+            "name": "2.1.353",
+            "cpu_pct": 1.6
+          },
+          {
+            "name": "WhatsApp",
+            "cpu_pct": 1.5
+          },
+          {
+            "name": "Python",
+            "cpu_pct": 1.5
+          },
+          {
+            "name": "2.1.358",
+            "cpu_pct": 1.3
+          }
+        ],
+        "load_avg": [
+          3.103515625,
+          2.85791015625,
+          2.5205078125
+        ],
+        "logical_cpus": 10
+      },
+      "gateway_stats": {
+        "stats": {
+          "requests": 3942,
+          "rejected_rate_limit": 0,
+          "cache_exact_hits": 0,
+          "cache_semantic_hits": 0,
+          "cache_misses": 3942,
+          "upstream_attempts": 3942,
+          "upstream_failures": 0,
+          "fallback_successes": 0,
+          "failed_requests": 0,
+          "midstream_failures": 0,
+          "idempotent_replays": 0,
+          "idempotency_conflicts": 0,
+          "client_disconnects": 0
+        },
+        "usage": {
+          "default": {
+            "requests": 3942,
+            "upstream_calls_billed": 3942,
+            "cache_hits": 0,
+            "input_tokens": 59030,
+            "output_tokens": 834769,
+            "cost_usd": 0.4232875000000009,
+            "saved_usd": 0.0
+          }
+        },
+        "retry_budget": {
+          "tokens": 100.0,
+          "spent": 0,
+          "denied": 0
+        },
+        "cache": {
+          "exact_entries": 3942,
+          "semantic_entries": 0,
+          "embedder": null
+        },
+        "idempotency_jobs": 0,
+        "spans_exported": 7868
+      }
+    },
+    {
+      "file": "~/Development/llm-gateway-bench/results/A/main/direct-c500.jsonl",
+      "concurrency": 500,
+      "requests_total": 7890,
+      "requests_in_window": 5835,
+      "window_s": 45.0,
+      "success_in_window": 5835,
+      "success_rate_in_window": 1.0,
+      "rps_completed": 129.66666666666666,
+      "tokens_per_s_delivered": 27249.88888888889,
+      "ttft_s": {
+        "p50": 0.4997585419914685,
+        "p95": 0.8836269203980919,
+        "p99": 1.1477526545594443,
+        "mean": 0.5325310384441784,
+        "n": 5835
+      },
+      "total_s": {
+        "p50": 2.8461307089892216,
+        "p95": 10.152382758195746,
+        "p99": 15.96958059607539,
+        "mean": 3.839343859364826,
+        "n": 5835
+      },
+      "errors": {},
+      "mode": "direct",
+      "resources": {
+        "system_cpu_pct": {
+          "mean": 33.7,
+          "max": 63.8
+        },
+        "load1": {
+          "mean": 2.9,
+          "max": 3.4
+        },
+        "mem_available_mb": {
+          "mean": 4059.5,
+          "max": 4295.0
+        },
+        "mock_cpu_pct": {
+          "mean": 39.6,
+          "max": 48.6
+        },
+        "mock_rss_mb": {
+          "mean": 125.9,
+          "max": 156.2
+        },
+        "loadgen_cpu_pct": {
+          "mean": 79.1,
+          "max": 103.4
+        },
+        "loadgen_rss_mb": {
+          "mean": 183.5,
+          "max": 221.5
+        }
+      },
+      "contention_before": {
+        "other_cpu_pct_total": 73.6,
+        "top": [
+          {
+            "name": "Python",
+            "cpu_pct": 28.2
+          },
+          {
+            "name": "Google Chrome",
+            "cpu_pct": 8.4
+          },
+          {
+            "name": "2.1.358",
+            "cpu_pct": 7.4
+          },
+          {
+            "name": "Finder",
+            "cpu_pct": 5.8
+          },
+          {
+            "name": "2.1.353",
+            "cpu_pct": 5.6
+          },
+          {
+            "name": "2.1.358",
+            "cpu_pct": 2.8
+          },
+          {
+            "name": "Terminal",
+            "cpu_pct": 2.6
+          },
+          {
+            "name": "WhatsApp",
+            "cpu_pct": 1.9
+          }
+        ],
+        "load_avg": [
+          2.96728515625,
+          3.00341796875,
+          2.615234375
+        ],
+        "logical_cpus": 10
+      }
+    },
+    {
+      "file": "~/Development/llm-gateway-bench/results/A/main/gateway-c500.jsonl",
+      "concurrency": 500,
+      "requests_total": 7880,
+      "requests_in_window": 5826,
+      "window_s": 45.0,
+      "success_in_window": 5826,
+      "success_rate_in_window": 1.0,
+      "rps_completed": 129.46666666666667,
+      "tokens_per_s_delivered": 27207.088888888888,
+      "ttft_s": {
+        "p50": 0.5025362494925503,
+        "p95": 0.8863327917206334,
+        "p99": 1.1499639267422026,
+        "mean": 0.5354049279700461,
+        "n": 5826
+      },
+      "total_s": {
+        "p50": 2.8485963539860677,
+        "p95": 10.155549562012311,
+        "p99": 15.974039469278068,
+        "mean": 3.8420923045798263,
+        "n": 5826
+      },
+      "errors": {},
+      "mode": "gateway",
+      "resources": {
+        "system_cpu_pct": {
+          "mean": 44.8,
+          "max": 83.7
+        },
+        "load1": {
+          "mean": 4.2,
+          "max": 4.5
+        },
+        "mem_available_mb": {
+          "mean": 4083.2,
+          "max": 4364.2
+        },
+        "mock_cpu_pct": {
+          "mean": 45.5,
+          "max": 73.6
+        },
+        "mock_rss_mb": {
+          "mean": 129.3,
+          "max": 130.6
+        },
+        "gateway_cpu_pct": {
+          "mean": 70.7,
+          "max": 82.2
+        },
+        "gateway_rss_mb": {
+          "mean": 111.7,
+          "max": 116.6
+        },
+        "loadgen_cpu_pct": {
+          "mean": 94.0,
+          "max": 117.4
+        },
+        "loadgen_rss_mb": {
+          "mean": 166.5,
+          "max": 169.2
+        }
+      },
+      "contention_before": {
+        "other_cpu_pct_total": 69.8,
+        "top": [
+          {
+            "name": "Google Chrome",
+            "cpu_pct": 16.5
+          },
+          {
+            "name": "Agent",
+            "cpu_pct": 9.3
+          },
+          {
+            "name": "2.1.353",
+            "cpu_pct": 6.9
+          },
+          {
+            "name": "Finder",
+            "cpu_pct": 5.7
+          },
+          {
+            "name": "2.1.358",
+            "cpu_pct": 3.4
+          },
+          {
+            "name": "Terminal",
+            "cpu_pct": 3.1
+          },
+          {
+            "name": "2.1.358",
+            "cpu_pct": 3.0
+          },
+          {
+            "name": "2.1.358",
+            "cpu_pct": 2.7
+          }
+        ],
+        "load_avg": [
+          3.29443359375,
+          3.06787109375,
+          2.67138671875
+        ],
+        "logical_cpus": 10
+      },
+      "gateway_stats": {
+        "stats": {
+          "requests": 7880,
+          "rejected_rate_limit": 0,
+          "cache_exact_hits": 0,
+          "cache_semantic_hits": 0,
+          "cache_misses": 7880,
+          "upstream_attempts": 7880,
+          "upstream_failures": 0,
+          "fallback_successes": 0,
+          "failed_requests": 0,
+          "midstream_failures": 0,
+          "idempotent_replays": 0,
+          "idempotency_conflicts": 0,
+          "client_disconnects": 0
+        },
+        "usage": {
+          "default": {
+            "requests": 7880,
+            "upstream_calls_billed": 7880,
+            "cache_hits": 0,
+            "input_tokens": 118100,
+            "output_tokens": 1661572,
+            "cost_usd": 0.842595999999996,
+            "saved_usd": 0.0
+          }
+        },
+        "retry_budget": {
+          "tokens": 100.0,
+          "spent": 0,
+          "denied": 0
+        },
+        "cache": {
+          "exact_entries": 7880,
+          "semantic_entries": 0,
+          "embedder": null
+        },
+        "idempotency_jobs": 0,
+        "spans_exported": 15758
+      }
+    },
+    {
+      "file": "~/Development/llm-gateway-bench/results/A/main/direct-c750.jsonl",
+      "concurrency": 750,
+      "requests_total": 11765,
+      "requests_in_window": 8687,
+      "window_s": 45.0,
+      "success_in_window": 8687,
+      "success_rate_in_window": 1.0,
+      "rps_completed": 193.04444444444445,
+      "tokens_per_s_delivered": 41156.71111111111,
+      "ttft_s": {
+        "p50": 0.5023451250162907,
+        "p95": 0.8932319954212288,
+        "p99": 1.1439032390969806,
+        "mean": 0.5339498337122927,
+        "n": 8687
+      },
+      "total_s": {
+        "p50": 2.8801043329876848,
+        "p95": 10.244446324877197,
+        "p99": 16.04652533949468,
+        "mean": 3.8821522823237578,
+        "n": 8687
+      },
+      "errors": {},
+      "mode": "direct",
+      "resources": {
+        "system_cpu_pct": {
+          "mean": 37.5,
+          "max": 71.9
+        },
+        "load1": {
+          "mean": 4.0,
+          "max": 4.8
+        },
+        "mem_available_mb": {
+          "mean": 4193.4,
+          "max": 4452.9
+        },
+        "mock_cpu_pct": {
+          "mean": 54.3,
+          "max": 83.4
+        },
+        "mock_rss_mb": {
+          "mean": 144.5,
+          "max": 158.9
+        },
+        "loadgen_cpu_pct": {
+          "mean": 106.6,
+          "max": 141.4
+        },
+        "loadgen_rss_mb": {
+          "mean": 166.1,
+          "max": 211.4
+        }
+      },
+      "contention_before": {
+        "other_cpu_pct_total": 60.6,
+        "top": [
+          {
+            "name": "Google Chrome",
+            "cpu_pct": 15.8
+          },
+          {
+            "name": "Finder",
+            "cpu_pct": 9.6
+          },
+          {
+            "name": "2.1.353",
+            "cpu_pct": 3.3
+          },
+          {
+            "name": "Agent",
+            "cpu_pct": 3.0
+          },
+          {
+            "name": "2.1.358",
+            "cpu_pct": 2.7
+          },
+          {
+            "name": "Terminal",
+            "cpu_pct": 2.3
+          },
+          {
+            "name": "Google Chrome Helper (Aperitif)",
+            "cpu_pct": 1.9
+          },
+          {
+            "name": "WhatsApp",
+            "cpu_pct": 1.6
+          }
+        ],
+        "load_avg": [
+          4.09375,
+          3.45361328125,
+          2.8583984375
+        ],
+        "logical_cpus": 10
+      }
+    },
+    {
+      "file": "~/Development/llm-gateway-bench/results/A/main/gateway-c750.jsonl",
+      "concurrency": 750,
+      "requests_total": 11696,
+      "requests_in_window": 8642,
+      "window_s": 45.0,
+      "success_in_window": 8642,
+      "success_rate_in_window": 1.0,
+      "rps_completed": 192.04444444444445,
+      "tokens_per_s_delivered": 40944.08888888889,
+      "ttft_s": {
+        "p50": 0.5432501879695337,
+        "p95": 0.9439912142872344,
+        "p99": 1.1893576061952627,
+        "mean": 0.5757936313483657,
+        "n": 8642
+      },
+      "total_s": {
+        "p50": 2.9106545414833818,
+        "p95": 10.271673681607348,
+        "p99": 16.109422913215823,
+        "mean": 3.9159024610059445,
+        "n": 8642
+      },
+      "errors": {},
+      "mode": "gateway",
+      "resources": {
+        "system_cpu_pct": {
+          "mean": 55.1,
+          "max": 74.4
+        },
+        "load1": {
+          "mean": 5.1,
+          "max": 6.5
+        },
+        "mem_available_mb": {
+          "mean": 3973.5,
+          "max": 4135.0
+        },
+        "mock_cpu_pct": {
+          "mean": 68.8,
+          "max": 82.9
+        },
+        "mock_rss_mb": {
+          "mean": 141.6,
+          "max": 154.0
+        },
+        "gateway_cpu_pct": {
+          "mean": 97.3,
+          "max": 99.0
+        },
+        "gateway_rss_mb": {
+          "mean": 143.9,
+          "max": 151.3
+        },
+        "loadgen_cpu_pct": {
+          "mean": 121.9,
+          "max": 137.1
+        },
+        "loadgen_rss_mb": {
+          "mean": 180.3,
+          "max": 185.5
+        }
+      },
+      "contention_before": {
+        "other_cpu_pct_total": 34.9,
+        "top": [
+          {
+            "name": "Google Chrome",
+            "cpu_pct": 6.7
+          },
+          {
+            "name": "Finder",
+            "cpu_pct": 4.1
+          },
+          {
+            "name": "2.1.358",
+            "cpu_pct": 2.4
+          },
+          {
+            "name": "2.1.358",
+            "cpu_pct": 1.6
+          },
+          {
+            "name": "logioptionsplus_agent",
+            "cpu_pct": 1.5
+          },
+          {
+            "name": "2.1.358",
+            "cpu_pct": 1.4
+          },
+          {
+            "name": "WhatsApp",
+            "cpu_pct": 1.3
+          },
+          {
+            "name": "Python",
+            "cpu_pct": 1.3
+          }
+        ],
+        "load_avg": [
+          3.81787109375,
+          3.53857421875,
+          2.9453125
+        ],
+        "logical_cpus": 10
+      },
+      "gateway_stats": {
+        "stats": {
+          "requests": 11696,
+          "rejected_rate_limit": 0,
+          "cache_exact_hits": 0,
+          "cache_semantic_hits": 0,
+          "cache_misses": 11696,
+          "upstream_attempts": 11696,
+          "upstream_failures": 0,
+          "fallback_successes": 0,
+          "failed_requests": 0,
+          "midstream_failures": 0,
+          "idempotent_replays": 0,
+          "idempotency_conflicts": 0,
+          "client_disconnects": 0
+        },
+        "usage": {
+          "default": {
+            "requests": 11696,
+            "upstream_calls_billed": 11696,
+            "cache_hits": 0,
+            "input_tokens": 175340,
+            "output_tokens": 2481665,
+            "cost_usd": 1.2583665000000002,
+            "saved_usd": 0.0
+          }
+        },
+        "retry_budget": {
+          "tokens": 100.0,
+          "spent": 0,
+          "denied": 0
+        },
+        "cache": {
+          "exact_entries": 11696,
+          "semantic_entries": 0,
+          "embedder": null
+        },
+        "idempotency_jobs": 0,
+        "spans_exported": 23378
+      }
+    },
+    {
+      "file": "~/Development/llm-gateway-bench/results/A/main/direct-c1000.jsonl",
+      "concurrency": 1000,
+      "requests_total": 15754,
+      "requests_in_window": 11678,
+      "window_s": 45.0,
+      "success_in_window": 11678,
+      "success_rate_in_window": 1.0,
+      "rps_completed": 259.5111111111111,
+      "tokens_per_s_delivered": 54967.8,
+      "ttft_s": {
+        "p50": 0.5014314584841486,
+        "p95": 0.8908764963794962,
+        "p99": 1.1243736780958713,
+        "mean": 0.5329985305253907,
+        "n": 11678
+      },
+      "total_s": {
+        "p50": 2.8667238745256327,
+        "p95": 10.257157870545049,
+        "p99": 16.03784548326395,
+        "mean": 3.856122997504949,
+        "n": 11678
+      },
+      "errors": {},
+      "mode": "direct",
+      "resources": {
+        "system_cpu_pct": {
+          "mean": 46.8,
+          "max": 78.2
+        },
+        "load1": {
+          "mean": 6.3,
+          "max": 7.0
+        },
+        "mem_available_mb": {
+          "mean": 3936.1,
+          "max": 4110.4
+        },
+        "mock_cpu_pct": {
+          "mean": 73.9,
+          "max": 102.4
+        },
+        "mock_rss_mb": {
+          "mean": 132.1,
+          "max": 148.9
+        },
+        "loadgen_cpu_pct": {
+          "mean": 139.2,
+          "max": 185.1
+        },
+        "loadgen_rss_mb": {
+          "mean": 177.6,
+          "max": 190.1
+        }
+      },
+      "contention_before": {
+        "other_cpu_pct_total": 158.3,
+        "top": [
+          {
+            "name": "com.apple.WebKit.WebContent",
+            "cpu_pct": 95.7
+          },
+          {
+            "name": "Python",
+            "cpu_pct": 17.0
+          },
+          {
+            "name": "Google Chrome",
+            "cpu_pct": 8.0
+          },
+          {
+            "name": "Finder",
+            "cpu_pct": 7.6
+          },
+          {
+            "name": "2.1.353",
+            "cpu_pct": 3.5
+          },
+          {
+            "name": "2.1.358",
+            "cpu_pct": 2.8
+          },
+          {
+            "name": "WhatsApp",
+            "cpu_pct": 1.9
+          },
+          {
+            "name": "trustd",
+            "cpu_pct": 1.8
+          }
+        ],
+        "load_avg": [
+          7.1484375,
+          4.61181640625,
+          3.40380859375
+        ],
+        "logical_cpus": 10
+      }
+    },
+    {
+      "file": "~/Development/llm-gateway-bench/results/A/main/gateway-c1000.jsonl",
+      "concurrency": 1000,
+      "requests_total": 15176,
+      "requests_in_window": 11316,
+      "window_s": 45.0,
+      "success_in_window": 11316,
+      "success_rate_in_window": 1.0,
+      "rps_completed": 251.46666666666667,
+      "tokens_per_s_delivered": 53190.0,
+      "ttft_s": {
+        "p50": 0.6679625624965411,
+        "p95": 1.0758532079780707,
+        "p99": 1.3405704035045352,
+        "mean": 0.7010806521991003,
+        "n": 11316
+      },
+      "total_s": {
+        "p50": 2.9909284164896235,
+        "p95": 10.383333114761626,
+        "p99": 16.138752375071636,
+        "mean": 3.974566575971458,
+        "n": 11316
+      },
+      "errors": {},
+      "mode": "gateway",
+      "resources": {
+        "system_cpu_pct": {
+          "mean": 56.7,
+          "max": 80.4
+        },
+        "load1": {
+          "mean": 5.5,
+          "max": 7.3
+        },
+        "mem_available_mb": {
+          "mean": 3643.4,
+          "max": 4011.9
+        },
+        "mock_cpu_pct": {
+          "mean": 88.1,
+          "max": 112.9
+        },
+        "mock_rss_mb": {
+          "mean": 129.9,
+          "max": 166.9
+        },
+        "gateway_cpu_pct": {
+          "mean": 98.0,
+          "max": 99.3
+        },
+        "gateway_rss_mb": {
+          "mean": 173.8,
+          "max": 183.5
+        },
+        "loadgen_cpu_pct": {
+          "mean": 99.8,
+          "max": 112.1
+        },
+        "loadgen_rss_mb": {
+          "mean": 151.9,
+          "max": 201.6
+        }
+      },
+      "contention_before": {
+        "other_cpu_pct_total": 56.9,
+        "top": [
+          {
+            "name": "Google Chrome",
+            "cpu_pct": 15.0
+          },
+          {
+            "name": "Finder",
+            "cpu_pct": 7.7
+          },
+          {
+            "name": "2.1.358",
+            "cpu_pct": 3.3
+          },
+          {
+            "name": "2.1.358",
+            "cpu_pct": 2.1
+          },
+          {
+            "name": "2.1.358",
+            "cpu_pct": 1.9
+          },
+          {
+            "name": "2.1.353",
+            "cpu_pct": 1.9
+          },
+          {
+            "name": "2.1.358",
+            "cpu_pct": 1.8
+          },
+          {
+            "name": "mongod",
+            "cpu_pct": 1.6
+          }
+        ],
+        "load_avg": [
+          4.65478515625,
+          4.5087890625,
+          3.48291015625
+        ],
+        "logical_cpus": 10
+      },
+      "gateway_stats": {
+        "stats": {
+          "requests": 15176,
+          "rejected_rate_limit": 0,
+          "cache_exact_hits": 0,
+          "cache_semantic_hits": 0,
+          "cache_misses": 15176,
+          "upstream_attempts": 15176,
+          "upstream_failures": 0,
+          "fallback_successes": 0,
+          "failed_requests": 0,
+          "midstream_failures": 0,
+          "idempotent_replays": 0,
+          "idempotency_conflicts": 0,
+          "client_disconnects": 0
+        },
+        "usage": {
+          "default": {
+            "requests": 15176,
+            "upstream_calls_billed": 15176,
+            "cache_hits": 0,
+            "input_tokens": 227540,
+            "output_tokens": 3215073,
+            "cost_usd": 1.6302904999999972,
+            "saved_usd": 0.0
+          }
+        },
+        "retry_budget": {
+          "tokens": 100.0,
+          "spent": 0,
+          "denied": 0
+        },
+        "cache": {
+          "exact_entries": 15176,
+          "semantic_entries": 0,
+          "embedder": null
+        },
+        "idempotency_jobs": 0,
+        "spans_exported": 30346
+      }
+    }
+  ],
+  "paired": {
+    "100": {
+      "pairs": 1121,
+      "ttft_diff_s": {
+        "p50": 0.001003249955829233,
+        "p95": 0.002700165961869061,
+        "p99": 0.005392441374715368,
+        "mean": 0.0011153261204865778,
+        "n": 1121
+      },
+      "total_diff_s": {
+        "p50": 0.0007942919619381428,
+        "p95": 0.002824208000674844,
+        "p99": 0.005027191806584587,
+        "mean": 0.0009165990149127078,
+        "n": 1121
+      }
+    },
+    "250": {
+      "pairs": 2938,
+      "ttft_diff_s": {
+        "p50": 0.0007827919907867908,
+        "p95": 0.002311836578883231,
+        "p99": 0.004378970711259185,
+        "mean": 0.0007666886537358003,
+        "n": 2938
+      },
+      "total_diff_s": {
+        "p50": 0.0006274795450735837,
+        "p95": 0.002569837460760027,
+        "p99": 0.0040384806040674485,
+        "mean": 0.000465041496096733,
+        "n": 2938
+      }
+    },
+    "500": {
+      "pairs": 5825,
+      "ttft_diff_s": {
+        "p50": 0.0014855829649604857,
+        "p95": 0.012493208155501638,
+        "p99": 0.031338244064245575,
+        "mean": 0.0029537037539579644,
+        "n": 5825
+      },
+      "total_diff_s": {
+        "p50": 0.0013891660491935909,
+        "p95": 0.010358049429487438,
+        "p99": 0.022749089892022366,
+        "mean": 0.0024307070471158514,
+        "n": 5825
+      }
+    },
+    "750": {
+      "pairs": 8618,
+      "ttft_diff_s": {
+        "p50": 0.03209958298248239,
+        "p95": 0.13422865436587011,
+        "p99": 0.1809049524209695,
+        "mean": 0.04176823670244412,
+        "n": 8618
+      },
+      "total_diff_s": {
+        "p50": 0.02459195800474845,
+        "p95": 0.10428339628269895,
+        "p99": 0.15773586537339723,
+        "mean": 0.03270300849100326,
+        "n": 8618
+      }
+    },
+    "1000": {
+      "pairs": 11100,
+      "ttft_diff_s": {
+        "p50": 0.12699772903579287,
+        "p95": 0.31268365034193263,
+        "p99": 0.43518903576361495,
+        "mean": 0.16239206661933797,
+        "n": 11100
+      },
+      "total_diff_s": {
+        "p50": 0.09160958346910775,
+        "p95": 0.25396273655933316,
+        "p99": 0.35812326699262487,
+        "mean": 0.1171979604126164,
+        "n": 11100
+      }
+    }
+  }
+}

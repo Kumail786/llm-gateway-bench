@@ -280,6 +280,7 @@ class Gateway:
             "x-gateway-admit-ts": f"{ctx.admit_ts:.6f}",
         }
         cache_state = "n/a"
+        ended = False  # set before the last yield, so aclose() after it is not a disconnect
         try:
             # ---------------------------------------------------------- cache
             cacheable = (cfg.cache.exact_enabled or self.semantic is not None) and \
@@ -325,6 +326,7 @@ class Gateway:
                                      "gen_ai.usage.input_tokens": 0,
                                      "gen_ai.usage.output_tokens": 0,
                                      "gen_ai.response.finish_reasons": [entry.finish_reason]})
+                ended = True
                 yield Finish(entry.finish_reason, Usage(entry.input_tokens, entry.output_tokens),
                              entry.response_model, 0.0)
                 return
@@ -374,6 +376,7 @@ class Gateway:
                     hdrs["retry-after"] = str(max(1, math.ceil((err and err.retry_after) or 1)))
                 span.set_attribute("error.type", etype)
                 span.set_status(Status(StatusCode.ERROR, msg))
+                ended = True
                 yield JobError(status, msg, etype, hdrs)
                 return
             if len(res.attempts) > 1:
@@ -459,10 +462,12 @@ class Gateway:
                         self.exact.put(ekey, e)
                     if self.semantic is not None and sem_vec is not None and part is not None:
                         self.semantic.put(part, sem_vec, req.last_user_text(), e)
+                ended = True
                 yield fin
         except (asyncio.CancelledError, GeneratorExit):
-            self.stats.client_disconnects += 1
-            span.set_attribute("gateway.client_disconnected", True)
+            if not ended:
+                self.stats.client_disconnects += 1
+                span.set_attribute("gateway.client_disconnected", True)
             raise
         finally:
             self.tel.requests.add(1, {"gateway.tenant": ctx.tenant, "gateway.cache": cache_state})

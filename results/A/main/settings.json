@@ -1,0 +1,22 @@
+{
+  "levels": [
+    100,
+    250,
+    500,
+    750,
+    1000
+  ],
+  "duration_s": 60,
+  "warmup_s": 15,
+  "ramp_s": 5,
+  "loadgen_procs": 4,
+  "mock_workers": 4,
+  "gateway_workers": 1,
+  "telemetry": "counting",
+  "max_tokens": 1024,
+  "mock_profile": "configs/mock-realistic.yaml",
+  "modes": [
+    "direct",
+    "gateway"
+  ]
+}
