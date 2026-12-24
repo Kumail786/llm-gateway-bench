@@ -1,0 +1,16 @@
+{
+  "cpu": "Apple M2 Pro",
+  "logical_cpus": 10,
+  "physical_cpus": 10,
+  "perf_cores": "6",
+  "eff_cores": "4",
+  "mem_gb": 16.0,
+  "os": "Darwin 15.7.4",
+  "python": "3.12.11",
+  "fd_limit": [
+    1048576,
+    9223372036854775807
+  ],
+  "captured_at": "2026-12-24T17:23:49.953627+00:00",
+  "git_commit": "2f4539f472f95da1082357a3a03114bbc7ab5102"
+}

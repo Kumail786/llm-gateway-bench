@@ -7,3 +7,4 @@ data/raw/
 data/cache/
 .run/
 *.egg-info/
+data/derived/

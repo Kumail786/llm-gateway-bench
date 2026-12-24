@@ -57,6 +57,15 @@ class Delta:
 
 
 @dataclass(slots=True)
+class DeltaBatch:
+    """Several deltas that arrived in one network read. They are written to the
+    client as separate SSE events but in one write, which saves per-write cost
+    when the gateway is busy. Under light load each read holds one event."""
+
+    texts: list[str]
+
+
+@dataclass(slots=True)
 class Finish:
     reason: str  # "stop" | "length"
     usage: Usage = field(default_factory=Usage)

@@ -22,6 +22,7 @@ from .formats import (
     AnthropicStreamParser,
     ChatRequest,
     Delta,
+    DeltaBatch,
     Finish,
     OpenAIStreamParser,
     StreamEvent,
@@ -143,14 +144,33 @@ class HttpProvider:
         assert resp is not None
         r = resp
 
-        async def rest() -> AsyncIterator[StreamEvent]:
+        async def rest() -> AsyncIterator[StreamEvent | DeltaBatch]:
             if isinstance(first[-1], Finish):
                 return
-            async for line in r.content:
-                for ev in parser.feed(line.rstrip(b"\r\n")):
-                    yield ev
-                    if isinstance(ev, Finish):
-                        return
+            buf = b""
+            # Read whatever bytes are buffered, not line by line: one read can hold
+            # many SSE events when the gateway is busy.
+            async for data in r.content.iter_any():
+                buf += data
+                if b"\n" not in data:
+                    continue
+                *lines, buf = buf.split(b"\n")
+                texts: list[str] = []
+                for line in lines:
+                    if not line or line == b"\r":
+                        continue
+                    for ev in parser.feed(line.rstrip(b"\r")):
+                        if type(ev) is Delta:
+                            texts.append(ev.text)
+                            continue
+                        if texts:
+                            yield DeltaBatch(texts) if len(texts) > 1 else Delta(texts[0])
+                            texts = []
+                        yield ev
+                        if isinstance(ev, Finish):
+                            return
+                if texts:
+                    yield DeltaBatch(texts) if len(texts) > 1 else Delta(texts[0])
             if not parser.done:
                 raise UpstreamStreamError("upstream closed the stream early")
 

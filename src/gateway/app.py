@@ -40,6 +40,7 @@ from .formats import (
     BadRequest,
     ChatRequest,
     Delta,
+    DeltaBatch,
     Finish,
     OpenAIEncoder,
     StreamFailure,
@@ -405,9 +406,13 @@ class Gateway:
                             fin = ev
                     if fin is None:
                         async for ev in stream.rest:
-                            if isinstance(ev, Delta):
+                            if type(ev) is Delta:
                                 parts.append(ev.text)
                                 n_deltas += 1
+                                yield ev
+                            elif type(ev) is DeltaBatch:
+                                parts.extend(ev.texts)
+                                n_deltas += len(ev.texts)
                                 yield ev
                             else:
                                 fin = ev
@@ -480,6 +485,8 @@ class Gateway:
                 async for ev in source:
                     if isinstance(ev, Delta):
                         parts.append(ev.text)
+                    elif isinstance(ev, DeltaBatch):
+                        parts.extend(ev.texts)
                     elif isinstance(ev, Finish):
                         fin = ev
                     elif isinstance(ev, StreamFailure | JobError):
@@ -503,6 +510,12 @@ class Gateway:
                         tel.ttft.record(time.perf_counter() - t_start,
                                         {"gateway.cache": meta.get("x-gateway-cache", "")})
                     yield enc.delta(ev.text)
+                elif type(ev) is DeltaBatch:
+                    if first:
+                        first = False
+                        tel.ttft.record(time.perf_counter() - t_start,
+                                        {"gateway.cache": meta.get("x-gateway-cache", "")})
+                    yield b"".join([enc.delta(t) for t in ev.texts])
                 elif type(ev) is Finish:
                     yield enc.finish(ev, f"x-gateway-cost-usd={ev.cost_usd:.8f}")
                 elif isinstance(ev, StreamFailure):
