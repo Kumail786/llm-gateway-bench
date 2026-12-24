@@ -48,6 +48,7 @@ ignore = ["B008"]
 [tool.ruff.lint.per-file-ignores]
 "src/bench/*" = ["ASYNC230", "ASYNC240"]
 "src/mockllm/server.py" = ["E501"]
+"src/bench/study2.py" = ["E501", "UP031"]
 "scripts/*" = ["ASYNC230", "ASYNC240", "E501", "SIM108"]
 
 [tool.pytest.ini_options]

@@ -9,9 +9,10 @@ from pathlib import Path
 import numpy as np
 
 
-def load_jsonl(path: str | Path) -> list[dict]:
+def load_jsonl(path: str | Path, with_meta: bool = False) -> list[dict]:
     with open(path) as f:
-        return [json.loads(x) for x in f if x.strip()]
+        rows = [json.loads(x) for x in f if x.strip()]
+    return rows if with_meta else [r for r in rows if not r.get("_meta")]
 
 
 def pct(values, qs=(50, 95, 99)) -> dict:
@@ -82,3 +83,37 @@ def summarize_samples(samples: list[dict], start_at: float, warmup: float, durat
         vals = [s[k] for s in w if k in s]
         out[k] = {"mean": round(float(np.mean(vals)), 1), "max": round(float(np.max(vals)), 1)}
     return out
+
+
+def summarize_open(path: str | Path, warmup: float) -> dict:
+    """Open-loop run: requests whose arrival fell inside [start+warmup, start+duration]."""
+    meta = json.loads(Path(str(path) + ".meta.json").read_text())
+    start_at, duration = meta["start_at"], meta["args"]["duration"]
+    rows = load_jsonl(path, with_meta=True)
+    metas = [r for r in rows if r.get("_meta")]
+    recs = [r for r in rows if not r.get("_meta")]
+    lo, hi = start_at + warmup, start_at + duration
+    w = [r for r in recs if lo <= r["scheduled"] <= hi]
+    good = [r for r in w if ok(r)]
+    span = duration - warmup
+    # TTFT over time: split the window in thirds to show queues building up.
+    thirds = []
+    for k in range(3):
+        a, b = lo + k * span / 3, lo + (k + 1) * span / 3
+        g = [r for r in good if a <= r["scheduled"] < b]
+        thirds.append(pct([r["ttft"] for r in g]))
+    return {
+        "file": str(path),
+        "offered_rps": meta["args"]["rate"],
+        "arrivals_in_window": len(w),
+        "arrival_rps_in_window": len(w) / span,
+        "success_in_window": len(good),
+        "success_rate": len(good) / len(w) if w else None,
+        "completed_rps": len(good) / span,
+        "ttft_s": pct([r["ttft"] for r in good]),
+        "total_s": pct([r["total"] for r in good]),
+        "ttft_s_by_third": thirds,
+        "send_lag_s": pct([r.get("send_lag") for r in w if r.get("send_lag") is not None]),
+        "errors": dict(Counter(r["error"] for r in w if r.get("error"))),
+        "peak_inflight_sum_over_procs": sum(m["peak_inflight"] for m in metas),
+    }

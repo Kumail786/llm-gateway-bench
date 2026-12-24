@@ -48,7 +48,7 @@ class Stack:
         self.assert_ports_free()
 
     @staticmethod
-    def assert_ports_free(ports=(8080, 9001, 9002)) -> None:
+    def assert_ports_free(ports=(8080, 9001, 9002, 6390)) -> None:
         """Refuse to start if something from an earlier run still listens."""
         import socket
 
@@ -73,9 +73,33 @@ class Stack:
             args += ["--ledger-dir", str(ledger_dir)]
         self.start(name, args + (extra or []), f"http://127.0.0.1:{port}/healthz")
 
-    def gateway(self, config: Path, port: int = 8080) -> None:
-        self.start("gateway", [PY, "-m", "gateway", "--config", str(config), "--port", str(port)],
+    def gateway(self, config: Path, port: int = 8080, workers: int = 1) -> None:
+        self.start("gateway", [PY, "-m", "gateway", "--config", str(config), "--port", str(port),
+                               "--workers", str(workers)],
                    f"http://127.0.0.1:{port}/healthz")
+        if workers > 1:
+            time.sleep(2.0)  # let every worker finish start-up, not just the first
+
+    def redis(self, port: int = 6390) -> str:
+        """A fresh, empty Redis for one run: no persistence, LRU eviction."""
+        import shutil
+
+        exe = shutil.which("redis-server")
+        if not exe:
+            raise RuntimeError("redis-server not found (brew install redis)")
+        d = self.logdir / "redis-data"
+        d.mkdir(parents=True, exist_ok=True)
+        self.start("redis", [exe, "--port", str(port), "--bind", "127.0.0.1", "--save", "",
+                             "--appendonly", "no", "--maxmemory", "1gb",
+                             "--maxmemory-policy", "allkeys-lru", "--dir", str(d)])
+        import socket
+
+        for _ in range(100):
+            with socket.socket() as sk:
+                if sk.connect_ex(("127.0.0.1", port)) == 0:
+                    return f"redis://127.0.0.1:{port}/0"
+            time.sleep(0.05)
+        raise RuntimeError("redis did not start")
 
     def pids(self, name: str) -> list[int]:
         p = self.procs.get(name)

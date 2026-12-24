@@ -11,6 +11,7 @@ import contextlib
 import hashlib
 import logging
 import math
+import os
 import random
 import time
 import uuid
@@ -27,7 +28,6 @@ from opentelemetry.trace import SpanKind, Status, StatusCode
 
 from .cache import (
     CacheEntry,
-    ExactCache,
     SemanticCache,
     exact_key,
     make_embedder,
@@ -52,11 +52,11 @@ from .formats import (
     parse_anthropic_request,
     parse_openai_request,
 )
-from .idempotency import IdempotencyStore, Job, JobError
+from .idempotency import Job, JobError
 from .providers import ClaudeCliProvider, HttpProvider, Provider
-from .ratelimit import TenantLimiter
 from .resilience import Attempt, RetryBudget, open_with_fallback
 from .routing import RouteDecision, UnknownModel, decide
+from .state import IdemConflict, make_state
 from .telemetry import Telemetry
 
 log = logging.getLogger("gateway")
@@ -97,6 +97,7 @@ class Stats:
     idempotent_replays: int = 0
     idempotency_conflicts: int = 0
     client_disconnects: int = 0
+    cache_coalesced: int = 0
 
 
 class Gateway:
@@ -104,14 +105,10 @@ class Gateway:
         self.cfg = cfg
         self.session: aiohttp.ClientSession | None = None
         self.providers: dict[str, Provider] = {}
-        self.limiters = {
-            name: TenantLimiter(t.requests_per_s, t.burst, t.input_tokens_per_min)
-            for name, t in cfg.tenants.items()
-        }
+        self.state = make_state(cfg)
+        self.inflight: dict[str, Job] = {}  # request coalescing (per worker)
         self.key_to_tenant = {k: name for name, t in cfg.tenants.items() for k in t.api_keys}
-        self.exact = ExactCache(cfg.cache.ttl_s, cfg.cache.max_entries)
         self.semantic: SemanticCache | None = None
-        self.idem = IdempotencyStore(cfg.idempotency.ttl_s)
         self.ledger = CostLedger(cfg.prices)
         r = cfg.resilience
         self.budget = RetryBudget(r.retry_budget_ratio, r.retry_budget_floor_per_s, r.retry_budget_max)
@@ -120,6 +117,7 @@ class Gateway:
         self.stats = Stats()
 
     async def startup(self) -> None:
+        await self.state.start()
         conn = aiohttp.TCPConnector(limit=0, limit_per_host=0, ttl_dns_cache=300,
                                     keepalive_timeout=30)
         self.session = aiohttp.ClientSession(connector=conn, auto_decompress=False)
@@ -138,6 +136,7 @@ class Gateway:
     async def shutdown(self) -> None:
         if self.session:
             await self.session.close()
+        await self.state.close()
         self.tel.shutdown()
 
     # ------------------------------------------------------------------ auth
@@ -174,9 +173,11 @@ class Gateway:
         except (BadRequest, TypeError, ValueError) as e:
             return _json(400, error_body(api, 400, str(e), "invalid_request_error"))
 
-        limiter = self.limiters[tenant]
-        ok, wait, which = limiter.check(estimate_tokens(req.prompt_text()))
+        ok, wait, which = await self.state.rate_check(tenant, estimate_tokens(req.prompt_text()))
         admit_ts = time.time()
+        if not ok and which == "state_unavailable":
+            return _json(503, error_body(api, 503, "rate limit store unavailable", "api_error"),
+                         {"retry-after": "1"})
         if not ok:
             self.stats.rejected_rate_limit += 1
             self.tel.rejections.add(1, {"gateway.tenant": tenant, "gateway.limit": which})
@@ -202,6 +203,8 @@ class Gateway:
         idem_key = request.headers.get("idempotency-key")
         if idem_key and self.cfg.idempotency.enabled:
             return await self._handle_idempotent(ctx, idem_key, raw)
+        if self.cfg.cache.coalesce and self._cacheable(ctx):
+            return await self._handle_coalesced(ctx)
 
         gen = self._produce(ctx)
         first = await gen.__anext__()
@@ -213,18 +216,18 @@ class Gateway:
 
     async def _handle_idempotent(self, ctx: Ctx, key: str, raw: bytes) -> Response:
         body_hash = hashlib.sha256(raw).hexdigest()
-        job = self.idem.get(ctx.tenant, key)
-        replay = job is not None
-        if job is not None:
-            if job.body_hash != body_hash:
-                self.stats.idempotency_conflicts += 1
-                return _json(422, error_body(ctx.api, 422, "Idempotency-Key reused with a "
-                                             "different request body", "invalid_request_error"))
-            self.stats.idempotent_replays += 1
-        else:
-            job = Job(body_hash)
-            self.idem.put(ctx.tenant, key, job)
+
+        def start(job: Job) -> None:
             job.task = asyncio.create_task(self._run_job(ctx, key, job))
+
+        try:
+            job, replay = await self.state.idem_get_or_create(ctx.tenant, key, body_hash, start)
+        except IdemConflict:
+            self.stats.idempotency_conflicts += 1
+            return _json(422, error_body(ctx.api, 422, "Idempotency-Key reused with a "
+                                         "different request body", "invalid_request_error"))
+        if replay:
+            self.stats.idempotent_replays += 1
         await job.ready.wait()
         if job.events and isinstance(job.events[0], JobError):
             err: JobError = job.events[0]
@@ -234,6 +237,50 @@ class Gateway:
         meta["x-gateway-idempotent-replay"] = "true" if replay else "false"
         return self._respond(ctx, job.follow(), meta)
 
+    def _cacheable(self, ctx: Ctx) -> bool:
+        return ((self.cfg.cache.exact_enabled or self.semantic is not None)
+                and ctx.tenant_cfg.cache_enabled and not ctx.req.tools)
+
+    async def _handle_coalesced(self, ctx: Ctx) -> Response:
+        """Single-flight: identical requests that arrive while the first copy is
+        still running share its upstream call instead of starting their own."""
+        key = exact_key(ctx.decision.logical_model, ctx.req)
+        leader = self.inflight.get(key)
+        if leader is not None:
+            await leader.ready.wait()
+            if not (leader.events and isinstance(leader.events[0], JobError)):
+                self.stats.cache_coalesced += 1
+                meta = {**leader.meta, "x-gateway-cache": "hit-coalesced",
+                        "x-gateway-attempts": "0", "x-gateway-request-id": ctx.request_id}
+                return self._respond(ctx, self._follow_free(ctx, leader), meta)
+            # The leader failed before its first token: run our own attempt.
+        job = Job("")
+        self.inflight[key] = job
+
+        def done(_t: asyncio.Task) -> None:
+            if self.inflight.get(key) is job:
+                del self.inflight[key]
+
+        job.task = asyncio.create_task(self._run_job(ctx, "", job))
+        job.task.add_done_callback(done)
+        await job.ready.wait()
+        if job.events and isinstance(job.events[0], JobError):
+            err: JobError = job.events[0]
+            return _json(err.status, error_body(ctx.api, err.status, err.message, err.etype),
+                         err.headers)
+        return self._respond(ctx, job.follow(), dict(job.meta))
+
+    async def _follow_free(self, ctx: Ctx, leader: Job) -> AsyncIterator[Any]:
+        """A coalesced follower pays nothing upstream; book it as a cache hit."""
+        async for ev in leader.follow():
+            if type(ev) is Finish:
+                u = ev.usage
+                model = leader.meta.get("x-gateway-upstream-model", "")
+                self.ledger.record_cache_hit(ctx.tenant, self.ledger.price(model, u.input_tokens,
+                                                                           u.output_tokens))
+                ev = Finish(ev.reason, u, ev.response_model, 0.0)
+            yield ev
+
     async def _run_job(self, ctx: Ctx, key: str, job: Job) -> None:
         try:
             async for ev in self._produce(ctx):
@@ -242,7 +289,9 @@ class Gateway:
                     job.ready.set()
                 elif isinstance(ev, JobError):
                     job.push(ev)
-                    self.idem.drop(ctx.tenant, key, job)  # a clean failure may be retried
+                    if key:
+                        # a clean failure may be retried
+                        await self.state.idem_drop(ctx.tenant, key, job)
                     break
                 else:
                     job.push(ev)
@@ -250,7 +299,8 @@ class Gateway:
             log.exception("job failed")
             if not job.events:
                 job.push(JobError(500, f"internal error: {e}", "api_error"))
-                self.idem.drop(ctx.tenant, key, job)
+                if key:
+                    await self.state.idem_drop(ctx.tenant, key, job)
             else:
                 job.push(StreamFailure(f"internal error: {e}"))
         finally:
@@ -290,8 +340,7 @@ class Gateway:
         ended = False  # set before the last yield, so aclose() after it is not a disconnect
         try:
             # ---------------------------------------------------------- cache
-            cacheable = (cfg.cache.exact_enabled or self.semantic is not None) and \
-                ctx.tenant_cfg.cache_enabled and not req.tools
+            cacheable = self._cacheable(ctx)
             ekey = sem_vec = part = matched_key = None
             entry: CacheEntry | None = None
             cache_state = "bypass"
@@ -300,7 +349,7 @@ class Gateway:
                 cache_state = "miss"
                 if cfg.cache.exact_enabled:
                     ekey = exact_key(logical, req)
-                    entry = self.exact.get(ekey)
+                    entry = await self.state.cache_get(ekey)
                     if entry is not None:
                         cache_state = "hit-exact"
                 if entry is None and self.semantic is not None:
@@ -472,7 +521,7 @@ class Gateway:
                                    fin.usage.output_tokens, fin.response_model, stream.model,
                                    time.time())
                     if ekey is not None:
-                        self.exact.put(ekey, e)
+                        await self.state.cache_put(ekey, e)
                     if self.semantic is not None and sem_vec is not None and part is not None:
                         self.semantic.put(part, sem_vec, req.last_user_text(), e)
                 ended = True
@@ -588,10 +637,12 @@ def create_app(cfg: GatewayConfig | None = None) -> FastAPI:
             "usage": gw.ledger.snapshot(),
             "retry_budget": {"tokens": gw.budget.tokens, "spent": gw.budget.spent,
                              "denied": gw.budget.denied},
-            "cache": {"exact_entries": len(gw.exact),
+            "state_backend": gw.cfg.state.backend,
+            "worker_pid": os.getpid(),
+            "cache": {"exact_entries": gw.state.cache_size(),
                       "semantic_entries": len(gw.semantic) if gw.semantic else 0,
                       "embedder": gw.semantic.embedder.name if gw.semantic else None},
-            "idempotency_jobs": len(gw.idem),
+            "idempotency_jobs": gw.state.idem_size(),
             "spans_exported": gw.tel.counting.count if gw.tel.counting else None,
         })
 
@@ -601,4 +652,9 @@ def create_app(cfg: GatewayConfig | None = None) -> FastAPI:
 async def _sweep(gw: Gateway) -> None:
     while True:
         await asyncio.sleep(30)
-        gw.idem.sweep()
+        gw.state.sweep()
+
+
+def app_from_env() -> FastAPI:
+    """Factory for `uvicorn --factory` and multi-worker runs (reads GATEWAY_CONFIG)."""
+    return create_app(load_config())

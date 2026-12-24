@@ -169,7 +169,7 @@ async def test_failed_idempotent_request_can_be_retried(stack):
     c, gw, _ = await stack(mock_a=bad, mock_b=bad)
     h = {"idempotency-key": "k4"}
     assert (await c.post("/v1/chat/completions", json=OA, headers=h)).status_code == 502
-    assert gw.idem.get("default", "k4") is None
+    assert gw.state.idem.get("default", "k4") is None
 
 
 async def test_non_streaming_both_apis(stack):
@@ -254,3 +254,26 @@ async def test_incoming_traceparent_is_continued(stack):
     await c.post("/v1/chat/completions", json=OA, headers={"traceparent": tp})
     server = [s for s in gw.tel.memory.get_finished_spans() if s.name == "chat cheap"][0]
     assert format(server.context.trace_id, "032x") == "0af7651916cd43dd8448eb211c80319c"
+
+
+async def test_coalescing_shares_one_upstream_call(stack):
+    c, gw, ledger = await stack(mock_a={"ttft_median_s": 0.2},
+                                cfg={"cache": {"coalesce": True}})
+    rs = await asyncio.gather(*[c.post("/v1/chat/completions", json=OA) for _ in range(5)])
+    assert all(r.status_code == 200 for r in rs)
+    states = sorted(r.headers["x-gateway-cache"] for r in rs)
+    assert states == ["hit-coalesced"] * 4 + ["miss"]
+    assert len({oa_text(r.content) for r in rs}) == 1
+    assert len([x for x in read_ledger(ledger) if x.get("billed")]) == 1
+    assert gw.stats.cache_coalesced == 4
+    r = await c.post("/v1/chat/completions", json=OA)  # after it finished: plain cache hit
+    assert r.headers["x-gateway-cache"] == "hit-exact"
+
+
+async def test_coalesced_follower_runs_its_own_attempt_if_leader_fails(stack):
+    c, gw, _ = await stack(mock_a={"error_rate": 1.0, "error_mix": {"500": 1}},
+                           cfg={"cache": {"coalesce": True},
+                                "resilience": {"fallback_enabled": False}})
+    rs = await asyncio.gather(*[c.post("/v1/chat/completions", json=OA) for _ in range(3)])
+    assert all(r.status_code == 502 for r in rs)
+    assert gw.stats.cache_coalesced == 0

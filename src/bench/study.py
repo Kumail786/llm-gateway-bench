@@ -290,12 +290,17 @@ def cmd_d(a) -> None:
     raise_fd_limit()
     run_dir = RESULTS / "D" / (a.tag or stamp())
     run_dir.mkdir(parents=True, exist_ok=True)
-    cfg = gw_config(run_dir / "gateway.yaml", cache={"exact_enabled": False})
+    over = {"cache": {"exact_enabled": False}}
+    if a.workers > 1:
+        over["state"] = {"backend": "redis", "redis_url": "redis://127.0.0.1:6390/0"}
+    cfg = gw_config(run_dir / "gateway.yaml", **over)
     stack = Stack(run_dir / "logs")
     try:
         stack.mock("mock-a", 9001, "configs/mock-instant.yaml", 2)
         stack.mock("mock-b", 9002, "configs/mock-instant.yaml", 1)
-        stack.gateway(cfg)
+        if a.workers > 1:
+            stack.redis(6390)
+        stack.gateway(cfg, workers=a.workers)
         res = asyncio.run(_burst(a))
         res["gateway_stats"] = gw_stats()
     finally:
@@ -305,7 +310,9 @@ def cmd_d(a) -> None:
     res["settings"] = {"tenant": "burst-tenant", "rate_per_s": 50, "burst": 100,
                        "burst_requests": a.burst, "sustained_rps": a.rps,
                        "sustained_s": a.sustain, "quiet_tenant_rps": 10,
-                       "mock_profile": "configs/mock-instant.yaml", "stream": False}
+                       "mock_profile": "configs/mock-instant.yaml", "stream": False,
+                       "gateway_workers": a.workers,
+                       "state_backend": "redis" if a.workers > 1 else "memory"}
     write_json(run_dir / "summary.json", res)
     print(json.dumps({k: v for k, v in res.items() if k != "gateway_stats"}, indent=2))
 
@@ -507,16 +514,20 @@ def main() -> None:
     pd.add_argument("--burst", type=int, default=1000)
     pd.add_argument("--rps", type=float, default=200)
     pd.add_argument("--sustain", type=float, default=10)
+    pd.add_argument("--workers", type=int, default=1)
     pd.add_argument("--tag")
     ps = sub.add_parser("smoke")
     ps.add_argument("--n", type=int, default=10)
     ps.add_argument("--tag")
-    from . import cache_study
+    from . import cache_study, study2
 
     cache_study.add_parsers(sub)
+    study2.add_parsers(sub)
     a = ap.parse_args()
     if a.cmd.startswith("c-"):
         cache_study.dispatch(a)
+    elif study2.dispatch(a):
+        pass
     else:
         {"env": cmd_env, "a": cmd_a, "b": cmd_b, "d": cmd_d, "smoke": cmd_smoke}[a.cmd](a)
 

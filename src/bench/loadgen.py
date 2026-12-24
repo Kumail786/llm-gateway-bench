@@ -165,6 +165,12 @@ async def _run(proc_idx: int, args, start_at: float, out_path: str) -> None:
             await asyncio.sleep(delay)
         stop_at = start_at + args.duration
         out: list = []
+        if args.rate > 0:
+            await open_loop(proc_idx, args, session, start_at, stop_at, out)
+            with open(out_path, "wb") as f:
+                for r in out:
+                    f.write(orjson.dumps(r) + b"\n")
+            return
         # Ramp: spread worker starts over ramp seconds to avoid a connect storm.
         tasks = []
         for i, w in enumerate(workers_here):
@@ -177,6 +183,63 @@ async def _run(proc_idx: int, args, start_at: float, out_path: str) -> None:
     with open(out_path, "wb") as f:
         for r in out:
             f.write(orjson.dumps(r) + b"\n")
+
+
+async def open_loop(proc_idx: int, args, session: aiohttp.ClientSession, start_at: float,
+                    stop_at: float, out: list) -> None:
+    """Poisson arrivals at args.rate req/s in total (split evenly across processes).
+    A request is sent at its arrival time whether or not earlier ones finished.
+    In-flight requests above --max-inflight (per process) are not sent and are
+    recorded as client_overflow, so an overloaded server cannot exhaust the client."""
+    rng = random.Random(f"{args.seed}-open-{proc_idx}")
+    rate = args.rate / args.procs
+    cap = max(1, args.max_inflight // args.procs)
+    inflight = 0
+    peak = 0
+    tasks: set[asyncio.Task] = set()
+    t_next = start_at
+    n = 0
+    parent = os.getppid()
+
+    async def one(seed: str, scheduled: float, depth: int) -> None:
+        nonlocal inflight
+        body = build_body(args.format, f"[{seed}] {args.prompt}", args.max_tokens, args.model,
+                          not args.no_stream)
+        h = {"content-type": "application/json", "x-mock-seed": seed,
+             "x-client-request-id": uuid.uuid4().hex}
+        if args.tenant:
+            h["x-tenant"] = args.tenant
+        try:
+            rec = await one_request(session, args.url, args.format, body, h, args.client_timeout,
+                                    None)
+        finally:
+            inflight -= 1
+        rec.update({"seed": seed, "scheduled": scheduled, "inflight_at_send": depth,
+                    "send_lag": rec["t_send"] - scheduled})
+        out.append(rec)
+
+    while True:
+        t_next += rng.expovariate(rate)
+        if t_next >= stop_at or os.getppid() != parent:
+            break
+        d = t_next - time.time()
+        if d > 0:
+            await asyncio.sleep(d)
+        seed = f"{args.seed}-p{proc_idx}-{n}"
+        n += 1
+        if inflight >= cap:
+            out.append({"seed": seed, "scheduled": t_next, "t_send": time.time(), "status": None,
+                        "ttft": None, "total": None, "chunks": 0, "error": "client_overflow",
+                        "complete": False, "inflight_at_send": inflight})
+            continue
+        inflight += 1
+        peak = max(peak, inflight)
+        t = asyncio.create_task(one(seed, t_next, inflight))
+        tasks.add(t)
+        t.add_done_callback(tasks.discard)
+    if tasks:
+        await asyncio.gather(*list(tasks))
+    out.append({"_meta": True, "proc": proc_idx, "peak_inflight": peak, "arrivals": n})
 
 
 def _proc_entry(proc_idx: int, args, start_at: float, out_path: str) -> None:
@@ -205,6 +268,11 @@ def parse_args(argv=None):
     ap.add_argument("--client-timeout", type=float, default=120.0)
     ap.add_argument("--idempotency", action="store_true")
     ap.add_argument("--drop-rate", type=float, default=0.0)
+    ap.add_argument("--rate", type=float, default=0.0,
+                    help="open loop: Poisson arrivals at this many requests/s in total "
+                         "(ignores --concurrency)")
+    ap.add_argument("--max-inflight", type=int, default=6000,
+                    help="open loop: cap on requests in flight across all processes")
     ap.add_argument("--out", required=True, help="output JSONL (merged)")
     return ap.parse_args(argv)
 

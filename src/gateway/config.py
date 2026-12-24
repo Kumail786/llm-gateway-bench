@@ -89,6 +89,9 @@ class CacheConfig(BaseModel):
     ttl_s: float = 3600.0
     max_entries: int = 200_000
     replay_chunk_chars: int = 16
+    # Single-flight: identical cacheable requests that arrive while the first is
+    # still running share its upstream call. Per worker. Off by default.
+    coalesce: bool = False
 
 
 class IdempotencyConfig(BaseModel):
@@ -100,6 +103,14 @@ class TelemetryConfig(BaseModel):
     exporter: Literal["none", "console", "otlp", "counting", "memory"] = "none"
     service_name: str = "llm-gateway"
     metric_interval_s: float = 10.0
+
+
+class StateConfig(BaseModel):
+    """memory: one process only (default). redis: shared by all workers."""
+
+    backend: Literal["memory", "redis"] = "memory"
+    redis_url: str = "redis://127.0.0.1:6379/0"
+    key_prefix: str = "gw:"
 
 
 class AuthConfig(BaseModel):
@@ -119,6 +130,7 @@ class GatewayConfig(BaseModel):
     idempotency: IdempotencyConfig = Field(default_factory=IdempotencyConfig)
     telemetry: TelemetryConfig = Field(default_factory=TelemetryConfig)
     auth: AuthConfig = Field(default_factory=AuthConfig)
+    state: StateConfig = Field(default_factory=StateConfig)
     # Request headers copied to the upstream (lower-case). Used by the benchmark
     # to pass seeds and client request ids to the mock provider.
     forward_headers: list[str] = Field(
