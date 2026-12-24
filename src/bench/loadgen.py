@@ -99,7 +99,10 @@ async def worker(wid: int, args, session: aiohttp.ClientSession, stop_at: float,
                  prompts: list[str] | None) -> None:
     rng = random.Random(f"{args.seed}-{wid}")
     n = 0
+    parent = os.getppid()
     while time.time() < stop_at and (args.requests_per_worker <= 0 or n < args.requests_per_worker):
+        if os.getppid() != parent:  # the parent died: stop instead of loading the next run
+            break
         seed = f"{args.seed}-{wid}-{n}"
         prompt = prompts[(wid * 7919 + n) % len(prompts)] if prompts else f"[{seed}] {args.prompt}"
         logical_id = uuid.uuid4().hex

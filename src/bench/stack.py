@@ -45,6 +45,17 @@ class Stack:
         self.logdir = logdir
         logdir.mkdir(parents=True, exist_ok=True)
         self.procs: dict[str, subprocess.Popen] = {}
+        self.assert_ports_free()
+
+    @staticmethod
+    def assert_ports_free(ports=(8080, 9001, 9002)) -> None:
+        """Refuse to start if something from an earlier run still listens."""
+        import socket
+
+        for port in ports:
+            with socket.socket() as s:
+                if s.connect_ex(("127.0.0.1", port)) == 0:
+                    raise RuntimeError(f"port {port} is busy: stale process from an earlier run?")
 
     def start(self, name: str, args: list[str], health: str | None = None) -> subprocess.Popen:
         log = open(self.logdir / f"{name}.log", "wb")  # noqa: SIM115
