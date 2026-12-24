@@ -1,0 +1,97 @@
+{
+  "price_table": {
+    "claude-haiku-5-5": {
+      "input_per_mtok": 0.1,
+      "output_per_mtok": 0.5
+    },
+    "claude-sonnet-5-5": {
+      "input_per_mtok": 2.0,
+      "output_per_mtok": 10.0
+    }
+  },
+  "price_source": "platform.claude.com/docs/en/about-claude/pricing, read 2026-12-24; Haiku 5.5 rate for prompts up to 100k tokens",
+  "token_counts": "tiktoken o200k_base on the WildChat prompt and the logged first response; Claude's own tokenizer will give different counts",
+  "assumption": "a cache hit costs 0 upstream; embedding compute is not priced",
+  "runs": {
+    "replay-full-exact": {
+      "requests": 59385,
+      "total_hit_rate": 0.12102382756588365,
+      "by_model": {
+        "claude-haiku-5-5": {
+          "usd_per_1k_before": 0.17871928433106002,
+          "usd_per_1k_after": 0.15980847015239538,
+          "saving_pct": 10.581294709995703
+        },
+        "claude-sonnet-5-5": {
+          "usd_per_1k_before": 3.5743856866212007,
+          "usd_per_1k_after": 3.1961694030479078,
+          "saving_pct": 10.581294709995714
+        }
+      }
+    },
+    "replay-full-semantic-t0.95": {
+      "requests": 59385,
+      "total_hit_rate": 0.1843899974741096,
+      "by_model": {
+        "claude-haiku-5-5": {
+          "usd_per_1k_before": 0.17871928433106002,
+          "usd_per_1k_after": 0.1477167601246106,
+          "saving_pct": 17.34705033230788
+        },
+        "claude-sonnet-5-5": {
+          "usd_per_1k_before": 3.5743856866212007,
+          "usd_per_1k_after": 2.954335202492212,
+          "saving_pct": 17.3470503323079
+        }
+      }
+    },
+    "replay-full-semantic-t0.98": {
+      "requests": 59385,
+      "total_hit_rate": 0.16047823524459037,
+      "by_model": {
+        "claude-haiku-5-5": {
+          "usd_per_1k_before": 0.17871928433106002,
+          "usd_per_1k_after": 0.15235457438747155,
+          "saving_pct": 14.752023007629344
+        },
+        "claude-sonnet-5-5": {
+          "usd_per_1k_before": 3.5743856866212007,
+          "usd_per_1k_after": 3.0470914877494315,
+          "saving_pct": 14.752023007629333
+        }
+      }
+    },
+    "replay-sub10k-exact": {
+      "requests": 10000,
+      "total_hit_rate": 0.0556,
+      "by_model": {
+        "claude-haiku-5-5": {
+          "usd_per_1k_before": 0.17775007,
+          "usd_per_1k_after": 0.17282098,
+          "saving_pct": 2.773045321444878
+        },
+        "claude-sonnet-5-5": {
+          "usd_per_1k_before": 3.5550014000000005,
+          "usd_per_1k_after": 3.4564196000000003,
+          "saving_pct": 2.773045321444889
+        }
+      }
+    },
+    "replay-sub10k-semantic-t0.98": {
+      "requests": 10000,
+      "total_hit_rate": 0.078,
+      "by_model": {
+        "claude-haiku-5-5": {
+          "usd_per_1k_before": 0.17775007,
+          "usd_per_1k_after": 0.1690824,
+          "saving_pct": 4.8763243806317575
+        },
+        "claude-sonnet-5-5": {
+          "usd_per_1k_before": 3.5550014000000005,
+          "usd_per_1k_after": 3.3816479999999998,
+          "saving_pct": 4.876324380631769
+        }
+      }
+    }
+  }
+}

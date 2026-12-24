@@ -1,0 +1,405 @@
+# Study: overhead, resilience, caching and rate limiting
+
+Every number here comes from runs on 2026-12-24. Raw files are under
+`results/`. `scripts/make_tables.py` prints all tables from those files.
+Displayed numbers are truncated to the shown precision, never rounded up.
+
+## Machine and software
+
+| Item | Value |
+|---|---|
+| CPU | Apple M2 Pro, 10 cores (6 performance, 4 efficiency) |
+| RAM | 16 GB |
+| OS | macOS 15.7.4 (Darwin 24.6.0) |
+| Python | 3.12.11 (uv venv) |
+| Key packages | fastapi 0.168.4, starlette 1.11.2, uvicorn 0.58.0 (uvloop 0.24.0, httptools 0.9.0), aiohttp 3.14.5, orjson 3.13.0, opentelemetry-sdk 1.46.2, fastembed 0.10.0, onnxruntime 1.32.0, numpy 2.5.5, tiktoken 0.14.0 |
+| Full list | `results/env/pip-freeze.txt`, machine facts in `results/env/machine.json` |
+| Load generator | our own (`src/bench/loadgen.py`): aiohttp + uvloop, split across processes. k6 and locust were not installed; k6 has no built-in SSE client. |
+
+**Contention.** Other agents were building on the same machine during every
+run. Before each Study A run we sampled CPU use of all non-benchmark processes
+for one second: it ranged from 34.9% to 158.3% of one core (field
+`contention_before` in `results/A/main/summary.json`). During runs we sampled
+system CPU, the gateway, the mock and the load generator once a second
+(`*.samples.json`). Heavy runs were done one at a time.
+
+**Code versions.** Study A ran at commit `51102ec`. Studies B, C, D and the
+smoke test ran on later commits. The changes in between: the mock draws faults
+from an unseeded RNG (only matters when faults are on, which they were not in
+A), the gateway no longer counts a failed request as a client disconnect,
+spans got parent links and trace propagation, and the semantic cache got a
+token-length guard. None of these touch the streaming path measured in A.
+
+## Mock provider timing
+
+`configs/mock-realistic.yaml`. Each request draws its own values.
+
+| Parameter | Value | Basis |
+|---|---|---|
+| Time to first token | lognormal, median 0.5 s, sigma 0.35 | **Assumption.** Informed by the LLMPerf leaderboard (github.com/ray-project/llmperf-leaderboard, data of 2023-12-19): median TTFT for Llama-2-70B across 8 hosted providers was 0.21 to 1.19 s (550 input tokens, concurrency 5). Old data, open models. |
+| Output speed | normal, mean 65 tokens/s, sd 10, min 10 | **Assumption.** Same leaderboard: median output throughput for Llama-2-70B was 66 (Anyscale) and 65 (Together) tokens/s, range 10 to 185. |
+| Output length | lognormal, median 150 tokens, sigma 0.85 (mean about 215) | Mean matches the 214.5 average tokens per response in LMSYS-Chat-1M (Zheng et al., arXiv:2309.11998, Table 1). The lognormal shape is an assumption. |
+| Tokens per SSE event | 1 | **Assumption.** OpenAI-style. The real Claude stream seen in the smoke test sent several words per event, so 1 is the hard case for a proxy. |
+| Faults (Study B only) | 10% of requests: 429, 500 and a 60 s hang before any byte, 1:1:1 | Set by the study, not measured. |
+
+The mock writes a billing ledger (one JSONL per worker) with the tokens it
+actually sent. A stream cut by the client is billed for what was sent; faults
+are not billed. This mimics how hosted providers bill and is an assumption.
+
+## A. Overhead
+
+**Question.** How much latency does the gateway add to time to first token
+(TTFT) and total time, at 100 to 1,000 concurrent streams, and where does it
+break?
+
+**Setup.**
+- Direct run: load generator to mock (`:9001`, OpenAI format).
+- Gateway run: load generator to gateway (`:8080`, model `cheap`) to the same
+  mock. Gateway features on: tenant rate limit (set high), routing, exact cache
+  lookup (every prompt is unique, so every request misses and pays the hashing
+  cost), cost accounting, OpenTelemetry with the counting exporter (spans are
+  built and batched, then dropped). No idempotency keys.
+- Mock: 4 worker processes. Gateway: 1 worker. Load generator: 4 processes.
+- Closed loop: N clients, each runs one stream at a time, back to back.
+- 60 s per run, 5 s ramp, the first 15 s dropped. A request counts if it
+  completed inside [15 s, 60 s].
+- Every request sends `x-mock-seed`. Direct and gateway runs use the same
+  seeds, so the mock draws the same TTFT, speed and length for request k in both
+  runs. "Paired overhead" is gateway minus direct for each seed present in both.
+- Concurrency levels: 100, 250, 500, 750, 1,000. Order: direct then gateway at
+  each level, ascending.
+
+Settings: `results/A/main/settings.json`. Raw: `results/A/main/{direct,gateway}-c{N}.jsonl`.
+
+**Results.**
+
+| Streams | Mode | Req/s | Tokens/s | TTFT p50 / p95 / p99 (ms) | Total p50 / p95 / p99 (s) | Gateway CPU mean / max (%) | Gateway RSS max (MB) |
+|---|---|---|---|---|---|---|---|
+| 100 | direct | 24.9 | 5501 | 508.9 / 892.5 / 1078.4 | 2.853 / 10.774 / 16.006 | - | - |
+| 100 | gateway | 24.9 | 5501 | 509.9 / 893.5 / 1079.3 | 2.852 / 10.776 / 16.007 | 19.6 / 29.0 | 79 |
+| 250 | direct | 65.3 | 13773 | 503.1 / 882.0 / 1111.6 | 2.812 / 10.432 / 15.471 | - | - |
+| 250 | gateway | 65.3 | 13766 | 503.4 / 884.0 / 1112.0 | 2.815 / 10.441 / 15.472 | 35.1 / 40.0 | 93 |
+| 500 | direct | 129.6 | 27249 | 499.7 / 883.6 / 1147.7 | 2.846 / 10.152 / 15.969 | - | - |
+| 500 | gateway | 129.4 | 27207 | 502.5 / 886.3 / 1149.9 | 2.848 / 10.155 / 15.974 | 70.7 / 82.2 | 116 |
+| 750 | direct | 193.0 | 41156 | 502.3 / 893.2 / 1143.9 | 2.880 / 10.244 / 16.046 | - | - |
+| 750 | gateway | 192.0 | 40944 | 543.2 / 943.9 / 1189.3 | 2.910 / 10.271 / 16.109 | 97.3 / 99.0 | 151 |
+| 1000 | direct | 259.5 | 54967 | 501.4 / 890.8 / 1124.3 | 2.866 / 10.257 / 16.037 | - | - |
+| 1000 | gateway | 251.4 | 53190 | 667.9 / 1075.8 / 1340.5 | 2.990 / 10.383 / 16.138 | 98.0 / 99.3 | 183 |
+
+Paired per-request overhead (gateway minus direct, same seed):
+
+| Streams | Pairs | TTFT overhead p50 / p95 / p99 (ms) | Total-time overhead p50 / p95 / p99 (ms) |
+|---|---|---|---|
+| 100 | 1121 | 1.0 / 2.7 / 5.3 | 0.7 / 2.8 / 5.0 |
+| 250 | 2938 | 0.7 / 2.3 / 4.3 | 0.6 / 2.5 / 4.0 |
+| 500 | 5825 | 1.4 / 12.4 / 31.3 | 1.3 / 10.3 / 22.7 |
+| 750 | 8618 | 32.0 / 134.2 / 180.9 | 24.5 / 104.2 / 157.7 |
+| 1000 | 11100 | 126.9 / 312.6 / 435.1 | 91.6 / 253.9 / 358.1 |
+
+Resources (mean / max, 100% = one core):
+
+| Streams | Mode | System CPU % (all cores) | Mock CPU % | Load generator CPU % | Other processes before run |
+|---|---|---|---|---|---|
+| 100 | direct | 26.2 / 46.5 | 12.7 / 16.9 | 22.6 / 30.2 | 44.5 |
+| 100 | gateway | 28.4 / 75.4 | 11.4 / 17.1 | 25.2 / 35.8 | 63.8 |
+| 250 | direct | 24.0 / 69.5 | 26.1 / 40.9 | 52.1 / 77.0 | 47.4 |
+| 250 | gateway | 30.4 / 50.7 | 19.7 / 24.2 | 47.2 / 57.4 | 55.3 |
+| 500 | direct | 33.7 / 63.8 | 39.6 / 48.6 | 79.1 / 103.4 | 73.6 |
+| 500 | gateway | 44.8 / 83.7 | 45.5 / 73.6 | 94.0 / 117.4 | 69.8 |
+| 750 | direct | 37.5 / 71.9 | 54.3 / 83.4 | 106.6 / 141.4 | 60.6 |
+| 750 | gateway | 55.1 / 74.4 | 68.8 / 82.9 | 121.9 / 137.1 | 34.9 |
+| 1000 | direct | 46.8 / 78.2 | 73.9 / 102.4 | 139.2 / 185.1 | 158.3 |
+| 1000 | gateway | 56.7 / 80.4 | 88.1 / 112.9 | 99.8 / 112.1 | 56.9 |
+
+**Reading.**
+- Up to 500 streams the gateway adds 0.7 to 1.4 ms at the median. At 500 the
+  p99 overhead is 31.3 ms while the gateway uses 70.7% of a core.
+- At 750 streams the gateway process sits at 97% to 99% of one core. Median
+  TTFT overhead jumps to 32.0 ms and p99 to 180.9 ms. This is where it degrades.
+- At 1,000 streams the gateway is saturated: median overhead 126.9 ms, p99
+  435.1 ms, throughput 251.4 vs 259.5 req/s direct (3.09% lower).
+- The limit is CPU in one Python process. The work per SSE event (read, parse
+  JSON, re-encode, write) is the cost; at 750 streams (40,944 tokens/s) it is at 97% of a core.
+  Neither the mock (at most 112.9% across 4 processes) nor the load generator
+  (at most 185.1% across 4 processes) was saturated, so the direct runs were not
+  limited by the test harness.
+- Memory grew with open streams, from 79 MB at 100 streams to 183 MB at 1,000 (peak RSS).
+
+**Profiling note.** An early profile (cProfile, 100 streams) showed most Python
+time in reading the upstream line by line. We changed the reader to take all
+buffered bytes at once and write all events from one read in one write. That
+change is in the measured version.
+
+## B. Resilience
+
+**Question.** With 10% of upstream requests failing, how much does fallback
+help, what does it cost in latency, and does idempotency stop double billing?
+
+**Setup.**
+- Two mock providers: mock-a (OpenAI format) and mock-b (Anthropic format),
+  same timing profile, 2 workers each. Both fail 10% of requests before any
+  byte: 429, 500 or a 60 s hang, 1:1:1.
+- Gateway: TTFT timeout 2 s, up to 3 attempts (A, B, A), full-jitter backoff
+  (base 50 ms, cap 1 s), retry budget (0.2 per request, floor 10/s, max 100).
+  Exact cache off, so every request goes upstream.
+- 100 concurrent streams, closed loop, 90 s per scenario.
+- Scenarios:
+  1. baseline: 0% faults, fallback on.
+  2. 10% faults, fallback off (one attempt).
+  3. 10% faults, fallback on.
+  4. 10% faults, fallback on, and clients hang up mid-stream on 5% of
+     requests (after 1 to 40 tokens) and retry up to 2 times. Idempotency off.
+  5. Same as 4 with idempotency on (clients send `Idempotency-Key`).
+- "Success" is per logical request: any attempt by the client completed the
+  stream. Billing is counted at the mock, from its ledger, grouped by the
+  client's request id. "Billed twice" means the provider billed more than one
+  response for the same logical request.
+
+Raw: `results/B/main/<scenario>.jsonl` (client), `<scenario>.ledger/` (provider),
+`summary.json`.
+
+**Results.**
+
+| Scenario | Logical requests | Success | Observed upstream fault rate | TTFT p50 / p95 / p99 (ms) | Logical requests billed more than once | Extra billed upstream calls |
+|---|---|---|---|---|---|---|
+| baseline_0pct_fallback_on | 2407 | 100.00% | 0.0% | 501.9 / 896.7 / 1135.2 | 0 | 0 |
+| err10_fallback_off | 2615 | 89.06% | 10.9% | 503.0 / 894.6 / 1135.5 | 0 | 0 |
+| err10_fallback_on | 2351 | 99.91% | 10.3% | 519.5 / 1166.8 / 2607.6 | 0 | 0 |
+| err10_drop5_retry_idem_off | 2337 | 100.00% | 9.1% | 513.8 / 1047.7 / 2659.2 | 125 | 134 |
+| err10_drop5_retry_idem_on | 2356 | 100.00% | 10.7% | 508.6 / 1067.8 / 2699.0 | 0 | 0 |
+
+TTFT by number of attempts (scenario 3):
+
+| Attempts | Requests | TTFT p50 / p95 / p99 (ms) |
+|---|---|---|
+| 1 | 2105 | 504.2 / 896.4 / 1143.3 |
+| 2 | 224 | 885.0 / 2689.6 / 2850.9 |
+| 3 | 20 | 1697.8 / 3145.3 / 4453.8 |
+
+**Reading.**
+- Fallback lifted success from 89.06% to 99.91%. The 2 failures in scenario 3
+  failed all 3 attempts; with independent 10% faults one expects about 0.1%.
+- Added latency: median TTFT +17.5 ms over baseline, p95 +270.1 ms, p99
+  +1,472.4 ms. Requests that needed a second attempt had median TTFT 885 ms;
+  a hang costs the full 2 s timeout first.
+- The retry budget never ran out (0 denials in all scenarios).
+- Without idempotency, 125 logical requests (5.34% of 2,337) were billed more
+  than once: 134 extra billed calls, 2,004 extra input tokens and 2,719 extra
+  output tokens at the mock. Each is a stream the client dropped (billed for
+  the tokens sent) followed by a retry that was billed in full.
+- With idempotency, 0 duplicates. 137 retries were served by replaying the
+  stream the gateway had kept running after the client left.
+
+**A discarded first run.** The first run of scenario 3 showed fallback not
+helping at all (90.2% success). Cause: the gateway forwards `x-mock-seed` to
+the mock, and the mock drew faults from the seeded RNG, so a retry hit the
+same fault on every attempt and every provider. We changed the mock to draw
+faults from an unseeded RNG and reran all five scenarios. A second attempt was
+stopped because worker processes left over from the killed run were still
+sending traffic; the runner now refuses to start if a port is busy and the
+load generator stops when its parent dies. The numbers above are from the
+third, clean run. The bug is a useful reminder: correlated failures (the same
+request failing everywhere) defeat fallback.
+
+## C. Caching
+
+**Questions.** On a real public query log, how often do exact and semantic
+caches hit? How often is a semantic hit wrong? What does that do to cost?
+
+**Data.**
+
+| | Replay log | Labelled pairs |
+|---|---|---|
+| Source | WildChat-1M (allenai/WildChat-1M), file `data/train-00000-of-00014.parquet` | GLUE QQP validation split (nyu-mll/glue, `qqp/validation-00000-of-00001.parquet`) |
+| Version | Hugging Face revision `f12f35c1a0a6084770f68fa40a6167d36b1984e1` | revision `bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c` |
+| SHA-256 of file | `26f20268b34238aa38fe898eed618232c1f6be52371ea398e1bbd983f15c1882` | `efd86a539c412d74874ee451573d7bd142f56c47fe36de033b9f367d8bb0fa71` |
+| Licence | ODC-BY 1.0 (dataset card) | Quora's original release: non-commercial use under Quora's terms (the GLUE card defers to it) |
+| What we used | First user message of each of the 59,855 conversations in shard 0 (59,385 with a non-empty first message), in timestamp order, 2023-04-09 to 2023-05-04. 49.7% English, 25.5% Chinese. 7,734 rows repeat an earlier prompt exactly. | 5,000 pairs sampled with `random.Random(20261224)`, split into 2,500 for choosing a threshold (tune) and 2,500 for reporting (test). 36.6% and 36.7% are duplicates. |
+| Sensitivity sample | 10,000 rows sampled from the 59,385 with seed 20261224, replayed in timestamp order | |
+
+`data/` is not committed. `python -m bench.study c-prepare` rebuilds it and
+writes `results/C/data_manifest.json`.
+
+**Setup.**
+- Replay through the gateway, non-streaming, model `cheap`, 4 requests in
+  flight, in log order. Mock with near-zero latency. Cache TTL and size set
+  high enough that nothing expired.
+- Semantic cache: fastembed 0.10.0 with `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`
+  (fastembed downloads a quantised ONNX build, `Qdrant/paraphrase-multilingual-MiniLM-L12-v2-onnx-Q`).
+  384 dimensions, cosine similarity, brute-force search. A prompt is embedded
+  only if it is at most 1,000 characters and shorter than the model's
+  128-token input limit. Lookup runs only after an exact miss. Only upstream
+  responses are stored; a semantic hit is not written back under its own key.
+- Threshold: chosen on the QQP tune split only. The rule we set first was
+  "lowest threshold whose false-hit share of hits is at most 5%". No threshold
+  met it (sweep in steps of 0.01; the lowest share on tune was 10.9%, at 0.99). We then used "lowest threshold
+  whose false-hit rate on non-duplicates is at most 1%", which gave 0.98. We
+  also ran 0.95 to show the trade-off.
+- Cost model: token counts from tiktoken `o200k_base` on the logged prompt and
+  the logged first response (not Claude's tokenizer). Prices from
+  platform.claude.com/docs/en/about-claude/pricing, read 2026-12-24: Claude
+  Haiku 5.5 $0.10 input / $0.50 output per million tokens (prompts up to
+  100,000 tokens), Claude Sonnet 5.5 $2 / $10. A hit costs zero; embedding
+  compute is not priced. Each request's counterfactual cost uses its own logged
+  prompt and response.
+
+**Semantic false hits on labelled pairs (QQP test split).**
+
+| Embedder | Threshold | Hits | False hits | False-hit share of hits | False-hit rate on non-duplicates | Recall on duplicates |
+|---|---|---|---|---|---|---|
+| multilingual MiniLM | 0.90 | 587 | 143 | 24.3% | 9.04% | 48.3% |
+| multilingual MiniLM | 0.95 | 282 | 48 | 17.0% | 3.03% | 25.4% |
+| multilingual MiniLM | 0.98 | 90 | 7 | 7.7% | 0.44% | 9.0% |
+| hashing fallback | 0.90 | 104 | 61 | 58.6% | 3.85% | 4.6% |
+| hashing fallback | 0.95 | 14 | 6 | 42.8% | 0.37% | 0.8% |
+
+Full sweep 0.70 to 1.00: `results/C/qqp_false_hits.json`. QQP non-duplicates
+are often near-paraphrases with one changed detail, so this is a hard test.
+The "share of hits" depends on how many duplicates are in the traffic (36.7% here);
+the "rate on non-duplicates" does not.
+
+**Replay hit rates.**
+
+| Run | Requests | Exact hit rate | Semantic hit rate | Total hit rate |
+|---|---|---|---|---|
+| exact only | 59,385 | 12.10% | n/a | 12.10% |
+| exact + semantic, 0.98 | 59,385 | 8.40% | 7.64% | 16.04% |
+| exact + semantic, 0.95 | 59,385 | 7.85% | 10.58% | 18.43% |
+| exact only, 10k sample | 10,000 | 5.56% | n/a | 5.56% |
+| exact + semantic 0.98, 10k sample | 10,000 | 3.96% | 3.84% | 7.80% |
+
+The exact rate drops when the semantic cache is on because a prompt first
+served by a semantic hit is never stored under its own exact key, so its later
+exact repeats show up as semantic hits. Compare total hit rates: the semantic
+cache at 0.98 adds 3.945 percentage points over exact-only (16.048% vs 12.102%).
+
+**What the semantic cache matched** (`results/C/main/semantic_hit_audit.json`).
+Each hit records a hash of the stored prompt it matched, so hits can be
+checked offline.
+
+| Run | Semantic hits | Matched an identical prompt | Near duplicate | Near duplicates in a different script | Median length of near-duplicate prompts (chars) |
+|---|---|---|---|---|---|
+| full, 0.98 | 4,540 | 393 | 4,147 | 770 | 16 |
+| full, 0.95 | 6,286 | 359 | 5,927 | 917 | 40 |
+| 10k sample, 0.98 | 384 | 55 | 329 | 45 | 6 |
+
+"Different script" compares the dominant Unicode script of the two prompts
+(Latin, CJK, Cyrillic and so on). Example: "你好" (Chinese) matched "merhaba"
+(Turkish). The multilingual model puts translations close together, so the
+cached answer comes back in the wrong language. This count is a lower bound on
+language mismatches, since two Latin-script languages are not told apart.
+Near-duplicate prompts are short: median 16 characters at 0.98 (for example
+"hi" matched "Hi"). A random sample of 50
+near-duplicate pairs per run, skipping conversations WildChat flags as toxic
+or redacted, is written to `data/review/*.pairs_for_review.jsonl` (not
+committed, since it is raw user text) with an empty `label` field. **These have not been labelled.** We do not report a
+false-hit rate for WildChat.
+
+**Ablation: character limit only.** The first full semantic run (0.98) had
+only the 1,000-character limit, no token check. Total hit rate 17.62%. Its
+near-duplicate hits had a median length of 297 characters: long prompts that
+share an opening and differ after the model's 128-token cut. That run is kept
+in `results/C/main/ablation_char_guard/`. The token check was added because of it.
+
+**Modelled cost per 1,000 requests (USD).**
+
+| Run | Claude Haiku 5.5 before / after | Claude Sonnet 5.5 before / after | Saving |
+|---|---|---|---|
+| exact only | 0.1787 / 0.1598 | 3.5743 / 3.1961 | 10.58% |
+| exact + semantic, 0.98 | 0.1787 / 0.1523 | 3.5743 / 3.0470 | 14.75% |
+| exact + semantic, 0.95 | 0.1787 / 0.1477 | 3.5743 / 2.9543 | 17.34% |
+| exact only, 10k sample | 0.1777 / 0.1728 | 3.5550 / 3.4564 | 2.77% |
+| exact + semantic 0.98, 10k sample | 0.1777 / 0.1690 | 3.5550 / 3.3816 | 4.87% |
+
+The saving in percent is the same for both models because both price output at
+five times input. Saving is lower than hit rate because repeated prompts are
+shorter and cheaper than average. The semantic rows count wrong hits as
+savings; they are an upper bound.
+
+**Reading.**
+- Exact caching is safe and saved 10.58% on this log. Volume matters: the 10k
+  sample of the same 25 days hit only 5.56%, because repeats are rarer when
+  there is less traffic.
+- 3,937 of 7,187 exact hits (54.7%) repeated a prompt first sent from the same
+  hashed IP. Many may be users asking again because they wanted a different
+  answer. A cache would give them the same one.
+- 547 exact repeats missed. 523 of them arrived within 3 positions of the
+  first copy in the log, so with 4 requests in flight the first copy had most
+  likely not finished. Request coalescing (attach to the in-flight request)
+  would catch these; not implemented.
+- The semantic cache adds hits, but with this embedder we could not find a
+  threshold with a false-hit share under 5% on labelled data, and it matches
+  across languages. We would not turn it on without a language partition and
+  a labelled sample of the target traffic.
+
+## D. Rate limiting under burst
+
+**Setup.** Tenant `burst-tenant`: 50 requests/s, burst 100. At t = 0.5 s,
+1,000 non-streaming requests at once; then 200 requests/s for 10 s (open loop).
+At the same time `quiet-tenant` (same limits) sends 10 requests/s. Mock with
+near-zero latency. The gateway stamps each decision with its own clock
+(`x-gateway-admit-ts` or `x-gateway-reject-ts`). Raw: `results/D/main/raw.json`.
+
+**Results.**
+
+| Phase | Sent | Admitted | Rejected (429) | Other |
+|---|---|---|---|---|
+| Burst: 1000 at once (0.21 s) | 1000 | 105 | 895 | 0 |
+| Sustained: 200 req/s for 10.0 s | 2001 | 500 | 1501 | 0 |
+| Other tenant at 10 req/s, same time | 119 | 119 | 0 | 0 |
+
+Total admitted 605 vs theoretical maximum 610.2 (burst + rate × 10.20 s
+between the first and last decision).
+
+| Window (s) | Max admitted in any window | Bound (burst + rate × window) |
+|---|---|---|
+| 0.1 | 104 | 105 |
+| 0.5 | 124 | 125 |
+| 1.0 | 149 | 150 |
+| 2.0 | 199 | 200 |
+| 5.0 | 349 | 350 |
+
+**Reading.** The limiter never admitted more than the bucket allows, in any
+window, and admitted 99.13% of the theoretical maximum. The other tenant was
+not affected. Every rejection carried `Retry-After: 1`, and a client that
+waited that long was admitted. This is one process on one event loop, so
+check-and-take is atomic by construction. It says nothing about a distributed
+limiter.
+
+## Real upstream smoke test
+
+10 calls to Claude Haiku through the Claude Code CLI (`claude -p --model
+haiku`), via the gateway, alternating OpenAI and Anthropic endpoints. One
+extra direct CLI call was made first to check the CLI's stream format, so 11
+real calls in total (cap was 20). Results: 10 of 10 returned 200 with correct
+short answers. TTFT 3.122 to 3.546 s, total 3.212 to 3.672 s. Most of that is
+CLI process start-up and its own agent context: the CLI reported 660,746 input
+tokens over the 10 calls (66,075 per call on average, mostly its own system prompt
+and tool definitions). The gateway's price-table estimate was $0.0044134 to
+$0.0069657 per call, $0.0662966 in total, using the Haiku 5.5 list price for
+all input tokens. That is not a real bill: the CLI reports prompt-cache reads and
+writes, which are priced differently from plain input. Raw: `results/smoke/main/smoke.json`.
+
+## Threats to validity
+
+- **Mock, not a model.** The upstream is a mock with assumed timing. Real
+  providers chunk differently (often several tokens per event, which is
+  easier for the gateway), have network jitter, and fail in correlated ways.
+  Overhead in milliseconds is the robust part; absolute TTFT is not.
+- **Same machine.** Client, gateway and mock shared 10 cores with each other
+  and with other agents' builds (0.34 to 1.58 cores of other load before runs).
+  Loopback networking hides real network cost.
+- **Single runs.** Each configuration ran once. We did not compute confidence
+  intervals. The paired design (same seeds) removes most of the mock's
+  randomness from the overhead numbers, but run-to-run noise from the shared
+  machine is not measured.
+- **Closed loop.** Clients wait for one response before sending the next, so
+  when the gateway slows down, offered load drops too. An open-loop test
+  (fixed arrival rate) would show worse tails past saturation.
+- **Billing model.** "Billed twice" assumes providers bill partial streams for
+  the tokens sent and do not bill pre-first-byte errors. That matches public
+  docs in spirit but is an assumption.
+- **Cache study.** See C.
+- **Author bias.** The gateway and the benchmark were written by the same
+  people (one engineer with AI help). The mock was not designed to favour the
+  gateway, but no outside party checked it.

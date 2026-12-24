@@ -36,7 +36,7 @@ Python 3.11+ and [uv](https://github.com/astral-sh/uv).
 
 ```bash
 make install                 # venv + deps (fastapi, uvicorn, aiohttp, otel, fastembed, ...)
-make test                    # 38 tests
+make test                    # 39 tests
 make mocks                   # mock providers on :9001 (OpenAI format) and :9002 (Anthropic format)
 make gateway                 # gateway on :8080, config in configs/gateway.yaml
 ```
@@ -67,9 +67,11 @@ Rerun the study: `make env study-a study-b study-c study-d`, then
 
 ## Results
 
+Numbers are truncated to the shown precision, never rounded up.
+
 Machine: Apple M2 Pro (6 performance + 4 efficiency cores), 16 GB RAM,
 macOS 15.7.4, Python 3.12.11. The machine was shared with other agents' builds
-during all runs; other processes used between 0.3 and 1.6 cores at the start of
+during all runs; other processes used between 0.34 and 1.58 cores at the start of
 each run (logged per run). Gateway runs as one uvicorn worker.
 
 ### A. Overhead
@@ -81,16 +83,16 @@ gateway time minus direct time.
 
 | Streams | Req/s direct / gateway | TTFT p50 / p95 / p99 overhead (ms) | Gateway CPU (one core = 100%) |
 |---|---|---|---|
-| 100 | 24.9 / 24.9 | 1.0 / 2.7 / 5.4 | 19.6% |
-| 250 | 65.4 / 65.3 | 0.8 / 2.3 / 4.4 | 35.1% |
-| 500 | 129.7 / 129.5 | 1.5 / 12.5 / 31.3 | 70.7% |
-| 750 | 193.0 / 192.0 | 32.1 / 134.2 / 180.9 | 97.3% |
-| 1,000 | 259.5 / 251.5 | 127.0 / 312.7 / 435.2 | 98.0% |
+| 100 | 24.9 / 24.9 | 1.0 / 2.7 / 5.3 | 19.6% |
+| 250 | 65.3 / 65.3 | 0.7 / 2.3 / 4.3 | 35.1% |
+| 500 | 129.6 / 129.4 | 1.4 / 12.4 / 31.3 | 70.7% |
+| 750 | 193.0 / 192.0 | 32.0 / 134.2 / 180.9 | 97.3% |
+| 1,000 | 259.5 / 251.4 | 126.9 / 312.6 / 435.1 | 98.0% |
 
-Up to 500 streams (about 27,000 tokens/s through the gateway) the gateway adds
-about 1 to 1.5 ms at the median and 31 ms at p99. At 750 streams the single
+Up to 500 streams (27,207 tokens/s through the gateway) the gateway adds
+0.7 to 1.4 ms at the median and at most 31.3 ms at p99. At 750 streams the single
 process hits 97% of one core and the tail grows. At 1,000 streams it is
-saturated: median TTFT overhead is 127 ms and throughput is 3.1% lower than
+saturated: median TTFT overhead is 126.9 ms and throughput is 3.09% lower than
 direct. The bottleneck is per-event Python work in one process. The full table
 with p50/p95/p99 TTFT, total latency, memory and load-generator CPU is in
 [docs/STUDY.md](docs/STUDY.md#a-overhead).
@@ -101,13 +103,13 @@ Two mock providers, each failing 10% of requests before the first byte (429,
 500 and a 60 s hang in equal parts). Gateway gives up on an attempt after 2 s
 without a first token. 100 streams, 90 s per scenario.
 
-| Scenario | Success | TTFT p50 / p95 / p99 (ms) | Logical requests billed twice |
+| Scenario | Success | TTFT p50 / p95 / p99 (ms) | Logical requests billed more than once |
 |---|---|---|---|
-| No faults (baseline) | 100.00% of 2,407 | 502 / 897 / 1,135 | 0 |
-| 10% faults, fallback off | 89.06% of 2,615 | 503 / 895 / 1,136 | 0 |
-| 10% faults, fallback on | 99.91% of 2,351 | 520 / 1,167 / 2,608 | 0 |
-| 10% faults + clients drop 5% of streams and retry, idempotency off | 100.00% of 2,337 | 514 / 1,048 / 2,659 | 125 (5.3%) |
-| Same, idempotency on | 100.00% of 2,356 | 509 / 1,068 / 2,699 | 0 |
+| No faults (baseline) | 100.00% of 2,407 | 501.9 / 896.7 / 1,135.2 | 0 |
+| 10% faults, fallback off | 89.06% of 2,615 | 503.0 / 894.6 / 1,135.5 | 0 |
+| 10% faults, fallback on | 99.91% of 2,351 | 519.5 / 1,166.8 / 2,607.6 | 0 |
+| 10% faults + clients drop 5% of streams and retry, idempotency off | 100.00% of 2,337 | 513.8 / 1,047.7 / 2,659.2 | 125 (5.34%) |
+| Same, idempotency on | 100.00% of 2,356 | 508.6 / 1,067.8 / 2,699.0 | 0 |
 
 Fallback lifts success from 89.06% to 99.91%. The price is in the tail: p99
 TTFT goes from 1.1 s to 2.6 s, mostly because a hung provider costs the full
@@ -117,14 +119,31 @@ With idempotency keys, none were.
 
 ### C. Caching
 
-PLACEHOLDER_C
+Replay of 59,385 real first prompts from WildChat-1M (shard 0, 25 days of
+2023 traffic, ODC-BY) through the gateway. Cost modelled with Claude list
+prices read on 2026-12-24 (Haiku 5.5: $0.10 / $0.50 per million input / output
+tokens) and tiktoken counts of the logged prompts and responses.
+
+| Cache | Hit rate | Haiku 5.5 cost per 1k requests (before / after) | Saving |
+|---|---|---|---|
+| Exact only | 12.10% | $0.1787 / $0.1598 | 10.58% |
+| Exact + semantic (threshold 0.98) | 16.04% | $0.1787 / $0.1523 | 14.75% (upper bound) |
+
+Semantic false hits were measured on labelled Quora question pairs (test half,
+2,500 pairs). At 0.98, 7 of 90 hits were wrong (7.7%) and only 9.0% of true
+duplicates were caught. No threshold kept wrong hits under 5% on the tuning
+half. In the WildChat replay, 770 of 4,147 near-duplicate hits matched a prompt
+in a different script (for example "你好" matched "merhaba"), because the
+embedder is multilingual. The exact cache is worth having; the semantic cache
+is not safe to switch on as built. Details, the 10k-sample run and the
+ablation are in [docs/STUDY.md](docs/STUDY.md#c-caching).
 
 ### D. Rate limiting
 
 Tenant limit: 50 requests/s, burst 100. 1,000 requests at once, then 200
 requests/s for 10 s, while a second tenant sends 10 requests/s.
 
-- Admitted 605 of 3,001; the token-bucket maximum for that time span was 610.3.
+- Admitted 605 of 3,001; the token-bucket maximum for that time span was 610.2.
 - In every sliding window (0.1, 0.5, 1, 2 and 5 s) admissions stayed at or under
   burst + rate × window. Example: at most 149 in any 1 s window, bound 150.
 - The other tenant: 0 of 119 requests rejected.

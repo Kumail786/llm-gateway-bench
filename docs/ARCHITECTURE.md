@@ -34,8 +34,11 @@ client ──HTTP/SSE──▶ gateway ──HTTP/SSE──▶ provider A (OpenA
 6. **Cache.** Exact match on a SHA-256 of the canonical request. Optional
    semantic cache: embed the last user message, look for cosine similarity at
    or above a threshold inside a partition (model, system prompt, earlier turns,
-   max_tokens). Only prompts up to 1,000 characters are embedded, because
-   embedders truncate long input.
+   max_tokens). A prompt is embedded only if the embedder sees all of it
+   (MiniLM truncates at 128 tokens); otherwise two long prompts with the same
+   opening would look identical. Semantic hits carry
+   `x-gateway-cache-similarity` and `x-gateway-cache-matched` (a hash of the
+   stored prompt) so they can be audited.
 7. **Fallback.** Walk the route list (A, B, A). Retry only failures before the
    first content token: 429, 5xx, connect errors and "no first token within
    `ttft_timeout_s`". Full-jitter backoff. A retry budget (each request adds 0.2

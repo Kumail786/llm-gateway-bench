@@ -1,0 +1,64 @@
+{
+  "replay-full-semantic-t0.95": {
+    "requests": 59385,
+    "semantic_hits": 6286,
+    "semantic_hits_identical_prompt": 359,
+    "semantic_hits_near_duplicate": 5927,
+    "near_duplicate_hit_rate": 0.09980634840447924,
+    "near_duplicate_hits_different_script": 917,
+    "near_duplicate_prompt_chars_median": 40,
+    "near_duplicate_similarity_hist": {
+      "1.00": 663,
+      "0.95": 700,
+      "0.99": 2294,
+      "0.98": 1022,
+      "0.96": 748,
+      "0.97": 859
+    },
+    "review_sample_file": "data/review/replay-full-semantic-t0.95.pairs_for_review.jsonl"
+  },
+  "replay-full-semantic-t0.98": {
+    "requests": 59385,
+    "semantic_hits": 4540,
+    "semantic_hits_identical_prompt": 393,
+    "semantic_hits_near_duplicate": 4147,
+    "near_duplicate_hit_rate": 0.06983244927170161,
+    "near_duplicate_hits_different_script": 770,
+    "near_duplicate_prompt_chars_median": 16,
+    "near_duplicate_similarity_hist": {
+      "1.00": 727,
+      "0.99": 2637,
+      "0.98": 1176
+    },
+    "review_sample_file": "data/review/replay-full-semantic-t0.98.pairs_for_review.jsonl"
+  },
+  "replay-sub10k-semantic-t0.98": {
+    "requests": 10000,
+    "semantic_hits": 384,
+    "semantic_hits_identical_prompt": 55,
+    "semantic_hits_near_duplicate": 329,
+    "near_duplicate_hit_rate": 0.0329,
+    "near_duplicate_hits_different_script": 45,
+    "near_duplicate_prompt_chars_median": 6,
+    "near_duplicate_similarity_hist": {
+      "1.00": 75,
+      "0.99": 227,
+      "0.98": 82
+    },
+    "review_sample_file": "data/review/replay-sub10k-semantic-t0.98.pairs_for_review.jsonl"
+  },
+  "replay-full-semantic-t0.98 (ablation_char_guard)": {
+    "requests": 59385,
+    "semantic_hits": 5905,
+    "semantic_hits_identical_prompt": 3166,
+    "semantic_hits_near_duplicate": 2739,
+    "near_duplicate_hit_rate": 0.04612275827229098,
+    "near_duplicate_hits_different_script": null,
+    "near_duplicate_prompt_chars_median": 297,
+    "near_duplicate_similarity_hist": {
+      "1.00": 1291,
+      "0.99": 3155,
+      "0.98": 1459
+    }
+  }
+}

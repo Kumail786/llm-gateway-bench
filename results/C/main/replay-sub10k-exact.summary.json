@@ -1,0 +1,59 @@
+{
+  "name": "replay-sub10k-exact",
+  "source": "wildchat_s0_sub10k_seed20261224.jsonl",
+  "requests": 10000,
+  "wall_s": 4.902353048324585,
+  "concurrency": 4,
+  "semantic": false,
+  "threshold": null,
+  "embedder": null,
+  "cache_states": {
+    "miss": 9444,
+    "hit-exact": 556
+  },
+  "exact_hit_rate": 0.0556,
+  "semantic_hit_rate": 0.0,
+  "total_hit_rate": 0.0556,
+  "errors": 0,
+  "gateway_stats": {
+    "stats": {
+      "requests": 10000,
+      "rejected_rate_limit": 0,
+      "cache_exact_hits": 556,
+      "cache_semantic_hits": 0,
+      "cache_misses": 9444,
+      "upstream_attempts": 9444,
+      "upstream_failures": 0,
+      "fallback_successes": 0,
+      "failed_requests": 0,
+      "midstream_failures": 0,
+      "idempotent_replays": 0,
+      "idempotency_conflicts": 0,
+      "client_disconnects": 0
+    },
+    "usage": {
+      "default": {
+        "requests": 10000,
+        "upstream_calls_billed": 9444,
+        "cache_hits": 556,
+        "input_tokens": 1957358,
+        "output_tokens": 151104,
+        "cost_usd": 0.27128780000000147,
+        "saved_usd": 0.013713700000000013
+      }
+    },
+    "retry_budget": {
+      "tokens": 100.0,
+      "spent": 0,
+      "denied": 0
+    },
+    "cache": {
+      "exact_entries": 9377,
+      "semantic_entries": 0,
+      "embedder": null
+    },
+    "idempotency_jobs": 0,
+    "spans_exported": null
+  },
+  "exact_hits_same_hashed_ip_as_first_sender": 152
+}
