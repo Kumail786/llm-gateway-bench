@@ -1,0 +1,194 @@
+{
+  "file": "~/Development/llm-gateway-bench/results/A2/main/r3-redis4-c1000.jsonl",
+  "concurrency": 1000,
+  "requests_total": 15742,
+  "requests_in_window": 11673,
+  "window_s": 45.0,
+  "success_in_window": 11673,
+  "success_rate_in_window": 1.0,
+  "rps_completed": 259.4,
+  "tokens_per_s_delivered": 54957.15555555555,
+  "ttft_s": {
+    "p50": 0.5035486659617163,
+    "p95": 0.8928718333947472,
+    "p99": 1.1263396317581649,
+    "mean": 0.5347185051543231,
+    "n": 11673
+  },
+  "total_s": {
+    "p50": 2.8686481660115533,
+    "p95": 10.262775558605789,
+    "p99": 16.01564611324576,
+    "mean": 3.8589492418437534,
+    "n": 11673
+  },
+  "errors": {},
+  "label": "r3-redis4-c1000",
+  "mode": "redis4",
+  "workers": 4,
+  "level": 1000,
+  "rate": null,
+  "resources": {
+    "system_cpu_pct": {
+      "mean": 71.8,
+      "max": 79.8
+    },
+    "load1": {
+      "mean": 5.4,
+      "max": 6.5
+    },
+    "mem_available_mb": {
+      "mean": 3343.2,
+      "max": 3686.6
+    },
+    "mock_cpu_pct": {
+      "mean": 94.8,
+      "max": 98.7
+    },
+    "mock_max_proc_cpu_pct": {
+      "mean": 34.1,
+      "max": 35.6
+    },
+    "mock_rss_mb": {
+      "mean": 201.4,
+      "max": 220.3
+    },
+    "redis_cpu_pct": {
+      "mean": 2.6,
+      "max": 2.8
+    },
+    "redis_max_proc_cpu_pct": {
+      "mean": 2.6,
+      "max": 2.8
+    },
+    "redis_rss_mb": {
+      "mean": 17.0,
+      "max": 23.2
+    },
+    "gateway_cpu_pct": {
+      "mean": 205.2,
+      "max": 214.2
+    },
+    "gateway_max_proc_cpu_pct": {
+      "mean": 71.2,
+      "max": 74.5
+    },
+    "gateway_rss_mb": {
+      "mean": 400.0,
+      "max": 442.5
+    },
+    "loadgen_cpu_pct": {
+      "mean": 228.5,
+      "max": 234.0
+    },
+    "loadgen_max_proc_cpu_pct": {
+      "mean": 38.7,
+      "max": 39.7
+    },
+    "loadgen_rss_mb": {
+      "mean": 252.3,
+      "max": 271.9
+    },
+    "other_cpu_pct_est": {
+      "mean": 187.0,
+      "max": 264.2
+    }
+  },
+  "contention_before": {
+    "other_cpu_pct_total": 58.8,
+    "cpu_probe_s": 0.185,
+    "top": [
+      {
+        "name": "textunderstandingd",
+        "cpu_pct": 26.0
+      },
+      {
+        "name": "Google Chrome",
+        "cpu_pct": 12.0
+      },
+      {
+        "name": "suggestd",
+        "cpu_pct": 6.0
+      },
+      {
+        "name": "reversetemplated",
+        "cpu_pct": 1.7
+      },
+      {
+        "name": "logioptionsplus_agent",
+        "cpu_pct": 1.7
+      },
+      {
+        "name": "Python",
+        "cpu_pct": 1.2
+      },
+      {
+        "name": "com.apple.WebKit.WebContent",
+        "cpu_pct": 1.0
+      },
+      {
+        "name": "Google Chrome Helper (Aperitif Renderer)",
+        "cpu_pct": 1.0
+      }
+    ],
+    "load_avg": [
+      3.9462890625,
+      4.84033203125,
+      5.73974609375
+    ],
+    "logical_cpus": 10
+  },
+  "gateway_stats_one_worker": {
+    "stats": {
+      "requests": 4994,
+      "rejected_rate_limit": 0,
+      "cache_exact_hits": 0,
+      "cache_semantic_hits": 0,
+      "cache_misses": 4994,
+      "upstream_attempts": 4994,
+      "upstream_failures": 0,
+      "fallback_successes": 0,
+      "failed_requests": 0,
+      "midstream_failures": 0,
+      "idempotent_replays": 0,
+      "idempotency_conflicts": 0,
+      "client_disconnects": 0,
+      "cache_coalesced": 0
+    },
+    "usage": {
+      "default": {
+        "requests": 4994,
+        "upstream_calls_billed": 4994,
+        "cache_hits": 0,
+        "input_tokens": 74870,
+        "output_tokens": 1036569,
+        "cost_usd": 0.5257715000000006,
+        "saved_usd": 0.0
+      }
+    },
+    "retry_budget": {
+      "tokens": 100.0,
+      "spent": 0,
+      "denied": 0
+    },
+    "state_backend": "redis",
+    "worker_pid": 98295,
+    "cache": {
+      "exact_entries": -1,
+      "semantic_entries": 0,
+      "embedder": null
+    },
+    "idempotency_jobs": 0,
+    "spans_exported": 9976
+  },
+  "power_before": {
+    "source": "AC",
+    "charge_pct": 56,
+    "low_power_mode": 0
+  },
+  "power_after": {
+    "source": "AC",
+    "charge_pct": 57,
+    "low_power_mode": 0
+  }
+}

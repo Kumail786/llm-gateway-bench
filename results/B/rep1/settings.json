@@ -1,0 +1,20 @@
+{
+  "concurrency": 100,
+  "duration_s": 90,
+  "error_mix": "429:500:timeout = 1:1:1 (before first byte)",
+  "gateway_ttft_timeout_s": 2.0,
+  "mock_hang_s": 60,
+  "max_attempts": 3,
+  "backoff": "full jitter, base 0.05 s, cap 1 s",
+  "retry_budget": "ratio 0.2, floor 10/s, max 100",
+  "scenarios": [
+    "err10_fallback_off",
+    "err10_fallback_on"
+  ],
+  "providers": "mock-a (OpenAI format) then mock-b (Anthropic format), same profile",
+  "power_at_start": {
+    "source": "AC",
+    "charge_pct": 60,
+    "low_power_mode": 0
+  }
+}

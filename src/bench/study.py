@@ -523,14 +523,15 @@ def main() -> None:
     ps = sub.add_parser("smoke")
     ps.add_argument("--n", type=int, default=10)
     ps.add_argument("--tag")
-    from . import cache_study, study2
+    from . import cache_study, soak, study2
 
     cache_study.add_parsers(sub)
     study2.add_parsers(sub)
+    soak.add_parsers(sub)
     a = ap.parse_args()
     if a.cmd.startswith("c-"):
         cache_study.dispatch(a)
-    elif study2.dispatch(a):
+    elif study2.dispatch(a) or soak.dispatch(a):
         pass
     else:
         {"env": cmd_env, "a": cmd_a, "b": cmd_b, "d": cmd_d, "smoke": cmd_smoke}[a.cmd](a)

@@ -1,0 +1,128 @@
+{
+  "file": "~/Development/llm-gateway-bench/results/A2/main/r3-direct-c500.jsonl",
+  "concurrency": 500,
+  "requests_total": 7894,
+  "requests_in_window": 5838,
+  "window_s": 45.0,
+  "success_in_window": 5838,
+  "success_rate_in_window": 1.0,
+  "rps_completed": 129.73333333333332,
+  "tokens_per_s_delivered": 27226.133333333335,
+  "ttft_s": {
+    "p50": 0.4998599585087504,
+    "p95": 0.8838604143384146,
+    "p99": 1.14483844496659,
+    "mean": 0.5325755803467862,
+    "n": 5838
+  },
+  "total_s": {
+    "p50": 2.8445571459888015,
+    "p95": 10.15187997687899,
+    "p99": 15.955714754656082,
+    "mean": 3.835161780977142,
+    "n": 5838
+  },
+  "errors": {},
+  "label": "r3-direct-c500",
+  "mode": "direct",
+  "workers": 0,
+  "level": 500,
+  "rate": null,
+  "resources": {
+    "system_cpu_pct": {
+      "mean": 37.3,
+      "max": 43.1
+    },
+    "load1": {
+      "mean": 6.5,
+      "max": 7.2
+    },
+    "mem_available_mb": {
+      "mean": 4156.2,
+      "max": 4520.5
+    },
+    "mock_cpu_pct": {
+      "mean": 61.5,
+      "max": 70.5
+    },
+    "mock_max_proc_cpu_pct": {
+      "mean": 20.1,
+      "max": 23.5
+    },
+    "mock_rss_mb": {
+      "mean": 198.9,
+      "max": 199.6
+    },
+    "loadgen_cpu_pct": {
+      "mean": 135.9,
+      "max": 155.1
+    },
+    "loadgen_max_proc_cpu_pct": {
+      "mean": 23.2,
+      "max": 26.7
+    },
+    "loadgen_rss_mb": {
+      "mean": 290.0,
+      "max": 292.2
+    },
+    "other_cpu_pct_est": {
+      "mean": 175.7,
+      "max": 250.1
+    }
+  },
+  "contention_before": {
+    "other_cpu_pct_total": 111.3,
+    "cpu_probe_s": 0.175,
+    "top": [
+      {
+        "name": "XProtectRemediatorMRTv3",
+        "cpu_pct": 62.8
+      },
+      {
+        "name": "trustd",
+        "cpu_pct": 28.5
+      },
+      {
+        "name": "Google Chrome",
+        "cpu_pct": 9.2
+      },
+      {
+        "name": "Agent",
+        "cpu_pct": 2.1
+      },
+      {
+        "name": "logioptionsplus_agent",
+        "cpu_pct": 1.7
+      },
+      {
+        "name": "Python",
+        "cpu_pct": 0.9
+      },
+      {
+        "name": "mongod",
+        "cpu_pct": 0.5
+      },
+      {
+        "name": "com.apple.WebKit.WebContent",
+        "cpu_pct": 0.4
+      }
+    ],
+    "load_avg": [
+      7.90869140625,
+      6.5556640625,
+      6.6923828125
+    ],
+    "logical_cpus": 10
+  },
+  "gateway_stats_one_worker": null,
+  "power_before": {
+    "source": "AC",
+    "charge_pct": 49,
+    "low_power_mode": 0
+  },
+  "power_after": {
+    "source": "AC",
+    "charge_pct": 51,
+    "low_power_mode": 0
+  }
+}

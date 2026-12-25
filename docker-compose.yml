@@ -1,0 +1,44 @@
+# Local stack: gateway (2 workers, shared state in Redis) + Redis + two mock providers.
+#   docker compose up --build
+#   curl -N localhost:8080/v1/chat/completions -H 'content-type: application/json' \
+#     -d '{"model":"cheap","stream":true,"messages":[{"role":"user","content":"hi"}]}'
+services:
+  redis:
+    image: redis:8.0-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no",
+              "--maxmemory", "512mb", "--maxmemory-policy", "volatile-lru"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 2s
+      retries: 10
+
+  mock-a:
+    build: .
+    entrypoint: ["python", "-m", "mockllm.server", "--host", "0.0.0.0", "--port", "9001",
+                 "--name", "mock-a", "--profile", "configs/mock-realistic.yaml", "--workers", "2"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9001/healthz', timeout=2)"]
+      interval: 5s
+      retries: 10
+
+  mock-b:
+    build: .
+    entrypoint: ["python", "-m", "mockllm.server", "--host", "0.0.0.0", "--port", "9002",
+                 "--name", "mock-b", "--profile", "configs/mock-realistic.yaml"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9002/healthz', timeout=2)"]
+      interval: 5s
+      retries: 10
+
+  gateway:
+    build: .
+    command: ["--config", "configs/compose.yaml", "--workers", "2", "--graceful-timeout", "30"]
+    ports: ["8080:8080"]
+    environment:
+      GATEWAY_ADMIN_TOKEN: ${GATEWAY_ADMIN_TOKEN:-change-me}
+    stop_grace_period: 40s
+    depends_on:
+      redis: {condition: service_healthy}
+      mock-a: {condition: service_healthy}
+      mock-b: {condition: service_healthy}

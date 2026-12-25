@@ -1,0 +1,36 @@
+{
+  "args": {
+    "url": "http://127.0.0.1:9001/v1/chat/completions",
+    "format": "openai",
+    "model": "claude-haiku-5-5",
+    "concurrency": 1000,
+    "duration": 60.0,
+    "ramp": 5.0,
+    "procs": 6,
+    "max_tokens": 1024,
+    "prompt": "Explain how a token bucket rate limiter works.",
+    "prompt_file": null,
+    "seed": "studyA",
+    "tenant": null,
+    "header": null,
+    "no_stream": false,
+    "requests_per_worker": 0,
+    "think_time": 0.0,
+    "client_retries": 0,
+    "client_timeout": 120.0,
+    "idempotency": false,
+    "drop_rate": 0.0,
+    "rate": 0.0,
+    "max_inflight": 6000,
+    "out": "~/Development/llm-gateway-bench/results/A2/main/r3-direct-c1000.jsonl"
+  },
+  "start_at": 1798195180.146235,
+  "exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ]
+}

@@ -1,6 +1,6 @@
 [project]
 name = "llm-gateway-bench"
-version = "0.1.0"
+version = "0.2.0"
 description = "A streaming LLM gateway with a reproducible load and failure study"
 readme = "README.md"
 license = "Apache-2.0"
@@ -17,10 +17,13 @@ dependencies = [
   "opentelemetry-api>=1.27",
   "opentelemetry-sdk>=1.27",
   "opentelemetry-exporter-otlp-proto-http>=1.27",
+  "opentelemetry-exporter-prometheus>=0.48b0",
+  "prometheus-client>=0.20",
 ]
 
 [project.optional-dependencies]
 semantic = ["fastembed>=0.4"]
+redis = ["redis>=5"]
 bench = ["psutil>=5.9", "pyarrow>=15", "tiktoken>=0.7"]
 dev = ["pytest>=8", "pytest-asyncio>=0.23", "ruff>=0.6", "httpx>=0.27"]
 
@@ -49,6 +52,7 @@ ignore = ["B008"]
 "src/bench/*" = ["ASYNC230", "ASYNC240"]
 "src/mockllm/server.py" = ["E501"]
 "src/bench/study2.py" = ["E501", "UP031"]
+"src/bench/soak.py" = ["E501"]
 "scripts/*" = ["ASYNC230", "ASYNC240", "E501", "SIM108"]
 
 [tool.pytest.ini_options]

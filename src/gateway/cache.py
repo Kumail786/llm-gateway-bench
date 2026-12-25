@@ -43,17 +43,20 @@ class CacheEntry:
     created: float
 
 
-def exact_key(logical_model: str, req: ChatRequest) -> str:
+def exact_key(logical_model: str, req: ChatRequest, tenant: str = "") -> str:
+    # The tenant is part of the key: one tenant must never be served another's answer.
     payload = orjson.dumps(
-        [logical_model, req.system, req.messages, req.temperature, req.max_tokens, req.tools],
+        [tenant, logical_model, req.system, req.messages, req.temperature, req.max_tokens,
+         req.tools],
         option=orjson.OPT_SORT_KEYS,
     )
     return hashlib.sha256(payload).hexdigest()
 
 
-def semantic_partition(logical_model: str, req: ChatRequest) -> str:
+def semantic_partition(logical_model: str, req: ChatRequest, tenant: str = "") -> str:
     history = req.messages[:-1]
-    payload = orjson.dumps([logical_model, req.system, history, req.max_tokens, req.tools],
+    payload = orjson.dumps([tenant, logical_model, req.system, history, req.max_tokens,
+                            req.tools],
                            option=orjson.OPT_SORT_KEYS)
     return hashlib.sha256(payload).hexdigest()
 

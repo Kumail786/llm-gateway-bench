@@ -10,7 +10,7 @@ Two backends with the same behaviour:
   * Exact cache: GET/SET with a TTL.
   * Idempotency: a claim key `SET NX` holds "<body hash>:<job id>". The worker
     that wins the claim runs the upstream call and mirrors the job's events
-    into a Redis stream (batched, about every 20 ms). A retry that lands on
+    into a Redis stream (batched, every `idempotency.mirror_interval_s`). A retry that lands on
     another worker reads that stream from the start and then follows it live.
     A retry that lands on the same worker follows the in-memory job directly.
 
@@ -191,6 +191,8 @@ class RedisState:
         self.cache_ttl = int(max(1, cfg.cache.ttl_s))
         self.idem_ttl = int(max(1, cfg.idempotency.ttl_s))
         self.follow_idle_s = 120.0
+        self.mirror_interval_s = cfg.idempotency.mirror_interval_s
+        self.local_retention_s = 30.0
 
     async def start(self) -> None:
         import redis.asyncio as aioredis
@@ -320,12 +322,14 @@ class RedisState:
                 job._waiters.append(fut)
                 with contextlib.suppress(TimeoutError):
                     await asyncio.wait_for(fut, 1.0)
-                await asyncio.sleep(0.02)  # batch whatever else arrives
+                await asyncio.sleep(self.mirror_interval_s)  # batch whatever else arrives
         except Exception:  # noqa: BLE001
             log.exception("mirror failed for %s", skey)
         finally:
-            # Keep the local job around for local followers until it expires.
-            self._spawn(self._forget(job, self.idem_ttl))
+            # Keep the finished job in memory briefly for same-worker retries; after
+            # that, retries read the Redis stream. Holding every job for the full TTL
+            # made worker memory grow with traffic.
+            self._spawn(self._forget(job, min(self.idem_ttl, self.local_retention_s)))
 
     async def _follow(self, job: Job, skey: str) -> None:
         """Rebuild a job owned by another worker from its Redis stream."""

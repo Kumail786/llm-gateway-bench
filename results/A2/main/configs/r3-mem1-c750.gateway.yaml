@@ -1,0 +1,92 @@
+providers:
+  mock-a:
+    base_url: http://127.0.0.1:9001
+    api: openai
+    ttft_timeout_s: 2.0
+    idle_timeout_s: 10.0
+  mock-b:
+    base_url: http://127.0.0.1:9002
+    api: anthropic
+    ttft_timeout_s: 2.0
+    idle_timeout_s: 10.0
+  claude-cli:
+    type: claude_cli
+    binary: ~/.local/bin/claude
+    cli_model: haiku
+    ttft_timeout_s: 60.0
+models:
+  cheap:
+  - provider: mock-a
+    model: claude-haiku-5-5
+  - provider: mock-b
+    model: claude-haiku-5-5
+  strong:
+  - provider: mock-a
+    model: claude-sonnet-5-5
+  - provider: mock-b
+    model: claude-sonnet-5-5
+  claude-haiku-real:
+  - provider: claude-cli
+    model: haiku
+routing:
+  auto_alias: auto
+  default: cheap
+  strong: strong
+  strong_if_prompt_tokens_over: 2000
+  strong_if_tools: true
+  strong_keywords:
+  - prove
+  - step by step
+  - refactor
+  - legal
+tenants:
+  default:
+    requests_per_s: 5000
+    burst: 10000
+  acme:
+    api_keys:
+    - sk-acme-demo
+    requests_per_s: 5
+    burst: 10
+    model_override: strong
+  burst-tenant:
+    requests_per_s: 50
+    burst: 100
+  quiet-tenant:
+    requests_per_s: 50
+    burst: 100
+prices_source: platform.claude.com/docs/en/about-claude/pricing, read 2026-12-24
+prices:
+  claude-haiku-5-5:
+    input_per_mtok: 0.1
+    output_per_mtok: 0.5
+  claude-sonnet-5-5:
+    input_per_mtok: 2.0
+    output_per_mtok: 10.0
+  haiku:
+    input_per_mtok: 0.1
+    output_per_mtok: 0.5
+resilience:
+  fallback_enabled: true
+  max_attempts: 3
+  backoff_base_s: 0.05
+  backoff_cap_s: 1.0
+  retry_budget_ratio: 0.2
+  retry_budget_floor_per_s: 10
+  retry_budget_max: 100
+  request_deadline_s: 60
+cache:
+  exact_enabled: true
+  semantic_enabled: false
+  semantic_threshold: 0.92
+  semantic_max_prompt_chars: 1000
+  embedder: auto
+  ttl_s: 3600
+  max_entries: 200000
+idempotency:
+  enabled: true
+  ttl_s: 3600
+telemetry:
+  exporter: counting
+auth:
+  required: false

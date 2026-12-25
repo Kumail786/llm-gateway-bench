@@ -277,3 +277,13 @@ async def test_coalesced_follower_runs_its_own_attempt_if_leader_fails(stack):
     rs = await asyncio.gather(*[c.post("/v1/chat/completions", json=OA) for _ in range(3)])
     assert all(r.status_code == 502 for r in rs)
     assert gw.stats.cache_coalesced == 0
+
+
+async def test_cache_is_not_shared_across_tenants(stack):
+    c, gw, ledger = await stack(cfg={"tenants": {"default": {}, "t1": {}, "t2": {}}})
+    r1 = await c.post("/v1/chat/completions", json=OA, headers={"x-tenant": "t1"})
+    r2 = await c.post("/v1/chat/completions", json=OA, headers={"x-tenant": "t2"})
+    r3 = await c.post("/v1/chat/completions", json=OA, headers={"x-tenant": "t1"})
+    assert r1.headers["x-gateway-cache"] == "miss"
+    assert r2.headers["x-gateway-cache"] == "miss"
+    assert r3.headers["x-gateway-cache"] == "hit-exact"

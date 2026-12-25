@@ -1,0 +1,194 @@
+{
+  "file": "~/Development/llm-gateway-bench/results/A2/main/r1-redis4-c1000.jsonl",
+  "concurrency": 1000,
+  "requests_total": 15739,
+  "requests_in_window": 11666,
+  "window_s": 45.0,
+  "success_in_window": 11666,
+  "success_rate_in_window": 1.0,
+  "rps_completed": 259.24444444444447,
+  "tokens_per_s_delivered": 54928.955555555556,
+  "ttft_s": {
+    "p50": 0.5033481039863545,
+    "p95": 0.8912055102846352,
+    "p99": 1.1254783395939743,
+    "mean": 0.534662181121072,
+    "n": 11666
+  },
+  "total_s": {
+    "p50": 2.868814770481549,
+    "p95": 10.263890249785618,
+    "p99": 15.99724157673773,
+    "mean": 3.859331586717179,
+    "n": 11666
+  },
+  "errors": {},
+  "label": "r1-redis4-c1000",
+  "mode": "redis4",
+  "workers": 4,
+  "level": 1000,
+  "rate": null,
+  "resources": {
+    "system_cpu_pct": {
+      "mean": 66.2,
+      "max": 75.9
+    },
+    "load1": {
+      "mean": 6.2,
+      "max": 6.5
+    },
+    "mem_available_mb": {
+      "mean": 4322.7,
+      "max": 4380.5
+    },
+    "mock_cpu_pct": {
+      "mean": 96.3,
+      "max": 106.4
+    },
+    "mock_max_proc_cpu_pct": {
+      "mean": 37.2,
+      "max": 43.4
+    },
+    "mock_rss_mb": {
+      "mean": 223.9,
+      "max": 234.9
+    },
+    "redis_cpu_pct": {
+      "mean": 2.6,
+      "max": 2.8
+    },
+    "redis_max_proc_cpu_pct": {
+      "mean": 2.6,
+      "max": 2.8
+    },
+    "redis_rss_mb": {
+      "mean": 18.0,
+      "max": 22.7
+    },
+    "gateway_cpu_pct": {
+      "mean": 208.1,
+      "max": 227.1
+    },
+    "gateway_max_proc_cpu_pct": {
+      "mean": 70.7,
+      "max": 75.9
+    },
+    "gateway_rss_mb": {
+      "mean": 444.3,
+      "max": 459.5
+    },
+    "loadgen_cpu_pct": {
+      "mean": 229.2,
+      "max": 234.9
+    },
+    "loadgen_max_proc_cpu_pct": {
+      "mean": 38.8,
+      "max": 39.7
+    },
+    "loadgen_rss_mb": {
+      "mean": 303.1,
+      "max": 322.2
+    },
+    "other_cpu_pct_est": {
+      "mean": 126.2,
+      "max": 191.8
+    }
+  },
+  "contention_before": {
+    "other_cpu_pct_total": 135.1,
+    "cpu_probe_s": 0.18,
+    "top": [
+      {
+        "name": "StorageManagementService",
+        "cpu_pct": 65.2
+      },
+      {
+        "name": "ApplicationsStorageExtension",
+        "cpu_pct": 43.8
+      },
+      {
+        "name": "Google Chrome",
+        "cpu_pct": 14.3
+      },
+      {
+        "name": "Terminal",
+        "cpu_pct": 1.5
+      },
+      {
+        "name": "Agent",
+        "cpu_pct": 1.2
+      },
+      {
+        "name": "Python",
+        "cpu_pct": 1.1
+      },
+      {
+        "name": "Slack Helper (Renderer)",
+        "cpu_pct": 1.0
+      },
+      {
+        "name": "2.1.353",
+        "cpu_pct": 1.0
+      }
+    ],
+    "load_avg": [
+      5.5751953125,
+      5.92724609375,
+      9.62939453125
+    ],
+    "logical_cpus": 10
+  },
+  "gateway_stats_one_worker": {
+    "stats": {
+      "requests": 4598,
+      "rejected_rate_limit": 0,
+      "cache_exact_hits": 0,
+      "cache_semantic_hits": 0,
+      "cache_misses": 4598,
+      "upstream_attempts": 4598,
+      "upstream_failures": 0,
+      "fallback_successes": 0,
+      "failed_requests": 0,
+      "midstream_failures": 0,
+      "idempotent_replays": 0,
+      "idempotency_conflicts": 0,
+      "client_disconnects": 0,
+      "cache_coalesced": 0
+    },
+    "usage": {
+      "default": {
+        "requests": 4598,
+        "upstream_calls_billed": 4598,
+        "cache_hits": 0,
+        "input_tokens": 68950,
+        "output_tokens": 981582,
+        "cost_usd": 0.4976860000000002,
+        "saved_usd": 0.0
+      }
+    },
+    "retry_budget": {
+      "tokens": 100.0,
+      "spent": 0,
+      "denied": 0
+    },
+    "state_backend": "redis",
+    "worker_pid": 95862,
+    "cache": {
+      "exact_entries": -1,
+      "semantic_entries": 0,
+      "embedder": null
+    },
+    "idempotency_jobs": 0,
+    "spans_exported": 9192
+  },
+  "power_before": {
+    "source": "AC",
+    "charge_pct": 26,
+    "low_power_mode": 0
+  },
+  "power_after": {
+    "source": "AC",
+    "charge_pct": 28,
+    "low_power_mode": 0
+  }
+}

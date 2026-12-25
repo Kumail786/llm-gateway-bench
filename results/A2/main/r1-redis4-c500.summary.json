@@ -1,0 +1,194 @@
+{
+  "file": "~/Development/llm-gateway-bench/results/A2/main/r1-redis4-c500.jsonl",
+  "concurrency": 500,
+  "requests_total": 7928,
+  "requests_in_window": 5871,
+  "window_s": 45.0,
+  "success_in_window": 5871,
+  "success_rate_in_window": 1.0,
+  "rps_completed": 130.46666666666667,
+  "tokens_per_s_delivered": 27418.777777777777,
+  "ttft_s": {
+    "p50": 0.5013395419809967,
+    "p95": 0.8854732085310388,
+    "p99": 1.1475185455987236,
+    "mean": 0.5337184105050837,
+    "n": 5871
+  },
+  "total_s": {
+    "p50": 2.8468937079887837,
+    "p95": 10.161530792014673,
+    "p99": 15.983609296189389,
+    "mean": 3.8403765440357467,
+    "n": 5871
+  },
+  "errors": {},
+  "label": "r1-redis4-c500",
+  "mode": "redis4",
+  "workers": 4,
+  "level": 500,
+  "rate": null,
+  "resources": {
+    "system_cpu_pct": {
+      "mean": 51.6,
+      "max": 76.7
+    },
+    "load1": {
+      "mean": 4.5,
+      "max": 6.5
+    },
+    "mem_available_mb": {
+      "mean": 4268.2,
+      "max": 4479.2
+    },
+    "mock_cpu_pct": {
+      "mean": 42.6,
+      "max": 49.1
+    },
+    "mock_max_proc_cpu_pct": {
+      "mean": 16.8,
+      "max": 20.6
+    },
+    "mock_rss_mb": {
+      "mean": 173.6,
+      "max": 200.3
+    },
+    "redis_cpu_pct": {
+      "mean": 1.2,
+      "max": 1.4
+    },
+    "redis_max_proc_cpu_pct": {
+      "mean": 1.2,
+      "max": 1.4
+    },
+    "redis_rss_mb": {
+      "mean": 11.6,
+      "max": 13.5
+    },
+    "gateway_cpu_pct": {
+      "mean": 100.3,
+      "max": 113.8
+    },
+    "gateway_max_proc_cpu_pct": {
+      "mean": 35.1,
+      "max": 39.2
+    },
+    "gateway_rss_mb": {
+      "mean": 383.0,
+      "max": 418.6
+    },
+    "loadgen_cpu_pct": {
+      "mean": 106.4,
+      "max": 122.1
+    },
+    "loadgen_max_proc_cpu_pct": {
+      "mean": 18.2,
+      "max": 21.0
+    },
+    "loadgen_rss_mb": {
+      "mean": 276.5,
+      "max": 305.5
+    },
+    "other_cpu_pct_est": {
+      "mean": 265.2,
+      "max": 486.4
+    }
+  },
+  "contention_before": {
+    "other_cpu_pct_total": 62.6,
+    "cpu_probe_s": 0.183,
+    "top": [
+      {
+        "name": "node",
+        "cpu_pct": 29.2
+      },
+      {
+        "name": "Google Chrome",
+        "cpu_pct": 14.6
+      },
+      {
+        "name": "Terminal",
+        "cpu_pct": 5.4
+      },
+      {
+        "name": "2.1.353",
+        "cpu_pct": 4.3
+      },
+      {
+        "name": "logioptionsplus_agent",
+        "cpu_pct": 1.6
+      },
+      {
+        "name": "Python",
+        "cpu_pct": 1.0
+      },
+      {
+        "name": "2.1.353",
+        "cpu_pct": 0.9
+      },
+      {
+        "name": "Agent",
+        "cpu_pct": 0.6
+      }
+    ],
+    "load_avg": [
+      3.1904296875,
+      7.35986328125,
+      11.84228515625
+    ],
+    "logical_cpus": 10
+  },
+  "gateway_stats_one_worker": {
+    "stats": {
+      "requests": 3101,
+      "rejected_rate_limit": 0,
+      "cache_exact_hits": 0,
+      "cache_semantic_hits": 0,
+      "cache_misses": 3101,
+      "upstream_attempts": 3101,
+      "upstream_failures": 0,
+      "fallback_successes": 0,
+      "failed_requests": 0,
+      "midstream_failures": 0,
+      "idempotent_replays": 0,
+      "idempotency_conflicts": 0,
+      "client_disconnects": 0,
+      "cache_coalesced": 0
+    },
+    "usage": {
+      "default": {
+        "requests": 3101,
+        "upstream_calls_billed": 3101,
+        "cache_hits": 0,
+        "input_tokens": 46485,
+        "output_tokens": 642718,
+        "cost_usd": 0.3260074999999993,
+        "saved_usd": 0.0
+      }
+    },
+    "retry_budget": {
+      "tokens": 100.0,
+      "spent": 0,
+      "denied": 0
+    },
+    "state_backend": "redis",
+    "worker_pid": 93381,
+    "cache": {
+      "exact_entries": -1,
+      "semantic_entries": 0,
+      "embedder": null
+    },
+    "idempotency_jobs": 0,
+    "spans_exported": 6202
+  },
+  "power_before": {
+    "source": "AC",
+    "charge_pct": 20,
+    "low_power_mode": 0
+  },
+  "power_after": {
+    "source": "AC",
+    "charge_pct": 21,
+    "low_power_mode": 0
+  }
+}

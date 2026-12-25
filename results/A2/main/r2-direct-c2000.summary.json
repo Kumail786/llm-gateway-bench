@@ -1,0 +1,128 @@
+{
+  "file": "~/Development/llm-gateway-bench/results/A2/main/r2-direct-c2000.jsonl",
+  "concurrency": 2000,
+  "requests_total": 31346,
+  "requests_in_window": 23242,
+  "window_s": 45.0,
+  "success_in_window": 23242,
+  "success_rate_in_window": 1.0,
+  "rps_completed": 516.4888888888889,
+  "tokens_per_s_delivered": 109812.93333333333,
+  "ttft_s": {
+    "p50": 0.5002653539995663,
+    "p95": 0.8924223098118091,
+    "p99": 1.126269361563609,
+    "mean": 0.5322040444592626,
+    "n": 23242
+  },
+  "total_s": {
+    "p50": 2.872136333520757,
+    "p95": 10.249422989902088,
+    "p99": 16.06670561074803,
+    "mean": 3.8671675153484086,
+    "n": 23242
+  },
+  "errors": {},
+  "label": "r2-direct-c2000",
+  "mode": "direct",
+  "workers": 0,
+  "level": 2000,
+  "rate": null,
+  "resources": {
+    "system_cpu_pct": {
+      "mean": 65.0,
+      "max": 70.1
+    },
+    "load1": {
+      "mean": 6.3,
+      "max": 6.6
+    },
+    "mem_available_mb": {
+      "mean": 3432.6,
+      "max": 3601.7
+    },
+    "mock_cpu_pct": {
+      "mean": 154.8,
+      "max": 169.2
+    },
+    "mock_max_proc_cpu_pct": {
+      "mean": 46.5,
+      "max": 50.4
+    },
+    "mock_rss_mb": {
+      "mean": 280.5,
+      "max": 282.2
+    },
+    "loadgen_cpu_pct": {
+      "mean": 319.8,
+      "max": 340.5
+    },
+    "loadgen_max_proc_cpu_pct": {
+      "mean": 53.8,
+      "max": 57.5
+    },
+    "loadgen_rss_mb": {
+      "mean": 342.3,
+      "max": 350.7
+    },
+    "other_cpu_pct_est": {
+      "mean": 175.4,
+      "max": 224.7
+    }
+  },
+  "contention_before": {
+    "other_cpu_pct_total": 132.2,
+    "cpu_probe_s": 0.182,
+    "top": [
+      {
+        "name": "textunderstandingd",
+        "cpu_pct": 54.6
+      },
+      {
+        "name": "suggestd",
+        "cpu_pct": 45.2
+      },
+      {
+        "name": "Google Chrome",
+        "cpu_pct": 13.9
+      },
+      {
+        "name": "reversetemplated",
+        "cpu_pct": 4.3
+      },
+      {
+        "name": "Agent",
+        "cpu_pct": 2.5
+      },
+      {
+        "name": "Python",
+        "cpu_pct": 1.2
+      },
+      {
+        "name": "Google Chrome Helper (Aperitif)",
+        "cpu_pct": 1.1
+      },
+      {
+        "name": "intelligenceplatformd",
+        "cpu_pct": 1.0
+      }
+    ],
+    "load_avg": [
+      5.84228515625,
+      5.1572265625,
+      6.35791015625
+    ],
+    "logical_cpus": 10
+  },
+  "gateway_stats_one_worker": null,
+  "power_before": {
+    "source": "AC",
+    "charge_pct": 46,
+    "low_power_mode": 0
+  },
+  "power_after": {
+    "source": "AC",
+    "charge_pct": 47,
+    "low_power_mode": 0
+  }
+}

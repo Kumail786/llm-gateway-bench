@@ -1,0 +1,128 @@
+{
+  "file": "~/Development/llm-gateway-bench/results/A2/main/r1-direct-c1000.jsonl",
+  "concurrency": 1000,
+  "requests_total": 15747,
+  "requests_in_window": 11673,
+  "window_s": 45.0,
+  "success_in_window": 11673,
+  "success_rate_in_window": 1.0,
+  "rps_completed": 259.4,
+  "tokens_per_s_delivered": 54977.333333333336,
+  "ttft_s": {
+    "p50": 0.5017036669887602,
+    "p95": 0.8893053418025373,
+    "p99": 1.1236933434871026,
+    "mean": 0.5327253226190017,
+    "n": 11673
+  },
+  "total_s": {
+    "p50": 2.8670364579884335,
+    "p95": 10.267836308595724,
+    "p99": 15.993178569753667,
+    "mean": 3.8580419005693463,
+    "n": 11673
+  },
+  "errors": {},
+  "label": "r1-direct-c1000",
+  "mode": "direct",
+  "workers": 0,
+  "level": 1000,
+  "rate": null,
+  "resources": {
+    "system_cpu_pct": {
+      "mean": 45.8,
+      "max": 83.1
+    },
+    "load1": {
+      "mean": 4.9,
+      "max": 5.1
+    },
+    "mem_available_mb": {
+      "mean": 3996.8,
+      "max": 4299.0
+    },
+    "mock_cpu_pct": {
+      "mean": 76.3,
+      "max": 96.1
+    },
+    "mock_max_proc_cpu_pct": {
+      "mean": 21.5,
+      "max": 26.8
+    },
+    "mock_rss_mb": {
+      "mean": 198.9,
+      "max": 200.2
+    },
+    "loadgen_cpu_pct": {
+      "mean": 167.2,
+      "max": 201.3
+    },
+    "loadgen_max_proc_cpu_pct": {
+      "mean": 28.4,
+      "max": 34.0
+    },
+    "loadgen_rss_mb": {
+      "mean": 272.9,
+      "max": 277.1
+    },
+    "other_cpu_pct_est": {
+      "mean": 214.1,
+      "max": 533.6
+    }
+  },
+  "contention_before": {
+    "other_cpu_pct_total": 96.8,
+    "cpu_probe_s": 0.175,
+    "top": [
+      {
+        "name": "Google Chrome",
+        "cpu_pct": 21.8
+      },
+      {
+        "name": "Google Chrome Helper (Aperitif)",
+        "cpu_pct": 21.1
+      },
+      {
+        "name": "ContextStoreAgent",
+        "cpu_pct": 16.1
+      },
+      {
+        "name": "Google Chrome Helper (Aperitif Renderer)",
+        "cpu_pct": 14.9
+      },
+      {
+        "name": "Terminal",
+        "cpu_pct": 5.8
+      },
+      {
+        "name": "2.1.353",
+        "cpu_pct": 4.2
+      },
+      {
+        "name": "logioptionsplus_agent",
+        "cpu_pct": 1.5
+      },
+      {
+        "name": "cfprefsd",
+        "cpu_pct": 1.5
+      }
+    ],
+    "load_avg": [
+      4.93408203125,
+      5.994140625,
+      10.068359375
+    ],
+    "logical_cpus": 10
+  },
+  "gateway_stats_one_worker": null,
+  "power_before": {
+    "source": "AC",
+    "charge_pct": 25,
+    "low_power_mode": 0
+  },
+  "power_after": {
+    "source": "AC",
+    "charge_pct": 26,
+    "low_power_mode": 0
+  }
+}

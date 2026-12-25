@@ -1,0 +1,32 @@
+{
+  "args": {
+    "url": "http://127.0.0.1:8080/v1/chat/completions",
+    "format": "openai",
+    "model": "cheap",
+    "concurrency": 100,
+    "duration": 90.0,
+    "ramp": 2.0,
+    "procs": 2,
+    "max_tokens": 1024,
+    "prompt": "Explain how a token bucket rate limiter works.",
+    "prompt_file": null,
+    "seed": "studyB",
+    "tenant": null,
+    "header": null,
+    "no_stream": false,
+    "requests_per_worker": 0,
+    "think_time": 0.0,
+    "client_retries": 0,
+    "client_timeout": 120.0,
+    "idempotency": false,
+    "drop_rate": 0.0,
+    "rate": 0.0,
+    "max_inflight": 6000,
+    "out": "~/Development/llm-gateway-bench/results/B/rep1/err10_fallback_on.jsonl"
+  },
+  "start_at": 1798195645.297825,
+  "exit_codes": [
+    0,
+    0
+  ]
+}

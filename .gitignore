@@ -9,3 +9,5 @@ data/cache/
 *.egg-info/
 data/derived/
 data/review/
+results_raw/
+data/labels/

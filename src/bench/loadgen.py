@@ -95,7 +95,38 @@ async def one_request(session: aiohttp.ClientSession, url: str, fmt: str, body: 
     return rec
 
 
-async def worker(wid: int, args, session: aiohttp.ClientSession, stop_at: float, out: list,
+class Sink:
+    """Append-only record sink that writes to disk every `every` records, so a
+    multi-hour run does not keep a million records in memory."""
+
+    def __init__(self, path: str, every: int = 2000) -> None:
+        self.f = open(path, "wb")  # noqa: SIM115
+        self.buf: list = []
+        self.every = every
+
+    def append(self, rec: dict) -> None:
+        self.buf.append(rec)
+        if len(self.buf) >= self.every:
+            self.flush()
+
+    def flush(self) -> None:
+        if self.buf:
+            self.f.write(b"".join(orjson.dumps(r) + b"\n" for r in self.buf))
+            self.buf = []
+
+    def close(self) -> None:
+        self.flush()
+        self.f.close()
+
+
+def _retryable(rec: dict) -> bool:
+    e = rec["error"]
+    return e is not None and (
+        e in ("client_drop", "client_timeout", "incomplete", "stream_error")
+        or e.startswith("conn:") or rec["status"] in (429, 500, 502, 503, 504))
+
+
+async def worker(wid: int, args, session: aiohttp.ClientSession, stop_at: float, out,
                  prompts: list[str] | None) -> None:
     rng = random.Random(f"{args.seed}-{wid}")
     n = 0
@@ -126,11 +157,7 @@ async def worker(wid: int, args, session: aiohttp.ClientSession, stop_at: float,
             rec.update({"worker": wid, "n": n, "seed": seed, "logical_id": logical_id,
                         "client_attempt": attempt})
             out.append(rec)
-            retryable = rec["error"] is not None and (
-                rec["error"] in ("client_drop", "client_timeout", "incomplete", "stream_error")
-                or rec["error"].startswith("conn:")
-                or rec["status"] in (429, 500, 502, 503, 504))
-            if retryable and attempt < args.client_retries:
+            if _retryable(rec) and attempt < args.client_retries:
                 attempt += 1
                 await asyncio.sleep(rng.uniform(0, 0.1 * 2 ** attempt))
                 continue
@@ -164,12 +191,12 @@ async def _run(proc_idx: int, args, start_at: float, out_path: str) -> None:
         if delay > 0:
             await asyncio.sleep(delay)
         stop_at = start_at + args.duration
-        out: list = []
+        out = Sink(out_path)
         if args.rate > 0:
-            await open_loop(proc_idx, args, session, start_at, stop_at, out)
-            with open(out_path, "wb") as f:
-                for r in out:
-                    f.write(orjson.dumps(r) + b"\n")
+            try:
+                await open_loop(proc_idx, args, session, start_at, stop_at, out)
+            finally:
+                out.close()
             return
         # Ramp: spread worker starts over ramp seconds to avoid a connect storm.
         tasks = []
@@ -180,13 +207,11 @@ async def _run(proc_idx: int, args, start_at: float, out_path: str) -> None:
                 await worker(w, args, session, stop_at, out, prompts)
             tasks.append(asyncio.create_task(go()))
         await asyncio.gather(*tasks)
-    with open(out_path, "wb") as f:
-        for r in out:
-            f.write(orjson.dumps(r) + b"\n")
+    out.close()
 
 
 async def open_loop(proc_idx: int, args, session: aiohttp.ClientSession, start_at: float,
-                    stop_at: float, out: list) -> None:
+                    stop_at: float, out) -> None:
     """Poisson arrivals at args.rate req/s in total (split evenly across processes).
     A request is sent at its arrival time whether or not earlier ones finished.
     In-flight requests above --max-inflight (per process) are not sent and are
@@ -202,21 +227,38 @@ async def open_loop(proc_idx: int, args, session: aiohttp.ClientSession, start_a
     parent = os.getppid()
 
     async def one(seed: str, scheduled: float, depth: int) -> None:
+        """One logical request; with --client-retries / --drop-rate / --idempotency it
+        behaves like the closed-loop worker (same key on every retry)."""
         nonlocal inflight
         body = build_body(args.format, f"[{seed}] {args.prompt}", args.max_tokens, args.model,
                           not args.no_stream)
+        logical_id = uuid.uuid4().hex
         h = {"content-type": "application/json", "x-mock-seed": seed,
-             "x-client-request-id": uuid.uuid4().hex}
+             "x-client-request-id": logical_id}
         if args.tenant:
             h["x-tenant"] = args.tenant
+        if args.idempotency:
+            h["idempotency-key"] = logical_id
+        rrng = random.Random(seed)
+        attempt = 0
         try:
-            rec = await one_request(session, args.url, args.format, body, h, args.client_timeout,
-                                    None)
+            while True:
+                drop_after = None
+                if args.drop_rate > 0 and rrng.random() < args.drop_rate:
+                    drop_after = rrng.randint(1, 40)
+                rec = await one_request(session, args.url, args.format, body, h,
+                                        args.client_timeout, drop_after)
+                rec.update({"seed": seed, "scheduled": scheduled, "inflight_at_send": depth,
+                            "send_lag": rec["t_send"] - scheduled, "logical_id": logical_id,
+                            "client_attempt": attempt})
+                out.append(rec)
+                if _retryable(rec) and attempt < args.client_retries:
+                    attempt += 1
+                    await asyncio.sleep(rrng.uniform(0, 0.1 * 2 ** attempt))
+                    continue
+                break
         finally:
             inflight -= 1
-        rec.update({"seed": seed, "scheduled": scheduled, "inflight_at_send": depth,
-                    "send_lag": rec["t_send"] - scheduled})
-        out.append(rec)
 
     while True:
         t_next += rng.expovariate(rate)

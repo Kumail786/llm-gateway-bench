@@ -69,6 +69,7 @@ class Telemetry:
     def __init__(self, cfg: TelemetryConfig) -> None:
         self.cfg = cfg
         self.enabled = cfg.exporter != "none"
+        self.prometheus = cfg.prometheus
         self.counting: CountingSpanExporter | None = None
         self.memory = None
         self.metric_reader = None
@@ -108,8 +109,20 @@ class Telemetry:
             if exporter is not None:
                 tp.add_span_processor(BatchSpanProcessor(exporter, max_queue_size=65536))
             self._tp = tp
-            self._mp = MeterProvider(resource=res, metric_readers=[reader])
+            readers = [reader]
+            if cfg.prometheus:
+                from opentelemetry.exporter.prometheus import PrometheusMetricReader
+
+                readers.append(PrometheusMetricReader())
+            self._mp = MeterProvider(resource=res, metric_readers=readers)
             self.tracer = tp.get_tracer("gateway")
+            meter = self._mp.get_meter("gateway")
+        elif cfg.prometheus:
+            from opentelemetry.exporter.prometheus import PrometheusMetricReader
+
+            self.tracer = trace.NoOpTracer()
+            self._mp = MeterProvider(resource=Resource.create({"service.name": cfg.service_name}),
+                                     metric_readers=[PrometheusMetricReader()])
             meter = self._mp.get_meter("gateway")
         else:
             self.tracer = trace.NoOpTracer()

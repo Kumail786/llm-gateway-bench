@@ -1,0 +1,3992 @@
+{
+  "runs": [
+    {
+      "other_cpu_during_mean": 214.11363636363637,
+      "label": "r1-direct-c1000",
+      "round": 1,
+      "mode": "direct",
+      "level": 1000,
+      "rps": 259.4,
+      "ttft": {
+        "p50": 0.5017036669887602,
+        "p95": 0.8893053418025373,
+        "p99": 1.1236933434871026,
+        "mean": 0.5327253226190017,
+        "n": 11673
+      },
+      "total": {
+        "p50": 2.8670364579884335,
+        "p95": 10.267836308595724,
+        "p99": 15.993178569753667,
+        "mean": 3.8580419005693463,
+        "n": 11673
+      },
+      "errors": {},
+      "resources": {
+        "system_cpu_pct": {
+          "mean": 45.8,
+          "max": 83.1
+        },
+        "load1": {
+          "mean": 4.9,
+          "max": 5.1
+        },
+        "mem_available_mb": {
+          "mean": 3996.8,
+          "max": 4299.0
+        },
+        "mock_cpu_pct": {
+          "mean": 76.3,
+          "max": 96.1
+        },
+        "mock_max_proc_cpu_pct": {
+          "mean": 21.5,
+          "max": 26.8
+        },
+        "mock_rss_mb": {
+          "mean": 198.9,
+          "max": 200.2
+        },
+        "loadgen_cpu_pct": {
+          "mean": 167.2,
+          "max": 201.3
+        },
+        "loadgen_max_proc_cpu_pct": {
+          "mean": 28.4,
+          "max": 34.0
+        },
+        "loadgen_rss_mb": {
+          "mean": 272.9,
+          "max": 277.1
+        },
+        "other_cpu_pct_est": {
+          "mean": 214.1,
+          "max": 533.6
+        }
+      },
+      "other_cpu_before": 96.8
+    },
+    {
+      "other_cpu_during_mean": 130.62045454545455,
+      "label": "r1-direct-c2000",
+      "round": 1,
+      "mode": "direct",
+      "level": 2000,
+      "rps": 516.5333333333333,
+      "ttft": {
+        "p50": 0.5002277290041093,
+        "p95": 0.892728783021448,
+        "p99": 1.1257912017550553,
+        "mean": 0.532234579163349,
+        "n": 23244
+      },
+      "total": {
+        "p50": 2.8723671459883917,
+        "p95": 10.249222023179753,
+        "p99": 16.066617524981847,
+        "mean": 3.867024969216998,
+        "n": 23244
+      },
+      "errors": {},
+      "resources": {
+        "system_cpu_pct": {
+          "mean": 60.7,
+          "max": 68.8
+        },
+        "load1": {
+          "mean": 6.0,
+          "max": 6.3
+        },
+        "mem_available_mb": {
+          "mean": 4358.5,
+          "max": 4464.0
+        },
+        "mock_cpu_pct": {
+          "mean": 156.9,
+          "max": 166.8
+        },
+        "mock_max_proc_cpu_pct": {
+          "mean": 48.2,
+          "max": 50.8
+        },
+        "mock_rss_mb": {
+          "mean": 268.2,
+          "max": 278.7
+        },
+        "loadgen_cpu_pct": {
+          "mean": 319.7,
+          "max": 330.6
+        },
+        "loadgen_max_proc_cpu_pct": {
+          "mean": 53.7,
+          "max": 55.6
+        },
+        "loadgen_rss_mb": {
+          "mean": 302.8,
+          "max": 340.1
+        },
+        "other_cpu_pct_est": {
+          "mean": 130.6,
+          "max": 200.7
+        }
+      },
+      "other_cpu_before": 25.1
+    },
+    {
+      "other_cpu_during_mean": 96.1159090909091,
+      "label": "r1-direct-c500",
+      "round": 1,
+      "mode": "direct",
+      "level": 500,
+      "rps": 129.7111111111111,
+      "ttft": {
+        "p50": 0.4996009160531685,
+        "p95": 0.8837214005878195,
+        "p99": 1.144851786489599,
+        "mean": 0.5323350950665797,
+        "n": 5837
+      },
+      "total": {
+        "p50": 2.844541917031165,
+        "p95": 10.152469867200125,
+        "p99": 15.954658261125463,
+        "mean": 3.8353037238942145,
+        "n": 5837
+      },
+      "errors": {},
+      "resources": {
+        "system_cpu_pct": {
+          "mean": 24.9,
+          "max": 35.0
+        },
+        "load1": {
+          "mean": 2.7,
+          "max": 3.1
+        },
+        "mem_available_mb": {
+          "mean": 4825.0,
+          "max": 4896.9
+        },
+        "mock_cpu_pct": {
+          "mean": 46.9,
+          "max": 55.9
+        },
+        "mock_max_proc_cpu_pct": {
+          "mean": 14.3,
+          "max": 16.9
+        },
+        "mock_rss_mb": {
+          "mean": 203.0,
+          "max": 203.6
+        },
+        "loadgen_cpu_pct": {
+          "mean": 106.2,
+          "max": 127.1
+        },
+        "loadgen_max_proc_cpu_pct": {
+          "mean": 18.1,
+          "max": 22.2
+        },
+        "loadgen_rss_mb": {
+          "mean": 299.0,
+          "max": 301.1
+        },
+        "other_cpu_pct_est": {
+          "mean": 96.1,
+          "max": 197.3
+        }
+      },
+      "other_cpu_before": 30.2
+    },
+    {
+      "other_cpu_during_mean": 215.71818181818182,
+      "label": "r1-direct-c750",
+      "round": 1,
+      "mode": "direct",
+      "level": 750,
+      "rps": 193.15555555555557,
+      "ttft": {
+        "p50": 0.502124062506482,
+        "p95": 0.892819106401293,
+        "p99": 1.1437326007557567,
+        "mean": 0.5337313979567685,
+        "n": 8692
+      },
+      "total": {
+        "p50": 2.8734627085214015,
+        "p95": 10.254495285570728,
+        "p99": 16.075232869487376,
+        "mean": 3.8797914733329617,
+        "n": 8692
+      },
+      "errors": {},
+      "resources": {
+        "system_cpu_pct": {
+          "mean": 40.9,
+          "max": 80.5
+        },
+        "load1": {
+          "mean": 4.5,
+          "max": 5.4
+        },
+        "mem_available_mb": {
+          "mean": 4262.4,
+          "max": 4602.4
+        },
+        "mock_cpu_pct": {
+          "mean": 58.5,
+          "max": 99.0
+        },
+        "mock_max_proc_cpu_pct": {
+          "mean": 18.1,
+          "max": 30.7
+        },
+        "mock_rss_mb": {
+          "mean": 178.1,
+          "max": 217.0
+        },
+        "loadgen_cpu_pct": {
+          "mean": 134.6,
+          "max": 204.8
+        },
+        "loadgen_max_proc_cpu_pct": {
+          "mean": 22.9,
+          "max": 35.2
+        },
+        "loadgen_rss_mb": {
+          "mean": 254.9,
+          "max": 304.5
+        },
+        "other_cpu_pct_est": {
+          "mean": 215.7,
+          "max": 561.8
+        }
+      },
+      "other_cpu_before": 42.5
+    },
+    {
+      "other_cpu_during_mean": 176.275,
+      "label": "r1-mem1-c500",
+      "round": 1,
+      "mode": "mem1",
+      "level": 500,
+      "rps": 129.62222222222223,
+      "ttft": {
+        "p50": 0.5028714580112137,
+        "p95": 0.8863537082099354,
+        "p99": 1.148802273031325,
+        "mean": 0.5352264771659843,
+        "n": 5833
+      },
+      "total": {
+        "p50": 2.8453997500473633,
+        "p95": 10.153366733016446,
+        "p99": 15.959328537893036,
+        "mean": 3.837391379209876,
+        "n": 5833
+      },
+      "errors": {},
+      "resources": {
+        "system_cpu_pct": {
+          "mean": 38.7,
+          "max": 65.5
+        },
+        "load1": {
+          "mean": 3.6,
+          "max": 5.6
+        },
+        "mem_available_mb": {
+          "mean": 4639.2,
+          "max": 4732.1
+        },
+        "mock_cpu_pct": {
+          "mean": 41.2,
+          "max": 57.6
+        },
+        "mock_max_proc_cpu_pct": {
+          "mean": 15.2,
+          "max": 21.1
+        },
+        "mock_rss_mb": {
+          "mean": 167.4,
+          "max": 187.0
+        },
+        "gateway_cpu_pct": {
+          "mean": 68.6,
+          "max": 78.1
+        },
+        "gateway_max_proc_cpu_pct": {
+          "mean": 68.6,
+          "max": 78.1
+        },
+        "gateway_rss_mb": {
+          "mean": 111.9,
+          "max": 117.4
+        },
+        "loadgen_cpu_pct": {
+          "mean": 100.6,
+          "max": 114.7
+        },
+        "loadgen_max_proc_cpu_pct": {
+          "mean": 17.2,
+          "max": 19.4
+        },
+        "loadgen_rss_mb": {
+          "mean": 260.8,
+          "max": 288.8
+        },
+        "other_cpu_pct_est": {
+          "mean": 176.3,
+          "max": 432.7
+        }
+      },
+      "other_cpu_before": 39.4,
+      "paired": {
+        "pairs": 5832,
+        "ttft_diff_s": {
+          "p50": 0.0011398745118640363,
+          "p95": 0.011494639798183926,
+          "p99": 0.044489781406009565,
+          "mean": 0.0028310455656140937,
+          "n": 5832
+        },
+        "total_diff_s": {
+          "p50": 0.0010084369860123843,
+          "p95": 0.010839498080895281,
+          "p99": 0.03670813647389872,
+          "mean": 0.002476659011100074,
+          "n": 5832
+        }
+      },
+      "direct_rps": 129.7111111111111
+    },
+    {
+      "other_cpu_during_mean": 213.80697674418607,
+      "label": "r1-mem1-c750",
+      "round": 1,
+      "mode": "mem1",
+      "level": 750,
+      "rps": 192.11111111111111,
+      "ttft": {
+        "p50": 0.5349972909898497,
+        "p95": 0.926403483189642,
+        "p99": 1.186192518037278,
+        "mean": 0.5670482936224139,
+        "n": 8645
+      },
+      "total": {
+        "p50": 2.902198166004382,
+        "p95": 10.29329089181264,
+        "p99": 16.088435040018513,
+        "mean": 3.9085511026387896,
+        "n": 8645
+      },
+      "errors": {},
+      "resources": {
+        "system_cpu_pct": {
+          "mean": 53.9,
+          "max": 82.9
+        },
+        "load1": {
+          "mean": 4.8,
+          "max": 5.3
+        },
+        "mem_available_mb": {
+          "mean": 4312.6,
+          "max": 4526.3
+        },
+        "mock_cpu_pct": {
+          "mean": 70.4,
+          "max": 93.2
+        },
+        "mock_max_proc_cpu_pct": {
+          "mean": 22.2,
+          "max": 29.0
+        },
+        "mock_rss_mb": {
+          "mean": 198.7,
+          "max": 215.0
+        },
+        "gateway_cpu_pct": {
+          "mean": 97.4,
+          "max": 99.1
+        },
+        "gateway_max_proc_cpu_pct": {
+          "mean": 97.4,
+          "max": 99.1
+        },
+        "gateway_rss_mb": {
+          "mean": 144.9,
+          "max": 150.3
+        },
+        "loadgen_cpu_pct": {
+          "mean": 157.2,
+          "max": 184.1
+        },
+        "loadgen_max_proc_cpu_pct": {
+          "mean": 26.7,
+          "max": 31.0
+        },
+        "loadgen_rss_mb": {
+          "mean": 294.9,
+          "max": 317.1
+        },
+        "other_cpu_pct_est": {
+          "mean": 213.8,
+          "max": 524.9
+        }
+      },
+      "other_cpu_before": 320.6,
+      "paired": {
+        "pairs": 8630,
+        "ttft_diff_s": {
+          "p50": 0.02342979150125757,
+          "p95": 0.11473866508749768,
+          "p99": 0.16127526336058468,
+          "mean": 0.03330477669840891,
+          "n": 8630
+        },
+        "total_diff_s": {
+          "p50": 0.018053229519864544,
+          "p95": 0.08440308710560189,
+          "p99": 0.14311416431388316,
+          "mean": 0.025742618411726523,
+          "n": 8630
+        }
+      },
+      "direct_rps": 193.15555555555557
+    },
+    {
+      "other_cpu_during_mean": 195.8279069767442,
+      "label": "r1-redis1-c1000",
+      "round": 1,
+      "mode": "redis1",
+      "level": 1000,
+      "rps": 246.37777777777777,
+      "ttft": {
+        "p50": 0.7142896670266055,
+        "p95": 1.1228571580955757,
+        "p99": 1.3685947874980045,
+        "mean": 0.7325978221986102,
+        "n": 11087
+      },
+      "total": {
+        "p50": 3.0811658750171773,
+        "p95": 10.455342308297983,
+        "p99": 16.16582477800661,
+        "mean": 4.063951402068076,
+        "n": 11087
+      },
+      "errors": {},
+      "resources": {
+        "system_cpu_pct": {
+          "mean": 47.3,
+          "max": 56.6
+        },
+        "load1": {
+          "mean": 4.8,
+          "max": 5.0
+        },
+        "mem_available_mb": {
+          "mean": 4434.7,
+          "max": 4530.7
+        },
+        "mock_cpu_pct": {
+          "mean": 71.6,
+          "max": 80.9
+        },
+        "mock_max_proc_cpu_pct": {
+          "mean": 23.7,
+          "max": 26.4
+        },
+        "mock_rss_mb": {
+          "mean": 227.1,
+          "max": 232.4
+        },
+        "redis_cpu_pct": {
+          "mean": 1.4,
+          "max": 1.6
+        },
+        "redis_max_proc_cpu_pct": {
+          "mean": 1.4,
+          "max": 1.6
+        },
+        "redis_rss_mb": {
+          "mean": 19.3,
+          "max": 26.5
+        },
+        "gateway_cpu_pct": {
+          "mean": 99.3,
+          "max": 99.8
+        },
+        "gateway_max_proc_cpu_pct": {
+          "mean": 99.3,
+          "max": 99.8
+        },
+        "gateway_rss_mb": {
+          "mean": 180.9,
+          "max": 184.1
+        },
+        "loadgen_cpu_pct": {
+          "mean": 105.2,
+          "max": 115.8
+        },
+        "loadgen_max_proc_cpu_pct": {
+          "mean": 17.9,
+          "max": 19.7
+        },
+        "loadgen_rss_mb": {
+          "mean": 314.2,
+          "max": 319.3
+        },
+        "other_cpu_pct_est": {
+          "mean": 195.8,
+          "max": 274.9
+        }
+      },
+      "other_cpu_before": 166.4,
+      "paired": {
+        "pairs": 10869,
+        "ttft_diff_s": {
+          "p50": 0.15997866698307917,
+          "p95": 0.331535182450898,
+          "p99": 0.4537952814460731,
+          "mean": 0.19799590804033174,
+          "n": 10869
+        },
+        "total_diff_s": {
+          "p50": 0.17150937498081475,
+          "p95": 0.3464297497877851,
+          "p99": 0.45951232608640563,
+          "mean": 0.20486420495229735,
+          "n": 10869
+        }
+      },
+      "direct_rps": 259.4
+    },
+    {
+      "other_cpu_during_mean": 89.17045454545455,
+      "label": "r1-redis1-c2000",
+      "round": 1,
+      "mode": "redis1",
+      "level": 2000,
+      "rps": 289.84444444444443,
+      "ttft": {
+        "p50": 1.0357318749884143,
+        "p95": 8.31241958306054,
+        "p99": 13.56239881858346,
+        "mean": 1.8040198844176658,
+        "n": 13043
+      },
+      "total": {
+        "p50": 4.4263191660284065,
+        "p95": 14.557309362827798,
+        "p99": 19.31550755359698,
+        "mean": 5.70373629060957,
+        "n": 13043
+      },
+      "errors": {
+        "conn:ClientConnectorError": 1771,
+        "http_503": 101
+      },
+      "resources": {
+        "system_cpu_pct": {
+          "mean": 34.5,
+          "max": 42.3
+        },
+        "load1": {
+          "mean": 6.9,
+          "max": 8.2
+        },
+        "mem_available_mb": {
+          "mean": 4204.5,
+          "max": 4288.9
+        },
+        "mock_cpu_pct": {
+          "mean": 86.3,
+          "max": 91.0
+        },
+        "mock_max_proc_cpu_pct": {
+          "mean": 26.3,
+          "max": 27.5
+        },
+        "mock_rss_mb": {
+          "mean": 244.7,
+          "max": 250.2
+        },
+        "redis_cpu_pct": {
+          "mean": 1.6,
+          "max": 2.0
+        },
+        "redis_max_proc_cpu_pct": {
+          "mean": 1.6,
+          "max": 2.0
+        },
+        "redis_rss_mb": {
+          "mean": 20.8,
+          "max": 29.3
+        },
+        "gateway_cpu_pct": {
+          "mean": 96.6,
+          "max": 99.2
+        },
+        "gateway_max_proc_cpu_pct": {
+          "mean": 96.6,
+          "max": 99.2
+        },
+        "gateway_rss_mb": {
+          "mean": 234.3,
+          "max": 285.0
+        },
+        "loadgen_cpu_pct": {
+          "mean": 71.7,
+          "max": 90.2
+        },
+        "loadgen_max_proc_cpu_pct": {
+          "mean": 12.7,
+          "max": 16.4
+        },
+        "loadgen_rss_mb": {
+          "mean": 340.1,
+          "max": 349.2
+        },
+        "other_cpu_pct_est": {
+          "mean": 89.2,
+          "max": 157.0
+        }
+      },
+      "other_cpu_before": 16.7,
+      "paired": {
+        "pairs": 11815,
+        "ttft_diff_s": {
+          "p50": 0.5147468759678304,
+          "p95": 3.2806087955250347,
+          "p99": 12.042038555464252,
+          "mean": 1.0752449589864772,
+          "n": 11815
+        },
+        "total_diff_s": {
+          "p50": 0.9106946249958128,
+          "p95": 5.647684021276654,
+          "p99": 13.339712590253914,
+          "mean": 1.7248448342574636,
+          "n": 11815
+        }
+      },
+      "direct_rps": 516.5333333333333
+    },
+    {
+      "other_cpu_during_mean": 140.3860465116279,
+      "label": "r1-redis1-c500",
+      "round": 1,
+      "mode": "redis1",
+      "level": 500,
+      "rps": 129.53333333333333,
+      "ttft": {
+        "p50": 0.5069472079630941,
+        "p95": 0.8894329086295328,
+        "p99": 1.1490754932491116,
+        "mean": 0.5386172097136889,
+        "n": 5829
+      },
+      "total": {
+        "p50": 2.8501440419931896,
+        "p95": 10.16392428359249,
+        "p99": 15.961764768464509,
+        "mean": 3.84021726273613,
+        "n": 5829
+      },
+      "errors": {},
+      "resources": {
+        "system_cpu_pct": {
+          "mean": 36.4,
+          "max": 56.9
+        },
+        "load1": {
+          "mean": 3.9,
+          "max": 4.3
+        },
+        "mem_available_mb": {
+          "mean": 4619.1,
+          "max": 4829.5
+        },
+        "mock_cpu_pct": {
+          "mean": 43.1,
+          "max": 54.9
+        },
+        "mock_max_proc_cpu_pct": {
+          "mean": 16.9,
+          "max": 22.7
+        },
+        "mock_rss_mb": {
+          "mean": 185.1,
+          "max": 200.4
+        },
+        "redis_cpu_pct": {
+          "mean": 0.9,
+          "max": 1.3
+        },
+        "redis_max_proc_cpu_pct": {
+          "mean": 0.9,
+          "max": 1.3
+        },
+        "redis_rss_mb": {
+          "mean": 12.4,
+          "max": 14.9
+        },
+        "gateway_cpu_pct": {
+          "mean": 74.4,
+          "max": 80.8
+        },
+        "gateway_max_proc_cpu_pct": {
+          "mean": 74.4,
+          "max": 80.8
+        },
+        "gateway_rss_mb": {
+          "mean": 117.7,
+          "max": 120.6
+        },
+        "loadgen_cpu_pct": {
+          "mean": 105.4,
+          "max": 114.8
+        },
+        "loadgen_max_proc_cpu_pct": {
+          "mean": 18.1,
+          "max": 19.6
+        },
+        "loadgen_rss_mb": {
+          "mean": 283.1,
+          "max": 305.9
+        },
+        "other_cpu_pct_est": {
+          "mean": 140.4,
+          "max": 327.9
+        }
+      },
+      "other_cpu_before": 49.0,
+      "paired": {
+        "pairs": 5826,
+        "ttft_diff_s": {
+          "p50": 0.002026062546065077,
+          "p95": 0.03305144727346487,
+          "p99": 0.09608483349438757,
+          "mean": 0.006340332921650571,
+          "n": 5826
+        },
+        "total_diff_s": {
+          "p50": 0.002447228995151818,
+          "p95": 0.03996558376820758,
+          "p99": 0.09279042649723124,
+          "mean": 0.007207376236264913,
+          "n": 5826
+        }
+      },
+      "direct_rps": 129.7111111111111
+    },
+    {
+      "other_cpu_during_mean": 208.87209302325581,
+      "label": "r1-redis2-c1000",
+      "round": 1,
+      "mode": "redis2",
+      "level": 1000,
+      "rps": 259.22222222222223,
+      "ttft": {
+        "p50": 0.505378041008953,
+        "p95": 0.8935932583757675,
+        "p99": 1.1277655702433549,
+        "mean": 0.5365823629401487,
+        "n": 11665
+      },
+      "total": {
+        "p50": 2.8708754999679513,
+        "p95": 10.271713716408696,
+        "p99": 15.998063683644878,
+        "mean": 3.8614457936962916,
+        "n": 11665
+      },
+      "errors": {},
+      "resources": {
+        "system_cpu_pct": {
+          "mean": 68.3,
+          "max": 76.0
+        },
+        "load1": {
+          "mean": 6.0,
+          "max": 6.8
+        },
+        "mem_available_mb": {
+          "mean": 4433.9,
+          "max": 4511.3
+        },
+        "mock_cpu_pct": {
+          "mean": 92.6,
+          "max": 105.0
+        },
+        "mock_max_proc_cpu_pct": {
+          "mean": 30.1,
+          "max": 36.0
+        },
+        "mock_rss_mb": {
+          "mean": 225.0,
+          "max": 234.2
+        },
+        "redis_cpu_pct": {
+          "mean": 2.3,
+          "max": 2.7
+        },
+        "redis_max_proc_cpu_pct": {
+          "mean": 2.3,
+          "max": 2.7
+        },
+        "redis_rss_mb": {
+          "mean": 18.8,
+          "max": 26.2
+        },
+        "gateway_cpu_pct": {
+          "mean": 158.9,
+          "max": 164.8
+        },
+        "gateway_max_proc_cpu_pct": {
+          "mean": 82.3,
+          "max": 85.5
+        },
+        "gateway_rss_mb": {
+          "mean": 289.1,
+          "max": 294.8
+        },
+        "loadgen_cpu_pct": {
+          "mean": 220.4,
+          "max": 227.9
+        },
+        "loadgen_max_proc_cpu_pct": {
+          "mean": 37.3,
+          "max": 38.8
+        },
+        "loadgen_rss_mb": {
+          "mean": 313.5,
+          "max": 324.7
+        },
+        "other_cpu_pct_est": {
+          "mean": 208.9,
+          "max": 309.4
+        }
+      },
+      "other_cpu_before": 128.1,
+      "paired": {
+        "pairs": 11660,
+        "ttft_diff_s": {
+          "p50": 0.002312333497684449,
+          "p95": 0.011550954470294523,
+          "p99": 0.04395527543616481,
+          "mean": 0.003980021077642732,
+          "n": 11660
+        },
+        "total_diff_s": {
+          "p50": 0.002680728997802362,
+          "p95": 0.01303972048044668,
+          "p99": 0.054912216368829814,
+          "mean": 0.004572336434764671,
+          "n": 11660
+        }
+      },
+      "direct_rps": 259.4
+    },
+    {
+      "other_cpu_during_mean": 212.1931818181818,
+      "label": "r1-redis2-c2000",
+      "round": 1,
+      "mode": "redis2",
+      "level": 2000,
+      "rps": 484.3333333333333,
+      "ttft": {
+        "p50": 0.7658694589626975,
+        "p95": 1.1901523582404478,
+        "p99": 1.4909909650287647,
+        "mean": 0.8068526532274267,
+        "n": 21795
+      },
+      "total": {
+        "p50": 3.142095832969062,
+        "p95": 10.712589566980018,
+        "p99": 16.397966826013292,
+        "mean": 4.152430213820621,
+        "n": 21795
+      },
+      "errors": {
+        "http_504": 1
+      },
+      "resources": {
+        "system_cpu_pct": {
+          "mean": 79.1,
+          "max": 90.9
+        },
+        "load1": {
+          "mean": 6.5,
+          "max": 7.6
+        },
+        "mem_available_mb": {
+          "mean": 4150.3,
+          "max": 4233.8
+        },
+        "mock_cpu_pct": {
+          "mean": 184.0,
+          "max": 209.8
+        },
+        "mock_max_proc_cpu_pct": {
+          "mean": 48.6,
+          "max": 54.5
+        },
+        "mock_rss_mb": {
+          "mean": 261.6,
+          "max": 279.1
+        },
+        "redis_cpu_pct": {
+          "mean": 3.7,
+          "max": 4.3
+        },
+        "redis_max_proc_cpu_pct": {
+          "mean": 3.7,
+          "max": 4.3
+        },
+        "redis_rss_mb": {
+          "mean": 25.0,
+          "max": 33.2
+        },
+        "gateway_cpu_pct": {
+          "mean": 192.1,
+          "max": 194.7
+        },
+        "gateway_max_proc_cpu_pct": {
+          "mean": 96.3,
+          "max": 97.7
+        },
+        "gateway_rss_mb": {
+          "mean": 416.8,
+          "max": 435.6
+        },
+        "loadgen_cpu_pct": {
+          "mean": 199.4,
+          "max": 209.0
+        },
+        "loadgen_max_proc_cpu_pct": {
+          "mean": 33.9,
+          "max": 35.3
+        },
+        "loadgen_rss_mb": {
+          "mean": 314.4,
+          "max": 347.7
+        },
+        "other_cpu_pct_est": {
+          "mean": 212.2,
+          "max": 323.6
+        }
+      },
+      "other_cpu_before": 123.3,
+      "paired": {
+        "pairs": 20955,
+        "ttft_diff_s": {
+          "p50": 0.2123434169916436,
+          "p95": 0.40612259549670854,
+          "p99": 0.544950716618914,
+          "mean": 0.25741932658079514,
+          "n": 20955
+        },
+        "total_diff_s": {
+          "p50": 0.22574683401035145,
+          "p95": 0.43526407572790043,
+          "p99": 0.5800972703529987,
+          "mean": 0.26856625331399353,
+          "n": 20955
+        }
+      },
+      "direct_rps": 516.5333333333333
+    },
+    {
+      "other_cpu_during_mean": 153.25581395348837,
+      "label": "r1-redis2-c500",
+      "round": 1,
+      "mode": "redis2",
+      "level": 500,
+      "rps": 129.64444444444445,
+      "ttft": {
+        "p50": 0.5014313125284389,
+        "p95": 0.8840432334924108,
+        "p99": 1.1464550729974872,
+        "mean": 0.533869863111316,
+        "n": 5834
+      },
+      "total": {
+        "p50": 2.846114541462157,
+        "p95": 10.15499568749219,
+        "p99": 15.958178372231783,
+        "mean": 3.8368046926495336,
+        "n": 5834
+      },
+      "errors": {},
+      "resources": {
+        "system_cpu_pct": {
+          "mean": 37.9,
+          "max": 72.1
+        },
+        "load1": {
+          "mean": 5.0,
+          "max": 5.8
+        },
+        "mem_available_mb": {
+          "mean": 4492.5,
+          "max": 4604.3
+        },
+        "mock_cpu_pct": {
+          "mean": 40.4,
+          "max": 50.3
+        },
+        "mock_max_proc_cpu_pct": {
+          "mean": 16.3,
+          "max": 19.7
+        },
+        "mock_rss_mb": {
+          "mean": 158.5,
+          "max": 200.5
+        },
+        "redis_cpu_pct": {
+          "mean": 1.1,
+          "max": 1.6
+        },
+        "redis_max_proc_cpu_pct": {
+          "mean": 1.1,
+          "max": 1.6
+        },
+        "redis_rss_mb": {
+          "mean": 11.9,
+          "max": 14.6
+        },
+        "gateway_cpu_pct": {
+          "mean": 81.9,
+          "max": 102.0
+        },
+        "gateway_max_proc_cpu_pct": {
+          "mean": 43.6,
+          "max": 54.3
+        },
+        "gateway_rss_mb": {
+          "mean": 219.3,
+          "max": 233.1
+        },
+        "loadgen_cpu_pct": {
+          "mean": 102.3,
+          "max": 127.6
+        },
+        "loadgen_max_proc_cpu_pct": {
+          "mean": 17.5,
+          "max": 21.6
+        },
+        "loadgen_rss_mb": {
+          "mean": 252.5,
+          "max": 303.4
+        },
+        "other_cpu_pct_est": {
+          "mean": 153.3,
+          "max": 439.5
+        }
+      },
+      "other_cpu_before": 37.0,
+      "paired": {
+        "pairs": 5834,
+        "ttft_diff_s": {
+          "p50": 0.0012115419667679816,
+          "p95": 0.002808364166412498,
+          "p99": 0.006465840929886335,
+          "mean": 0.0015358855537944088,
+          "n": 5834
+        },
+        "total_diff_s": {
+          "p50": 0.0013867909729015082,
+          "p95": 0.0034798100969055646,
+          "p99": 0.008795677647576671,
+          "mean": 0.0017780439315886096,
+          "n": 5834
+        }
+      },
+      "direct_rps": 129.7111111111111
+    },
+    {
+      "other_cpu_during_mean": 126.1906976744186,
+      "label": "r1-redis4-c1000",
+      "round": 1,
+      "mode": "redis4",
+      "level": 1000,
+      "rps": 259.24444444444447,
+      "ttft": {
+        "p50": 0.5033481039863545,
+        "p95": 0.8912055102846352,
+        "p99": 1.1254783395939743,
+        "mean": 0.534662181121072,
+        "n": 11666
+      },
+      "total": {
+        "p50": 2.868814770481549,
+        "p95": 10.263890249785618,
+        "p99": 15.99724157673773,
+        "mean": 3.859331586717179,
+        "n": 11666
+      },
+      "errors": {},
+      "resources": {
+        "system_cpu_pct": {
+          "mean": 66.2,
+          "max": 75.9
+        },
+        "load1": {
+          "mean": 6.2,
+          "max": 6.5
+        },
+        "mem_available_mb": {
+          "mean": 4322.7,
+          "max": 4380.5
+        },
+        "mock_cpu_pct": {
+          "mean": 96.3,
+          "max": 106.4
+        },
+        "mock_max_proc_cpu_pct": {
+          "mean": 37.2,
+          "max": 43.4
+        },
+        "mock_rss_mb": {
+          "mean": 223.9,
+          "max": 234.9
+        },
+        "redis_cpu_pct": {
+          "mean": 2.6,
+          "max": 2.8
+        },
+        "redis_max_proc_cpu_pct": {
+          "mean": 2.6,
+          "max": 2.8
+        },
+        "redis_rss_mb": {
+          "mean": 18.0,
+          "max": 22.7
+        },
+        "gateway_cpu_pct": {
+          "mean": 208.1,
+          "max": 227.1
+        },
+        "gateway_max_proc_cpu_pct": {
+          "mean": 70.7,
+          "max": 75.9
+        },
+        "gateway_rss_mb": {
+          "mean": 444.3,
+          "max": 459.5
+        },
+        "loadgen_cpu_pct": {
+          "mean": 229.2,
+          "max": 234.9
+        },
+        "loadgen_max_proc_cpu_pct": {
+          "mean": 38.8,
+          "max": 39.7
+        },
+        "loadgen_rss_mb": {
+          "mean": 303.1,
+          "max": 322.2
+        },
+        "other_cpu_pct_est": {
+          "mean": 126.2,
+          "max": 191.8
+        }
+      },
+      "other_cpu_before": 135.1,
+      "paired": {
+        "pairs": 11663,
+        "ttft_diff_s": {
+          "p50": 0.00182020798092708,
+          "p95": 0.004097249783808363,
+          "p99": 0.009388286055764162,
+          "mean": 0.0020347127299852434,
+          "n": 11663
+        },
+        "total_diff_s": {
+          "p50": 0.002096832962706685,
+          "p95": 0.0047317577293142675,
+          "p99": 0.010144670375156983,
+          "mean": 0.002279617180276819,
+          "n": 11663
+        }
+      },
+      "direct_rps": 259.4
+    },
+    {
+      "other_cpu_during_mean": 173.4659090909091,
+      "label": "r1-redis4-c2000",
+      "round": 1,
+      "mode": "redis4",
+      "level": 2000,
+      "rps": 507.5111111111111,
+      "ttft": {
+        "p50": 0.5569022915151436,
+        "p95": 0.9573135062935761,
+        "p99": 1.1946377122658307,
+        "mean": 0.5879821733289079,
+        "n": 22838
+      },
+      "total": {
+        "p50": 2.9396755210182164,
+        "p95": 10.315197847416847,
+        "p99": 16.105643534595746,
+        "mean": 3.9284241684501264,
+        "n": 22838
+      },
+      "errors": {
+        "http_504": 1
+      },
+      "resources": {
+        "system_cpu_pct": {
+          "mean": 98.4,
+          "max": 99.7
+        },
+        "load1": {
+          "mean": 9.1,
+          "max": 12.3
+        },
+        "mem_available_mb": {
+          "mean": 4134.4,
+          "max": 4240.4
+        },
+        "mock_cpu_pct": {
+          "mean": 203.9,
+          "max": 226.0
+        },
+        "mock_max_proc_cpu_pct": {
+          "mean": 50.5,
+          "max": 58.0
+        },
+        "mock_rss_mb": {
+          "mean": 252.5,
+          "max": 254.6
+        },
+        "redis_cpu_pct": {
+          "mean": 3.4,
+          "max": 4.3
+        },
+        "redis_max_proc_cpu_pct": {
+          "mean": 3.4,
+          "max": 4.3
+        },
+        "redis_rss_mb": {
+          "mean": 25.6,
+          "max": 34.7
+        },
+        "gateway_cpu_pct": {
+          "mean": 307.1,
+          "max": 337.4
+        },
+        "gateway_max_proc_cpu_pct": {
+          "mean": 80.1,
+          "max": 90.6
+        },
+        "gateway_rss_mb": {
+          "mean": 534.0,
+          "max": 546.2
+        },
+        "loadgen_cpu_pct": {
+          "mean": 296.1,
+          "max": 328.7
+        },
+        "loadgen_max_proc_cpu_pct": {
+          "mean": 50.9,
+          "max": 56.7
+        },
+        "loadgen_rss_mb": {
+          "mean": 306.6,
+          "max": 321.9
+        },
+        "other_cpu_pct_est": {
+          "mean": 173.5,
+          "max": 283.6
+        }
+      },
+      "other_cpu_before": 27.5,
+      "paired": {
+        "pairs": 22754,
+        "ttft_diff_s": {
+          "p50": 0.04351302099530585,
+          "p95": 0.14190783122903664,
+          "p99": 0.24038951603753983,
+          "mean": 0.05587051735214457,
+          "n": 22754
+        },
+        "total_diff_s": {
+          "p50": 0.05169933300931007,
+          "p95": 0.16073211500770404,
+          "p99": 0.25506211325468064,
+          "mean": 0.06434126740182232,
+          "n": 22754
+        }
+      },
+      "direct_rps": 516.5333333333333
+    },
+    {
+      "other_cpu_during_mean": 265.16046511627906,
+      "label": "r1-redis4-c500",
+      "round": 1,
+      "mode": "redis4",
+      "level": 500,
+      "rps": 130.46666666666667,
+      "ttft": {
+        "p50": 0.5013395419809967,
+        "p95": 0.8854732085310388,
+        "p99": 1.1475185455987236,
+        "mean": 0.5337184105050837,
+        "n": 5871
+      },
+      "total": {
+        "p50": 2.8468937079887837,
+        "p95": 10.161530792014673,
+        "p99": 15.983609296189389,
+        "mean": 3.8403765440357467,
+        "n": 5871
+      },
+      "errors": {},
+      "resources": {
+        "system_cpu_pct": {
+          "mean": 51.6,
+          "max": 76.7
+        },
+        "load1": {
+          "mean": 4.5,
+          "max": 6.5
+        },
+        "mem_available_mb": {
+          "mean": 4268.2,
+          "max": 4479.2
+        },
+        "mock_cpu_pct": {
+          "mean": 42.6,
+          "max": 49.1
+        },
+        "mock_max_proc_cpu_pct": {
+          "mean": 16.8,
+          "max": 20.6
+        },
+        "mock_rss_mb": {
+          "mean": 173.6,
+          "max": 200.3
+        },
+        "redis_cpu_pct": {
+          "mean": 1.2,
+          "max": 1.4
+        },
+        "redis_max_proc_cpu_pct": {
+          "mean": 1.2,
+          "max": 1.4
+        },
+        "redis_rss_mb": {
+          "mean": 11.6,
+          "max": 13.5
+        },
+        "gateway_cpu_pct": {
+          "mean": 100.3,
+          "max": 113.8
+        },
+        "gateway_max_proc_cpu_pct": {
+          "mean": 35.1,
+          "max": 39.2
+        },
+        "gateway_rss_mb": {
+          "mean": 383.0,
+          "max": 418.6
+        },
+        "loadgen_cpu_pct": {
+          "mean": 106.4,
+          "max": 122.1
+        },
+        "loadgen_max_proc_cpu_pct": {
+          "mean": 18.2,
+          "max": 21.0
+        },
+        "loadgen_rss_mb": {
+          "mean": 276.5,
+          "max": 305.5
+        },
+        "other_cpu_pct_est": {
+          "mean": 265.2,
+          "max": 486.4
+        }
+      },
+      "other_cpu_before": 62.6,
+      "paired": {
+        "pairs": 5837,
+        "ttft_diff_s": {
+          "p50": 0.0011863339459523559,
+          "p95": 0.002444975182879716,
+          "p99": 0.0031802046927623473,
+          "mean": 0.001226239150672202,
+          "n": 5837
+        },
+        "total_diff_s": {
+          "p50": 0.0013612499460577965,
+          "p95": 0.0031472003553062672,
+          "p99": 0.004017548027914021,
+          "mean": 0.001379899126809015,
+          "n": 5837
+        }
+      },
+      "direct_rps": 129.7111111111111
+    },
+    {
+      "other_cpu_during_mean": 173.38636363636363,
+      "label": "r2-direct-c1000",
+      "round": 2,
+      "mode": "direct",
+      "level": 1000,
+      "rps": 259.46666666666664,
+      "ttft": {
+        "p50": 0.5015754165069666,
+        "p95": 0.8900168857799144,
+        "p99": 1.12353673997859,
+        "mean": 0.5326776708514661,
+        "n": 11676
+      },
+      "total": {
+        "p50": 2.8669636664853897,
+        "p95": 10.267858062477899,
+        "p99": 15.993137468787609,
+        "mean": 3.8581430096570917,
+        "n": 11676
+      },
+      "errors": {},
+      "resources": {
+        "system_cpu_pct": {
+          "mean": 41.5,
+          "max": 48.6
+        },
+        "load1": {
+          "mean": 4.3,
+          "max": 4.6
+        },
+        "mem_available_mb": {
+          "mean": 3969.0,
+          "max": 4033.4
+        },
+        "mock_cpu_pct": {
+          "mean": 76.3,
+          "max": 78.4
+        },
+        "mock_max_proc_cpu_pct": {
+          "mean": 24.9,
+          "max": 25.7
+        },
+        "mock_rss_mb": {
+          "mean": 227.3,
+          "max": 228.5
+        },
+        "loadgen_cpu_pct": {
+          "mean": 165.7,
+          "max": 172.0
+        },
+        "loadgen_max_proc_cpu_pct": {
+          "mean": 28.2,
+          "max": 29.4
+        },
+        "loadgen_rss_mb": {
+          "mean": 312.8,
+          "max": 317.1
+        },
+        "other_cpu_pct_est": {
+          "mean": 173.4,
+          "max": 235.6
+        }
+      },
+      "other_cpu_before": 109.2
+    },
+    {
+      "other_cpu_during_mean": 175.44545454545457,
+      "label": "r2-direct-c2000",
+      "round": 2,
+      "mode": "direct",
+      "level": 2000,
+      "rps": 516.4888888888889,
+      "ttft": {
+        "p50": 0.5002653539995663,
+        "p95": 0.8924223098118091,
+        "p99": 1.126269361563609,
+        "mean": 0.5322040444592626,
+        "n": 23242
+      },
+      "total": {
+        "p50": 2.872136333520757,
+        "p95": 10.249422989902088,
+        "p99": 16.06670561074803,
+        "mean": 3.8671675153484086,
+        "n": 23242
+      },
+      "errors": {},
+      "resources": {
+        "system_cpu_pct": {
+          "mean": 65.0,
+          "max": 70.1
+        },
+        "load1": {
+          "mean": 6.3,
+          "max": 6.6
+        },
+        "mem_available_mb": {
+          "mean": 3432.6,
+          "max": 3601.7
+        },
+        "mock_cpu_pct": {
+          "mean": 154.8,
+          "max": 169.2
+        },
+        "mock_max_proc_cpu_pct": {
+          "mean": 46.5,
+          "max": 50.4
+        },
+        "mock_rss_mb": {
+          "mean": 280.5,
+          "max": 282.2
+        },
+        "loadgen_cpu_pct": {
+          "mean": 319.8,
+          "max": 340.5
+        },
+        "loadgen_max_proc_cpu_pct": {
+          "mean": 53.8,
+          "max": 57.5
+        },
+        "loadgen_rss_mb": {
+          "mean": 342.3,
+          "max": 350.7
+        },
+        "other_cpu_pct_est": {
+          "mean": 175.4,
+          "max": 224.7
+        }
+      },
+      "other_cpu_before": 132.2
+    },
+    {
+      "other_cpu_during_mean": 95.98604651162792,
+      "label": "r2-direct-c500",
+      "round": 2,
+      "mode": "direct",
+      "level": 500,
+      "rps": 129.6888888888889,
+      "ttft": {
+        "p50": 0.5000487084616907,
+        "p95": 0.8836050314712338,
+        "p99": 1.1453851648228004,
+        "mean": 0.5325849082026021,
+        "n": 5836
+      },
+      "total": {
+        "p50": 2.8439851044968236,
+        "p95": 10.153568448018632,
+        "p99": 15.956657498341494,
+        "mean": 3.835312757073293,
+        "n": 5836
+      },
+      "errors": {},
+      "resources": {
+        "system_cpu_pct": {
+          "mean": 29.0,
+          "max": 38.2
+        },
+        "load1": {
+          "mean": 4.4,
+          "max": 5.0
+        },
+        "mem_available_mb": {
+          "mean": 4246.2,
+          "max": 4360.2
+        },
+        "mock_cpu_pct": {
+          "mean": 61.1,
+          "max": 71.1
+        },
+        "mock_max_proc_cpu_pct": {
+          "mean": 19.4,
+          "max": 22.9
+        },
+        "mock_rss_mb": {
+          "mean": 201.4,
+          "max": 202.1
+        },
+        "loadgen_cpu_pct": {
+          "mean": 133.1,
+          "max": 156.7
+        },
+        "loadgen_max_proc_cpu_pct": {
+          "mean": 22.8,
+          "max": 27.1
+        },
+        "loadgen_rss_mb": {
+          "mean": 295.4,
+          "max": 297.5
+        },
+        "other_cpu_pct_est": {
+          "mean": 96.0,
+          "max": 187.0
+        }
+      },
+      "other_cpu_before": 21.9
+    },
+    {
+      "other_cpu_during_mean": 137.42499999999998,
+      "label": "r2-direct-c750",
+      "round": 2,
+      "mode": "direct",
+      "level": 750,
+      "rps": 193.13333333333333,
+      "ttft": {
+        "p50": 0.5019486249657348,
+        "p95": 0.8930660005134996,
+        "p99": 1.1437842744169757,
+        "mean": 0.5337442323564304,
+        "n": 8691
+      },
+      "total": {
+        "p50": 2.8729045829968527,
+        "p95": 10.254712229507277,
+        "p99": 16.077434937213553,
+        "mean": 3.8801167422517766,
+        "n": 8691
+      },
+      "errors": {},
+      "resources": {
+        "system_cpu_pct": {
+          "mean": 33.3,
+          "max": 44.6
+        },
+        "load1": {
+          "mean": 3.9,
+          "max": 4.7
+        },
+        "mem_available_mb": {
+          "mean": 4273.7,
+          "max": 4504.4
+        },
+        "mock_cpu_pct": {
+          "mean": 65.2,
+          "max": 76.1
+        },
+        "mock_max_proc_cpu_pct": {
+          "mean": 14.7,
+          "max": 17.3
+        },
+        "mock_rss_mb": {
+          "mean": 217.1,
+          "max": 218.1
+        },
+        "loadgen_cpu_pct": {
+          "mean": 130.9,
+          "max": 152.4
+        },
+        "loadgen_max_proc_cpu_pct": {
+          "mean": 22.3,
+          "max": 26.0
+        },
+        "loadgen_rss_mb": {
+          "mean": 306.9,
+          "max": 310.3
+        },
+        "other_cpu_pct_est": {
+          "mean": 137.4,
+          "max": 246.7
+        }
+      },
+      "other_cpu_before": 127.4
+    },
+    {
+      "other_cpu_during_mean": 118.6906976744186,
+      "label": "r2-mem1-c500",
+      "round": 2,
+      "mode": "mem1",
+      "level": 500,
+      "rps": 129.6888888888889,
+      "ttft": {
+        "p50": 0.5019050624687225,
+        "p95": 0.8844918547692942,
+        "p99": 1.1455890454381,
+        "mean": 0.5341003438087376,
+        "n": 5836
+      },
+      "total": {
+        "p50": 2.844856333482312,
+        "p95": 10.153696218520054,
+        "p99": 15.958015192000287,
+        "mean": 3.835546324945408,
+        "n": 5836
+      },
+      "errors": {},
+      "resources": {
+        "system_cpu_pct": {
+          "mean": 31.0,
+          "max": 39.6
+        },
+        "load1": {
+          "mean": 3.2,
+          "max": 3.4
+        },
+        "mem_available_mb": {
+          "mean": 4337.6,
+          "max": 4403.0
+        },
+        "mock_cpu_pct": {
+          "mean": 35.0,
+          "max": 38.5
+        },
+        "mock_max_proc_cpu_pct": {
+          "mean": 12.9,
+          "max": 14.1
+        },
+        "mock_rss_mb": {
+          "mean": 199.4,
+          "max": 205.9
+        },
+        "gateway_cpu_pct": {
+          "mean": 63.5,
+          "max": 68.8
+        },
+        "gateway_max_proc_cpu_pct": {
+          "mean": 63.5,
+          "max": 68.8
+        },
+        "gateway_rss_mb": {
+          "mean": 117.3,
+          "max": 121.9
+        },
+        "loadgen_cpu_pct": {
+          "mean": 93.0,
+          "max": 99.0
+        },
+        "loadgen_max_proc_cpu_pct": {
+          "mean": 16.0,
+          "max": 16.9
+        },
+        "loadgen_rss_mb": {
+          "mean": 297.8,
+          "max": 305.6
+        },
+        "other_cpu_pct_est": {
+          "mean": 118.7,
+          "max": 202.2
+        }
+      },
+      "other_cpu_before": 122.6,
+      "paired": {
+        "pairs": 5835,
+        "ttft_diff_s": {
+          "p50": 0.0009908330393955112,
+          "p95": 0.00362806699704379,
+          "p99": 0.0144436312606558,
+          "mean": 0.0015496600309152222,
+          "n": 5835
+        },
+        "total_diff_s": {
+          "p50": 0.0007345409831032157,
+          "p95": 0.003208849957445637,
+          "p99": 0.010458372110733761,
+          "mean": 0.001019252266777933,
+          "n": 5835
+        }
+      },
+      "direct_rps": 129.6888888888889
+    },
+    {
+      "other_cpu_during_mean": 174.00465116279068,
+      "label": "r2-mem1-c750",
+      "round": 2,
+      "mode": "mem1",
+      "level": 750,
+      "rps": 191.06666666666666,
+      "ttft": {
+        "p50": 0.5701172080007382,
+        "p95": 0.984132070603664,
+        "p99": 1.214267893033686,
+        "mean": 0.6027077004585836,
+        "n": 8598
+      },
+      "total": {
+        "p50": 2.932322603999637,
+        "p95": 10.311581862575256,
+        "p99": 16.101600823506597,
+        "mean": 3.9322172615864277,
+        "n": 8598
+      },
+      "errors": {},
+      "resources": {
+        "system_cpu_pct": {
+          "mean": 45.7,
+          "max": 54.3
+        },
+        "load1": {
+          "mean": 4.6,
+          "max": 4.9
+        },
+        "mem_available_mb": {
+          "mean": 3931.2,
+          "max": 3994.7
+        },
+        "mock_cpu_pct": {
+          "mean": 61.6,
+          "max": 68.6
+        },
+        "mock_max_proc_cpu_pct": {
+          "mean": 22.1,
+          "max": 24.2
+        },
+        "mock_rss_mb": {
+          "mean": 174.2,
+          "max": 175.2
+        },
+        "gateway_cpu_pct": {
+          "mean": 99.5,
+          "max": 99.6
+        },
+        "gateway_max_proc_cpu_pct": {
+          "mean": 99.5,
+          "max": 99.6
+        },
+        "gateway_rss_mb": {
+          "mean": 145.2,
+          "max": 152.0
+        },
+        "loadgen_cpu_pct": {
+          "mean": 121.9,
+          "max": 127.6
+        },
+        "loadgen_max_proc_cpu_pct": {
+          "mean": 20.7,
+          "max": 21.8
+        },
+        "loadgen_rss_mb": {
+          "mean": 272.2,
+          "max": 290.2
+        },
+        "other_cpu_pct_est": {
+          "mean": 174.0,
+          "max": 252.2
+        }
+      },
+      "other_cpu_before": 179.8,
+      "paired": {
+        "pairs": 8566,
+        "ttft_diff_s": {
+          "p50": 0.054044187505496666,
+          "p95": 0.17320002098858822,
+          "p99": 0.19641584386408806,
+          "mean": 0.068879630579764,
+          "n": 8566
+        },
+        "total_diff_s": {
+          "p50": 0.040745021018665284,
+          "p95": 0.15221317774557974,
+          "p99": 0.18093086928420243,
+          "mean": 0.05324016034864544,
+          "n": 8566
+        }
+      },
+      "direct_rps": 193.13333333333333
+    },
+    {
+      "other_cpu_during_mean": 190.19534883720928,
+      "label": "r2-redis4-c1000",
+      "round": 2,
+      "mode": "redis4",
+      "level": 1000,
+      "rps": 259.35555555555555,
+      "ttft": {
+        "p50": 0.503433124977164,
+        "p95": 0.8915630000119563,
+        "p99": 1.125899970612954,
+        "mean": 0.5346623818831973,
+        "n": 11671
+      },
+      "total": {
+        "p50": 2.869380459014792,
+        "p95": 10.266816041490529,
+        "p99": 15.998065979557566,
+        "mean": 3.859600501901272,
+        "n": 11671
+      },
+      "errors": {},
+      "resources": {
+        "system_cpu_pct": {
+          "mean": 73.5,
+          "max": 89.4
+        },
+        "load1": {
+          "mean": 6.2,
+          "max": 6.9
+        },
+        "mem_available_mb": {
+          "mean": 3609.8,
+          "max": 3909.4
+        },
+        "mock_cpu_pct": {
+          "mean": 98.8,
+          "max": 103.0
+        },
+        "mock_max_proc_cpu_pct": {
+          "mean": 33.2,
+          "max": 36.9
+        },
+        "mock_rss_mb": {
+          "mean": 176.5,
+          "max": 183.0
+        },
+        "redis_cpu_pct": {
+          "mean": 2.6,
+          "max": 2.9
+        },
+        "redis_max_proc_cpu_pct": {
+          "mean": 2.6,
+          "max": 2.9
+        },
+        "redis_rss_mb": {
+          "mean": 16.6,
+          "max": 22.1
+        },
+        "gateway_cpu_pct": {
+          "mean": 216.6,
+          "max": 235.6
+        },
+        "gateway_max_proc_cpu_pct": {
+          "mean": 68.8,
+          "max": 74.3
+        },
+        "gateway_rss_mb": {
+          "mean": 397.0,
+          "max": 417.0
+        },
+        "loadgen_cpu_pct": {
+          "mean": 227.1,
+          "max": 236.5
+        },
+        "loadgen_max_proc_cpu_pct": {
+          "mean": 38.5,
+          "max": 40.2
+        },
+        "loadgen_rss_mb": {
+          "mean": 264.8,
+          "max": 270.2
+        },
+        "other_cpu_pct_est": {
+          "mean": 190.2,
+          "max": 326.8
+        }
+      },
+      "other_cpu_before": 150.8,
+      "paired": {
+        "pairs": 11668,
+        "ttft_diff_s": {
+          "p50": 0.001844020007411018,
+          "p95": 0.004177297611022367,
+          "p99": 0.009957455865223891,
+          "mean": 0.0021425647935456107,
+          "n": 11668
+        },
+        "total_diff_s": {
+          "p50": 0.0021225634845905006,
+          "p95": 0.004928385233506559,
+          "p99": 0.010841207467601633,
+          "mean": 0.0024022460375834427,
+          "n": 11668
+        }
+      },
+      "direct_rps": 259.46666666666664
+    },
+    {
+      "other_cpu_during_mean": 149.77045454545456,
+      "label": "r2-redis4-c2000",
+      "round": 2,
+      "mode": "redis4",
+      "level": 2000,
+      "rps": 508.46666666666664,
+      "ttft": {
+        "p50": 0.5538180409930646,
+        "p95": 0.9528816660167649,
+        "p99": 1.1893817165633676,
+        "mean": 0.5853369266612063,
+        "n": 22881
+      },
+      "total": {
+        "p50": 2.928611000010278,
+        "p95": 10.305779625021387,
+        "p99": 16.104798399773433,
+        "mean": 3.921573442729909,
+        "n": 22881
+      },
+      "errors": {
+        "http_504": 1
+      },
+      "resources": {
+        "system_cpu_pct": {
+          "mean": 98.0,
+          "max": 99.0
+        },
+        "load1": {
+          "mean": 9.7,
+          "max": 11.5
+        },
+        "mem_available_mb": {
+          "mean": 3377.6,
+          "max": 3843.9
+        },
+        "mock_cpu_pct": {
+          "mean": 204.3,
+          "max": 218.9
+        },
+        "mock_max_proc_cpu_pct": {
+          "mean": 55.7,
+          "max": 60.1
+        },
+        "mock_rss_mb": {
+          "mean": 236.3,
+          "max": 255.6
+        },
+        "redis_cpu_pct": {
+          "mean": 3.3,
+          "max": 3.7
+        },
+        "redis_max_proc_cpu_pct": {
+          "mean": 3.3,
+          "max": 3.7
+        },
+        "redis_rss_mb": {
+          "mean": 24.5,
+          "max": 36.8
+        },
+        "gateway_cpu_pct": {
+          "mean": 319.2,
+          "max": 337.3
+        },
+        "gateway_max_proc_cpu_pct": {
+          "mean": 83.4,
+          "max": 88.9
+        },
+        "gateway_rss_mb": {
+          "mean": 505.2,
+          "max": 519.2
+        },
+        "loadgen_cpu_pct": {
+          "mean": 303.1,
+          "max": 332.4
+        },
+        "loadgen_max_proc_cpu_pct": {
+          "mean": 52.3,
+          "max": 57.2
+        },
+        "loadgen_rss_mb": {
+          "mean": 271.5,
+          "max": 306.7
+        },
+        "other_cpu_pct_est": {
+          "mean": 149.8,
+          "max": 238.5
+        }
+      },
+      "other_cpu_before": 33.1,
+      "paired": {
+        "pairs": 22777,
+        "ttft_diff_s": {
+          "p50": 0.04189295804826543,
+          "p95": 0.1359722496010364,
+          "p99": 0.22809875786770142,
+          "mean": 0.053143791143186014,
+          "n": 22777
+        },
+        "total_diff_s": {
+          "p50": 0.048822915996424854,
+          "p95": 0.14739581701578572,
+          "p99": 0.23988183617591863,
+          "mean": 0.05993618456791321,
+          "n": 22777
+        }
+      },
+      "direct_rps": 516.4888888888889
+    },
+    {
+      "other_cpu_during_mean": 159.95454545454547,
+      "label": "r3-direct-c1000",
+      "round": 3,
+      "mode": "direct",
+      "level": 1000,
+      "rps": 259.3777777777778,
+      "ttft": {
+        "p50": 0.5015093965048436,
+        "p95": 0.890252958569908,
+        "p99": 1.1233823001995902,
+        "mean": 0.5327685909862783,
+        "n": 11672
+      },
+      "total": {
+        "p50": 2.8667678334750235,
+        "p95": 10.264234081123137,
+        "p99": 15.994616253425468,
+        "mean": 3.8580167781136585,
+        "n": 11672
+      },
+      "errors": {},
+      "resources": {
+        "system_cpu_pct": {
+          "mean": 39.5,
+          "max": 55.3
+        },
+        "load1": {
+          "mean": 4.9,
+          "max": 5.2
+        },
+        "mem_available_mb": {
+          "mean": 3762.2,
+          "max": 3901.6
+        },
+        "mock_cpu_pct": {
+          "mean": 72.2,
+          "max": 82.1
+        },
+        "mock_max_proc_cpu_pct": {
+          "mean": 25.8,
+          "max": 28.8
+        },
+        "mock_rss_mb": {
+          "mean": 179.8,
+          "max": 181.7
+        },
+        "loadgen_cpu_pct": {
+          "mean": 162.4,
+          "max": 175.5
+        },
+        "loadgen_max_proc_cpu_pct": {
+          "mean": 27.5,
+          "max": 30.0
+        },
+        "loadgen_rss_mb": {
+          "mean": 200.8,
+          "max": 203.8
+        },
+        "other_cpu_pct_est": {
+          "mean": 160.0,
+          "max": 319.7
+        }
+      },
+      "other_cpu_before": 139.5
+    },
+    {
+      "other_cpu_during_mean": 179.23409090909092,
+      "label": "r3-direct-c2000",
+      "round": 3,
+      "mode": "direct",
+      "level": 2000,
+      "rps": 516.5333333333333,
+      "ttft": {
+        "p50": 0.500269604526693,
+        "p95": 0.8924424375349188,
+        "p99": 1.1256469996209488,
+        "mean": 0.5321869627281923,
+        "n": 23244
+      },
+      "total": {
+        "p50": 2.8718015835038386,
+        "p95": 10.250489996455139,
+        "p99": 16.06832745839143,
+        "mean": 3.867114237155556,
+        "n": 23244
+      },
+      "errors": {},
+      "resources": {
+        "system_cpu_pct": {
+          "mean": 65.1,
+          "max": 73.6
+        },
+        "load1": {
+          "mean": 6.3,
+          "max": 6.7
+        },
+        "mem_available_mb": {
+          "mean": 3523.2,
+          "max": 3591.5
+        },
+        "mock_cpu_pct": {
+          "mean": 154.9,
+          "max": 173.5
+        },
+        "mock_max_proc_cpu_pct": {
+          "mean": 46.6,
+          "max": 51.8
+        },
+        "mock_rss_mb": {
+          "mean": 278.6,
+          "max": 280.3
+        },
+        "loadgen_cpu_pct": {
+          "mean": 316.9,
+          "max": 343.9
+        },
+        "loadgen_max_proc_cpu_pct": {
+          "mean": 53.5,
+          "max": 57.9
+        },
+        "loadgen_rss_mb": {
+          "mean": 342.4,
+          "max": 351.5
+        },
+        "other_cpu_pct_est": {
+          "mean": 179.2,
+          "max": 219.5
+        }
+      },
+      "other_cpu_before": 46.3
+    },
+    {
+      "other_cpu_during_mean": 175.74186046511628,
+      "label": "r3-direct-c500",
+      "round": 3,
+      "mode": "direct",
+      "level": 500,
+      "rps": 129.73333333333332,
+      "ttft": {
+        "p50": 0.4998599585087504,
+        "p95": 0.8838604143384146,
+        "p99": 1.14483844496659,
+        "mean": 0.5325755803467862,
+        "n": 5838
+      },
+      "total": {
+        "p50": 2.8445571459888015,
+        "p95": 10.15187997687899,
+        "p99": 15.955714754656082,
+        "mean": 3.835161780977142,
+        "n": 5838
+      },
+      "errors": {},
+      "resources": {
+        "system_cpu_pct": {
+          "mean": 37.3,
+          "max": 43.1
+        },
+        "load1": {
+          "mean": 6.5,
+          "max": 7.2
+        },
+        "mem_available_mb": {
+          "mean": 4156.2,
+          "max": 4520.5
+        },
+        "mock_cpu_pct": {
+          "mean": 61.5,
+          "max": 70.5
+        },
+        "mock_max_proc_cpu_pct": {
+          "mean": 20.1,
+          "max": 23.5
+        },
+        "mock_rss_mb": {
+          "mean": 198.9,
+          "max": 199.6
+        },
+        "loadgen_cpu_pct": {
+          "mean": 135.9,
+          "max": 155.1
+        },
+        "loadgen_max_proc_cpu_pct": {
+          "mean": 23.2,
+          "max": 26.7
+        },
+        "loadgen_rss_mb": {
+          "mean": 290.0,
+          "max": 292.2
+        },
+        "other_cpu_pct_est": {
+          "mean": 175.7,
+          "max": 250.1
+        }
+      },
+      "other_cpu_before": 111.3
+    },
+    {
+      "other_cpu_during_mean": 172.14318181818183,
+      "label": "r3-direct-c750",
+      "round": 3,
+      "mode": "direct",
+      "level": 750,
+      "rps": 193.2888888888889,
+      "ttft": {
+        "p50": 0.5019860205065925,
+        "p95": 0.8933342936274129,
+        "p99": 1.143512738721329,
+        "mean": 0.5337214998618927,
+        "n": 8698
+      },
+      "total": {
+        "p50": 2.873121666489169,
+        "p95": 10.252539972393421,
+        "p99": 16.07507634749346,
+        "mean": 3.8795524628161897,
+        "n": 8698
+      },
+      "errors": {},
+      "resources": {
+        "system_cpu_pct": {
+          "mean": 36.6,
+          "max": 47.0
+        },
+        "load1": {
+          "mean": 4.5,
+          "max": 4.9
+        },
+        "mem_available_mb": {
+          "mean": 3857.4,
+          "max": 3904.7
+        },
+        "mock_cpu_pct": {
+          "mean": 61.0,
+          "max": 69.9
+        },
+        "mock_max_proc_cpu_pct": {
+          "mean": 20.9,
+          "max": 24.0
+        },
+        "mock_rss_mb": {
+          "mean": 199.5,
+          "max": 213.0
+        },
+        "loadgen_cpu_pct": {
+          "mean": 132.7,
+          "max": 154.1
+        },
+        "loadgen_max_proc_cpu_pct": {
+          "mean": 22.7,
+          "max": 26.2
+        },
+        "loadgen_rss_mb": {
+          "mean": 257.5,
+          "max": 304.1
+        },
+        "other_cpu_pct_est": {
+          "mean": 172.1,
+          "max": 274.4
+        }
+      },
+      "other_cpu_before": 141.0
+    },
+    {
+      "other_cpu_during_mean": 193.51860465116278,
+      "label": "r3-mem1-c500",
+      "round": 3,
+      "mode": "mem1",
+      "level": 500,
+      "rps": 129.6888888888889,
+      "ttft": {
+        "p50": 0.5016599999798927,
+        "p95": 0.8854950527456822,
+        "p99": 1.1452109459321944,
+        "mean": 0.5340281058103704,
+        "n": 5836
+      },
+      "total": {
+        "p50": 2.844542333012214,
+        "p95": 10.153004281237372,
+        "p99": 15.957513306246232,
+        "mean": 3.8355260824424398,
+        "n": 5836
+      },
+      "errors": {},
+      "resources": {
+        "system_cpu_pct": {
+          "mean": 38.7,
+          "max": 56.9
+        },
+        "load1": {
+          "mean": 4.7,
+          "max": 5.0
+        },
+        "mem_available_mb": {
+          "mean": 4067.3,
+          "max": 4297.0
+        },
+        "mock_cpu_pct": {
+          "mean": 35.9,
+          "max": 40.4
+        },
+        "mock_max_proc_cpu_pct": {
+          "mean": 13.2,
+          "max": 15.0
+        },
+        "mock_rss_mb": {
+          "mean": 158.7,
+          "max": 160.5
+        },
+        "gateway_cpu_pct": {
+          "mean": 63.8,
+          "max": 69.6
+        },
+        "gateway_max_proc_cpu_pct": {
+          "mean": 63.8,
+          "max": 69.6
+        },
+        "gateway_rss_mb": {
+          "mean": 111.8,
+          "max": 116.9
+        },
+        "loadgen_cpu_pct": {
+          "mean": 93.5,
+          "max": 107.5
+        },
+        "loadgen_max_proc_cpu_pct": {
+          "mean": 16.0,
+          "max": 18.2
+        },
+        "loadgen_rss_mb": {
+          "mean": 244.5,
+          "max": 247.2
+        },
+        "other_cpu_pct_est": {
+          "mean": 193.5,
+          "max": 352.4
+        }
+      },
+      "other_cpu_before": 122.1,
+      "paired": {
+        "pairs": 5836,
+        "ttft_diff_s": {
+          "p50": 0.0009500834858044982,
+          "p95": 0.003484062253846787,
+          "p99": 0.015357266535283874,
+          "mean": 0.0014743615822071679,
+          "n": 5836
+        },
+        "total_diff_s": {
+          "p50": 0.0006983960047364235,
+          "p95": 0.003165822781738825,
+          "p99": 0.011190024766256008,
+          "mean": 0.0009997315437861223,
+          "n": 5836
+        }
+      },
+      "direct_rps": 129.73333333333332
+    },
+    {
+      "other_cpu_during_mean": 186.23720930232557,
+      "label": "r3-mem1-c750",
+      "round": 3,
+      "mode": "mem1",
+      "level": 750,
+      "rps": 191.0,
+      "ttft": {
+        "p50": 0.5660025000106543,
+        "p95": 0.9813990998896769,
+        "p99": 1.2135086300224054,
+        "mean": 0.5974987914093414,
+        "n": 8595
+      },
+      "total": {
+        "p50": 2.9322228329838254,
+        "p95": 10.306757171294882,
+        "p99": 16.11472942501423,
+        "mean": 3.928687976039476,
+        "n": 8595
+      },
+      "errors": {},
+      "resources": {
+        "system_cpu_pct": {
+          "mean": 47.4,
+          "max": 55.6
+        },
+        "load1": {
+          "mean": 4.5,
+          "max": 4.9
+        },
+        "mem_available_mb": {
+          "mean": 3806.3,
+          "max": 3985.0
+        },
+        "mock_cpu_pct": {
+          "mean": 62.5,
+          "max": 68.7
+        },
+        "mock_max_proc_cpu_pct": {
+          "mean": 20.9,
+          "max": 22.9
+        },
+        "mock_rss_mb": {
+          "mean": 166.0,
+          "max": 210.8
+        },
+        "gateway_cpu_pct": {
+          "mean": 99.5,
+          "max": 99.6
+        },
+        "gateway_max_proc_cpu_pct": {
+          "mean": 99.5,
+          "max": 99.6
+        },
+        "gateway_rss_mb": {
+          "mean": 144.0,
+          "max": 151.5
+        },
+        "loadgen_cpu_pct": {
+          "mean": 126.3,
+          "max": 133.3
+        },
+        "loadgen_max_proc_cpu_pct": {
+          "mean": 21.4,
+          "max": 22.5
+        },
+        "loadgen_rss_mb": {
+          "mean": 258.7,
+          "max": 283.5
+        },
+        "other_cpu_pct_est": {
+          "mean": 186.2,
+          "max": 266.2
+        }
+      },
+      "other_cpu_before": 147.9,
+      "paired": {
+        "pairs": 8571,
+        "ttft_diff_s": {
+          "p50": 0.04950208403170109,
+          "p95": 0.16242279150174,
+          "p99": 0.18500664198072625,
+          "mean": 0.06363165275231075,
+          "n": 8571
+        },
+        "total_diff_s": {
+          "p50": 0.03754041698994115,
+          "p95": 0.13707339647226036,
+          "p99": 0.1665090828959364,
+          "mean": 0.048491501602625754,
+          "n": 8571
+        }
+      },
+      "direct_rps": 193.2888888888889
+    },
+    {
+      "other_cpu_during_mean": 186.96744186046513,
+      "label": "r3-redis4-c1000",
+      "round": 3,
+      "mode": "redis4",
+      "level": 1000,
+      "rps": 259.4,
+      "ttft": {
+        "p50": 0.5035486659617163,
+        "p95": 0.8928718333947472,
+        "p99": 1.1263396317581649,
+        "mean": 0.5347185051543231,
+        "n": 11673
+      },
+      "total": {
+        "p50": 2.8686481660115533,
+        "p95": 10.262775558605789,
+        "p99": 16.01564611324576,
+        "mean": 3.8589492418437534,
+        "n": 11673
+      },
+      "errors": {},
+      "resources": {
+        "system_cpu_pct": {
+          "mean": 71.8,
+          "max": 79.8
+        },
+        "load1": {
+          "mean": 5.4,
+          "max": 6.5
+        },
+        "mem_available_mb": {
+          "mean": 3343.2,
+          "max": 3686.6
+        },
+        "mock_cpu_pct": {
+          "mean": 94.8,
+          "max": 98.7
+        },
+        "mock_max_proc_cpu_pct": {
+          "mean": 34.1,
+          "max": 35.6
+        },
+        "mock_rss_mb": {
+          "mean": 201.4,
+          "max": 220.3
+        },
+        "redis_cpu_pct": {
+          "mean": 2.6,
+          "max": 2.8
+        },
+        "redis_max_proc_cpu_pct": {
+          "mean": 2.6,
+          "max": 2.8
+        },
+        "redis_rss_mb": {
+          "mean": 17.0,
+          "max": 23.2
+        },
+        "gateway_cpu_pct": {
+          "mean": 205.2,
+          "max": 214.2
+        },
+        "gateway_max_proc_cpu_pct": {
+          "mean": 71.2,
+          "max": 74.5
+        },
+        "gateway_rss_mb": {
+          "mean": 400.0,
+          "max": 442.5
+        },
+        "loadgen_cpu_pct": {
+          "mean": 228.5,
+          "max": 234.0
+        },
+        "loadgen_max_proc_cpu_pct": {
+          "mean": 38.7,
+          "max": 39.7
+        },
+        "loadgen_rss_mb": {
+          "mean": 252.3,
+          "max": 271.9
+        },
+        "other_cpu_pct_est": {
+          "mean": 187.0,
+          "max": 264.2
+        }
+      },
+      "other_cpu_before": 58.8,
+      "paired": {
+        "pairs": 11666,
+        "ttft_diff_s": {
+          "p50": 0.0018178129685111344,
+          "p95": 0.004134187009185553,
+          "p99": 0.01170841275015847,
+          "mean": 0.0020658055002260737,
+          "n": 11666
+        },
+        "total_diff_s": {
+          "p50": 0.0020874375477433205,
+          "p95": 0.0049065932689700276,
+          "p99": 0.013988570991205066,
+          "mean": 0.002362660218377724,
+          "n": 11666
+        }
+      },
+      "direct_rps": 259.3777777777778
+    },
+    {
+      "other_cpu_during_mean": 165.01818181818183,
+      "label": "r3-redis4-c2000",
+      "round": 3,
+      "mode": "redis4",
+      "level": 2000,
+      "rps": 504.4888888888889,
+      "ttft": {
+        "p50": 0.567417458514683,
+        "p95": 0.9704757003084524,
+        "p99": 1.2075141210685267,
+        "mean": 0.5991240139436851,
+        "n": 22702
+      },
+      "total": {
+        "p50": 2.956067749997601,
+        "p95": 10.349558147229256,
+        "p99": 16.138645006893206,
+        "mean": 3.9491817977296972,
+        "n": 22702
+      },
+      "errors": {},
+      "resources": {
+        "system_cpu_pct": {
+          "mean": 97.7,
+          "max": 99.1
+        },
+        "load1": {
+          "mean": 9.4,
+          "max": 11.9
+        },
+        "mem_available_mb": {
+          "mean": 3883.1,
+          "max": 4017.4
+        },
+        "mock_cpu_pct": {
+          "mean": 209.2,
+          "max": 223.0
+        },
+        "mock_max_proc_cpu_pct": {
+          "mean": 48.8,
+          "max": 54.1
+        },
+        "mock_rss_mb": {
+          "mean": 248.6,
+          "max": 251.8
+        },
+        "redis_cpu_pct": {
+          "mean": 3.4,
+          "max": 3.9
+        },
+        "redis_max_proc_cpu_pct": {
+          "mean": 3.4,
+          "max": 3.9
+        },
+        "redis_rss_mb": {
+          "mean": 23.4,
+          "max": 33.3
+        },
+        "gateway_cpu_pct": {
+          "mean": 305.8,
+          "max": 327.6
+        },
+        "gateway_max_proc_cpu_pct": {
+          "mean": 79.3,
+          "max": 86.8
+        },
+        "gateway_rss_mb": {
+          "mean": 508.4,
+          "max": 520.0
+        },
+        "loadgen_cpu_pct": {
+          "mean": 293.6,
+          "max": 323.1
+        },
+        "loadgen_max_proc_cpu_pct": {
+          "mean": 50.6,
+          "max": 55.2
+        },
+        "loadgen_rss_mb": {
+          "mean": 290.3,
+          "max": 308.3
+        },
+        "other_cpu_pct_est": {
+          "mean": 165.0,
+          "max": 420.8
+        }
+      },
+      "other_cpu_before": 19.3,
+      "paired": {
+        "pairs": 22607,
+        "ttft_diff_s": {
+          "p50": 0.05306716600898653,
+          "p95": 0.17233807131415235,
+          "p99": 0.2734986330033279,
+          "mean": 0.06698128935972178,
+          "n": 22607
+        },
+        "total_diff_s": {
+          "p50": 0.06385641702217981,
+          "p95": 0.19700414171093156,
+          "p99": 0.3079852784355169,
+          "mean": 0.0787504182346634,
+          "n": 22607
+        }
+      },
+      "direct_rps": 516.5333333333333
+    }
+  ],
+  "by_config": {
+    "direct-c1000": {
+      "rounds": [
+        1,
+        2,
+        3
+      ],
+      "rps": {
+        "n": 3,
+        "mean": 259.4148148148148,
+        "min": 259.3777777777778,
+        "max": 259.46666666666664
+      },
+      "ttft_p50": {
+        "n": 3,
+        "mean": 0.5015961600001901,
+        "min": 0.5015093965048436,
+        "max": 0.5017036669887602
+      },
+      "ttft_p99": {
+        "n": 3,
+        "mean": 1.123537461221761,
+        "min": 1.1233823001995902,
+        "max": 1.1236933434871026
+      },
+      "loadgen_cpu_mean": {
+        "n": 3,
+        "mean": 165.1,
+        "min": 162.4,
+        "max": 167.2
+      },
+      "mock_cpu_mean": {
+        "n": 3,
+        "mean": 74.93333333333334,
+        "min": 72.2,
+        "max": 76.3
+      },
+      "gateway_cpu_mean": null,
+      "redis_cpu_mean": null,
+      "system_cpu_mean": {
+        "n": 3,
+        "mean": 42.266666666666666,
+        "min": 39.5,
+        "max": 45.8
+      },
+      "other_cpu_before": {
+        "n": 3,
+        "mean": 115.16666666666667,
+        "min": 96.8,
+        "max": 139.5
+      },
+      "other_cpu_during": {
+        "n": 3,
+        "mean": 182.4848484848485,
+        "min": 159.95454545454547,
+        "max": 214.11363636363637
+      }
+    },
+    "direct-c2000": {
+      "rounds": [
+        1,
+        2,
+        3
+      ],
+      "rps": {
+        "n": 3,
+        "mean": 516.5185185185186,
+        "min": 516.4888888888889,
+        "max": 516.5333333333333
+      },
+      "ttft_p50": {
+        "n": 3,
+        "mean": 0.5002542291767895,
+        "min": 0.5002277290041093,
+        "max": 0.500269604526693
+      },
+      "ttft_p99": {
+        "n": 3,
+        "mean": 1.125902520979871,
+        "min": 1.1256469996209488,
+        "max": 1.126269361563609
+      },
+      "loadgen_cpu_mean": {
+        "n": 3,
+        "mean": 318.8,
+        "min": 316.9,
+        "max": 319.8
+      },
+      "mock_cpu_mean": {
+        "n": 3,
+        "mean": 155.53333333333333,
+        "min": 154.8,
+        "max": 156.9
+      },
+      "gateway_cpu_mean": null,
+      "redis_cpu_mean": null,
+      "system_cpu_mean": {
+        "n": 3,
+        "mean": 63.6,
+        "min": 60.7,
+        "max": 65.1
+      },
+      "other_cpu_before": {
+        "n": 3,
+        "mean": 67.86666666666666,
+        "min": 25.1,
+        "max": 132.2
+      },
+      "other_cpu_during": {
+        "n": 3,
+        "mean": 161.76666666666668,
+        "min": 130.62045454545455,
+        "max": 179.23409090909092
+      }
+    },
+    "direct-c500": {
+      "rounds": [
+        1,
+        2,
+        3
+      ],
+      "rps": {
+        "n": 3,
+        "mean": 129.7111111111111,
+        "min": 129.6888888888889,
+        "max": 129.73333333333332
+      },
+      "ttft_p50": {
+        "n": 3,
+        "mean": 0.4998365276745365,
+        "min": 0.4996009160531685,
+        "max": 0.5000487084616907
+      },
+      "ttft_p99": {
+        "n": 3,
+        "mean": 1.1450251320929965,
+        "min": 1.14483844496659,
+        "max": 1.1453851648228004
+      },
+      "loadgen_cpu_mean": {
+        "n": 3,
+        "mean": 125.06666666666666,
+        "min": 106.2,
+        "max": 135.9
+      },
+      "mock_cpu_mean": {
+        "n": 3,
+        "mean": 56.5,
+        "min": 46.9,
+        "max": 61.5
+      },
+      "gateway_cpu_mean": null,
+      "redis_cpu_mean": null,
+      "system_cpu_mean": {
+        "n": 3,
+        "mean": 30.399999999999995,
+        "min": 24.9,
+        "max": 37.3
+      },
+      "other_cpu_before": {
+        "n": 3,
+        "mean": 54.46666666666667,
+        "min": 21.9,
+        "max": 111.3
+      },
+      "other_cpu_during": {
+        "n": 3,
+        "mean": 122.61460535588442,
+        "min": 95.98604651162792,
+        "max": 175.74186046511628
+      }
+    },
+    "direct-c750": {
+      "rounds": [
+        1,
+        2,
+        3
+      ],
+      "rps": {
+        "n": 3,
+        "mean": 193.1925925925926,
+        "min": 193.13333333333333,
+        "max": 193.2888888888889
+      },
+      "ttft_p50": {
+        "n": 3,
+        "mean": 0.5020195693262698,
+        "min": 0.5019486249657348,
+        "max": 0.502124062506482
+      },
+      "ttft_p99": {
+        "n": 3,
+        "mean": 1.1436765379646872,
+        "min": 1.143512738721329,
+        "max": 1.1437842744169757
+      },
+      "loadgen_cpu_mean": {
+        "n": 3,
+        "mean": 132.73333333333332,
+        "min": 130.9,
+        "max": 134.6
+      },
+      "mock_cpu_mean": {
+        "n": 3,
+        "mean": 61.56666666666666,
+        "min": 58.5,
+        "max": 65.2
+      },
+      "gateway_cpu_mean": null,
+      "redis_cpu_mean": null,
+      "system_cpu_mean": {
+        "n": 3,
+        "mean": 36.93333333333333,
+        "min": 33.3,
+        "max": 40.9
+      },
+      "other_cpu_before": {
+        "n": 3,
+        "mean": 103.63333333333333,
+        "min": 42.5,
+        "max": 141.0
+      },
+      "other_cpu_during": {
+        "n": 3,
+        "mean": 175.09545454545454,
+        "min": 137.42499999999998,
+        "max": 215.71818181818182
+      }
+    },
+    "mem1-c500": {
+      "rounds": [
+        1,
+        2,
+        3
+      ],
+      "rps": {
+        "n": 3,
+        "mean": 129.66666666666666,
+        "min": 129.62222222222223,
+        "max": 129.6888888888889
+      },
+      "ttft_p50": {
+        "n": 3,
+        "mean": 0.502145506819943,
+        "min": 0.5016599999798927,
+        "max": 0.5028714580112137
+      },
+      "ttft_p99": {
+        "n": 3,
+        "mean": 1.1465340881338733,
+        "min": 1.1452109459321944,
+        "max": 1.148802273031325
+      },
+      "loadgen_cpu_mean": {
+        "n": 3,
+        "mean": 95.7,
+        "min": 93.0,
+        "max": 100.6
+      },
+      "mock_cpu_mean": {
+        "n": 3,
+        "mean": 37.36666666666667,
+        "min": 35.0,
+        "max": 41.2
+      },
+      "gateway_cpu_mean": {
+        "n": 3,
+        "mean": 65.3,
+        "min": 63.5,
+        "max": 68.6
+      },
+      "redis_cpu_mean": null,
+      "system_cpu_mean": {
+        "n": 3,
+        "mean": 36.13333333333333,
+        "min": 31.0,
+        "max": 38.7
+      },
+      "other_cpu_before": {
+        "n": 3,
+        "mean": 94.69999999999999,
+        "min": 39.4,
+        "max": 122.6
+      },
+      "other_cpu_during": {
+        "n": 3,
+        "mean": 162.8281007751938,
+        "min": 118.6906976744186,
+        "max": 193.51860465116278
+      },
+      "overhead_ttft_p50": {
+        "n": 3,
+        "mean": 0.0010269303456880152,
+        "min": 0.0009500834858044982,
+        "max": 0.0011398745118640363
+      },
+      "overhead_ttft_p95": {
+        "n": 3,
+        "mean": 0.006202256349691501,
+        "min": 0.003484062253846787,
+        "max": 0.011494639798183926
+      },
+      "overhead_ttft_p99": {
+        "n": 3,
+        "mean": 0.024763559733983077,
+        "min": 0.0144436312606558,
+        "max": 0.044489781406009565
+      },
+      "rps_vs_direct_pct": {
+        "n": 3,
+        "mean": -0.03426222041529314,
+        "min": -0.06852835360628973,
+        "max": 0.0
+      }
+    },
+    "mem1-c750": {
+      "rounds": [
+        1,
+        2,
+        3
+      ],
+      "rps": {
+        "n": 3,
+        "mean": 191.3925925925926,
+        "min": 191.0,
+        "max": 192.11111111111111
+      },
+      "ttft_p50": {
+        "n": 3,
+        "mean": 0.5570389996670807,
+        "min": 0.5349972909898497,
+        "max": 0.5701172080007382
+      },
+      "ttft_p99": {
+        "n": 3,
+        "mean": 1.2046563470311231,
+        "min": 1.186192518037278,
+        "max": 1.214267893033686
+      },
+      "loadgen_cpu_mean": {
+        "n": 3,
+        "mean": 135.13333333333333,
+        "min": 121.9,
+        "max": 157.2
+      },
+      "mock_cpu_mean": {
+        "n": 3,
+        "mean": 64.83333333333333,
+        "min": 61.6,
+        "max": 70.4
+      },
+      "gateway_cpu_mean": {
+        "n": 3,
+        "mean": 98.8,
+        "min": 97.4,
+        "max": 99.5
+      },
+      "redis_cpu_mean": null,
+      "system_cpu_mean": {
+        "n": 3,
+        "mean": 49.0,
+        "min": 45.7,
+        "max": 53.9
+      },
+      "other_cpu_before": {
+        "n": 3,
+        "mean": 216.10000000000002,
+        "min": 147.9,
+        "max": 320.6
+      },
+      "other_cpu_during": {
+        "n": 3,
+        "mean": 191.34961240310076,
+        "min": 174.00465116279068,
+        "max": 213.80697674418607
+      },
+      "overhead_ttft_p50": {
+        "n": 3,
+        "mean": 0.042325354346151776,
+        "min": 0.02342979150125757,
+        "max": 0.054044187505496666
+      },
+      "overhead_ttft_p95": {
+        "n": 3,
+        "mean": 0.15012049252594198,
+        "min": 0.11473866508749768,
+        "max": 0.17320002098858822
+      },
+      "overhead_ttft_p99": {
+        "n": 3,
+        "mean": 0.18089924973513302,
+        "min": 0.16127526336058468,
+        "max": 0.19641584386408806
+      },
+      "rps_vs_direct_pct": {
+        "n": 3,
+        "mean": -0.9316599551641658,
+        "min": -1.1841802713267402,
+        "max": -0.5407271053842644
+      }
+    },
+    "redis1-c1000": {
+      "rounds": [
+        1
+      ],
+      "rps": {
+        "n": 1,
+        "mean": 246.37777777777777,
+        "min": 246.37777777777777,
+        "max": 246.37777777777777
+      },
+      "ttft_p50": {
+        "n": 1,
+        "mean": 0.7142896670266055,
+        "min": 0.7142896670266055,
+        "max": 0.7142896670266055
+      },
+      "ttft_p99": {
+        "n": 1,
+        "mean": 1.3685947874980045,
+        "min": 1.3685947874980045,
+        "max": 1.3685947874980045
+      },
+      "loadgen_cpu_mean": {
+        "n": 1,
+        "mean": 105.2,
+        "min": 105.2,
+        "max": 105.2
+      },
+      "mock_cpu_mean": {
+        "n": 1,
+        "mean": 71.6,
+        "min": 71.6,
+        "max": 71.6
+      },
+      "gateway_cpu_mean": {
+        "n": 1,
+        "mean": 99.3,
+        "min": 99.3,
+        "max": 99.3
+      },
+      "redis_cpu_mean": {
+        "n": 1,
+        "mean": 1.4,
+        "min": 1.4,
+        "max": 1.4
+      },
+      "system_cpu_mean": {
+        "n": 1,
+        "mean": 47.3,
+        "min": 47.3,
+        "max": 47.3
+      },
+      "other_cpu_before": {
+        "n": 1,
+        "mean": 166.4,
+        "min": 166.4,
+        "max": 166.4
+      },
+      "other_cpu_during": {
+        "n": 1,
+        "mean": 195.8279069767442,
+        "min": 195.8279069767442,
+        "max": 195.8279069767442
+      },
+      "overhead_ttft_p50": {
+        "n": 1,
+        "mean": 0.15997866698307917,
+        "min": 0.15997866698307917,
+        "max": 0.15997866698307917
+      },
+      "overhead_ttft_p95": {
+        "n": 1,
+        "mean": 0.331535182450898,
+        "min": 0.331535182450898,
+        "max": 0.331535182450898
+      },
+      "overhead_ttft_p99": {
+        "n": 1,
+        "mean": 0.4537952814460731,
+        "min": 0.4537952814460731,
+        "max": 0.4537952814460731
+      },
+      "rps_vs_direct_pct": {
+        "n": 1,
+        "mean": -5.0201319283817325,
+        "min": -5.0201319283817325,
+        "max": -5.0201319283817325
+      }
+    },
+    "redis1-c2000": {
+      "rounds": [
+        1
+      ],
+      "rps": {
+        "n": 1,
+        "mean": 289.84444444444443,
+        "min": 289.84444444444443,
+        "max": 289.84444444444443
+      },
+      "ttft_p50": {
+        "n": 1,
+        "mean": 1.0357318749884143,
+        "min": 1.0357318749884143,
+        "max": 1.0357318749884143
+      },
+      "ttft_p99": {
+        "n": 1,
+        "mean": 13.56239881858346,
+        "min": 13.56239881858346,
+        "max": 13.56239881858346
+      },
+      "loadgen_cpu_mean": {
+        "n": 1,
+        "mean": 71.7,
+        "min": 71.7,
+        "max": 71.7
+      },
+      "mock_cpu_mean": {
+        "n": 1,
+        "mean": 86.3,
+        "min": 86.3,
+        "max": 86.3
+      },
+      "gateway_cpu_mean": {
+        "n": 1,
+        "mean": 96.6,
+        "min": 96.6,
+        "max": 96.6
+      },
+      "redis_cpu_mean": {
+        "n": 1,
+        "mean": 1.6,
+        "min": 1.6,
+        "max": 1.6
+      },
+      "system_cpu_mean": {
+        "n": 1,
+        "mean": 34.5,
+        "min": 34.5,
+        "max": 34.5
+      },
+      "other_cpu_before": {
+        "n": 1,
+        "mean": 16.7,
+        "min": 16.7,
+        "max": 16.7
+      },
+      "other_cpu_during": {
+        "n": 1,
+        "mean": 89.17045454545455,
+        "min": 89.17045454545455,
+        "max": 89.17045454545455
+      },
+      "overhead_ttft_p50": {
+        "n": 1,
+        "mean": 0.5147468759678304,
+        "min": 0.5147468759678304,
+        "max": 0.5147468759678304
+      },
+      "overhead_ttft_p95": {
+        "n": 1,
+        "mean": 3.2806087955250347,
+        "min": 3.2806087955250347,
+        "max": 3.2806087955250347
+      },
+      "overhead_ttft_p99": {
+        "n": 1,
+        "mean": 12.042038555464252,
+        "min": 12.042038555464252,
+        "max": 12.042038555464252
+      },
+      "rps_vs_direct_pct": {
+        "n": 1,
+        "mean": -43.8865943899501,
+        "min": -43.8865943899501,
+        "max": -43.8865943899501
+      }
+    },
+    "redis1-c500": {
+      "rounds": [
+        1
+      ],
+      "rps": {
+        "n": 1,
+        "mean": 129.53333333333333,
+        "min": 129.53333333333333,
+        "max": 129.53333333333333
+      },
+      "ttft_p50": {
+        "n": 1,
+        "mean": 0.5069472079630941,
+        "min": 0.5069472079630941,
+        "max": 0.5069472079630941
+      },
+      "ttft_p99": {
+        "n": 1,
+        "mean": 1.1490754932491116,
+        "min": 1.1490754932491116,
+        "max": 1.1490754932491116
+      },
+      "loadgen_cpu_mean": {
+        "n": 1,
+        "mean": 105.4,
+        "min": 105.4,
+        "max": 105.4
+      },
+      "mock_cpu_mean": {
+        "n": 1,
+        "mean": 43.1,
+        "min": 43.1,
+        "max": 43.1
+      },
+      "gateway_cpu_mean": {
+        "n": 1,
+        "mean": 74.4,
+        "min": 74.4,
+        "max": 74.4
+      },
+      "redis_cpu_mean": {
+        "n": 1,
+        "mean": 0.9,
+        "min": 0.9,
+        "max": 0.9
+      },
+      "system_cpu_mean": {
+        "n": 1,
+        "mean": 36.4,
+        "min": 36.4,
+        "max": 36.4
+      },
+      "other_cpu_before": {
+        "n": 1,
+        "mean": 49.0,
+        "min": 49.0,
+        "max": 49.0
+      },
+      "other_cpu_during": {
+        "n": 1,
+        "mean": 140.3860465116279,
+        "min": 140.3860465116279,
+        "max": 140.3860465116279
+      },
+      "overhead_ttft_p50": {
+        "n": 1,
+        "mean": 0.002026062546065077,
+        "min": 0.002026062546065077,
+        "max": 0.002026062546065077
+      },
+      "overhead_ttft_p95": {
+        "n": 1,
+        "mean": 0.03305144727346487,
+        "min": 0.03305144727346487,
+        "max": 0.03305144727346487
+      },
+      "overhead_ttft_p99": {
+        "n": 1,
+        "mean": 0.09608483349438757,
+        "min": 0.09608483349438757,
+        "max": 0.09608483349438757
+      },
+      "rps_vs_direct_pct": {
+        "n": 1,
+        "mean": -0.13705670721261276,
+        "min": -0.13705670721261276,
+        "max": -0.13705670721261276
+      }
+    },
+    "redis2-c1000": {
+      "rounds": [
+        1
+      ],
+      "rps": {
+        "n": 1,
+        "mean": 259.22222222222223,
+        "min": 259.22222222222223,
+        "max": 259.22222222222223
+      },
+      "ttft_p50": {
+        "n": 1,
+        "mean": 0.505378041008953,
+        "min": 0.505378041008953,
+        "max": 0.505378041008953
+      },
+      "ttft_p99": {
+        "n": 1,
+        "mean": 1.1277655702433549,
+        "min": 1.1277655702433549,
+        "max": 1.1277655702433549
+      },
+      "loadgen_cpu_mean": {
+        "n": 1,
+        "mean": 220.4,
+        "min": 220.4,
+        "max": 220.4
+      },
+      "mock_cpu_mean": {
+        "n": 1,
+        "mean": 92.6,
+        "min": 92.6,
+        "max": 92.6
+      },
+      "gateway_cpu_mean": {
+        "n": 1,
+        "mean": 158.9,
+        "min": 158.9,
+        "max": 158.9
+      },
+      "redis_cpu_mean": {
+        "n": 1,
+        "mean": 2.3,
+        "min": 2.3,
+        "max": 2.3
+      },
+      "system_cpu_mean": {
+        "n": 1,
+        "mean": 68.3,
+        "min": 68.3,
+        "max": 68.3
+      },
+      "other_cpu_before": {
+        "n": 1,
+        "mean": 128.1,
+        "min": 128.1,
+        "max": 128.1
+      },
+      "other_cpu_during": {
+        "n": 1,
+        "mean": 208.87209302325581,
+        "min": 208.87209302325581,
+        "max": 208.87209302325581
+      },
+      "overhead_ttft_p50": {
+        "n": 1,
+        "mean": 0.002312333497684449,
+        "min": 0.002312333497684449,
+        "max": 0.002312333497684449
+      },
+      "overhead_ttft_p95": {
+        "n": 1,
+        "mean": 0.011550954470294523,
+        "min": 0.011550954470294523,
+        "max": 0.011550954470294523
+      },
+      "overhead_ttft_p99": {
+        "n": 1,
+        "mean": 0.04395527543616481,
+        "min": 0.04395527543616481,
+        "max": 0.04395527543616481
+      },
+      "rps_vs_direct_pct": {
+        "n": 1,
+        "mean": -0.0685342242782383,
+        "min": -0.0685342242782383,
+        "max": -0.0685342242782383
+      }
+    },
+    "redis2-c2000": {
+      "rounds": [
+        1
+      ],
+      "rps": {
+        "n": 1,
+        "mean": 484.3333333333333,
+        "min": 484.3333333333333,
+        "max": 484.3333333333333
+      },
+      "ttft_p50": {
+        "n": 1,
+        "mean": 0.7658694589626975,
+        "min": 0.7658694589626975,
+        "max": 0.7658694589626975
+      },
+      "ttft_p99": {
+        "n": 1,
+        "mean": 1.4909909650287647,
+        "min": 1.4909909650287647,
+        "max": 1.4909909650287647
+      },
+      "loadgen_cpu_mean": {
+        "n": 1,
+        "mean": 199.4,
+        "min": 199.4,
+        "max": 199.4
+      },
+      "mock_cpu_mean": {
+        "n": 1,
+        "mean": 184.0,
+        "min": 184.0,
+        "max": 184.0
+      },
+      "gateway_cpu_mean": {
+        "n": 1,
+        "mean": 192.1,
+        "min": 192.1,
+        "max": 192.1
+      },
+      "redis_cpu_mean": {
+        "n": 1,
+        "mean": 3.7,
+        "min": 3.7,
+        "max": 3.7
+      },
+      "system_cpu_mean": {
+        "n": 1,
+        "mean": 79.1,
+        "min": 79.1,
+        "max": 79.1
+      },
+      "other_cpu_before": {
+        "n": 1,
+        "mean": 123.3,
+        "min": 123.3,
+        "max": 123.3
+      },
+      "other_cpu_during": {
+        "n": 1,
+        "mean": 212.1931818181818,
+        "min": 212.1931818181818,
+        "max": 212.1931818181818
+      },
+      "overhead_ttft_p50": {
+        "n": 1,
+        "mean": 0.2123434169916436,
+        "min": 0.2123434169916436,
+        "max": 0.2123434169916436
+      },
+      "overhead_ttft_p95": {
+        "n": 1,
+        "mean": 0.40612259549670854,
+        "min": 0.40612259549670854,
+        "max": 0.40612259549670854
+      },
+      "overhead_ttft_p99": {
+        "n": 1,
+        "mean": 0.544950716618914,
+        "min": 0.544950716618914,
+        "max": 0.544950716618914
+      },
+      "rps_vs_direct_pct": {
+        "n": 1,
+        "mean": -6.233866804336596,
+        "min": -6.233866804336596,
+        "max": -6.233866804336596
+      }
+    },
+    "redis2-c500": {
+      "rounds": [
+        1
+      ],
+      "rps": {
+        "n": 1,
+        "mean": 129.64444444444445,
+        "min": 129.64444444444445,
+        "max": 129.64444444444445
+      },
+      "ttft_p50": {
+        "n": 1,
+        "mean": 0.5014313125284389,
+        "min": 0.5014313125284389,
+        "max": 0.5014313125284389
+      },
+      "ttft_p99": {
+        "n": 1,
+        "mean": 1.1464550729974872,
+        "min": 1.1464550729974872,
+        "max": 1.1464550729974872
+      },
+      "loadgen_cpu_mean": {
+        "n": 1,
+        "mean": 102.3,
+        "min": 102.3,
+        "max": 102.3
+      },
+      "mock_cpu_mean": {
+        "n": 1,
+        "mean": 40.4,
+        "min": 40.4,
+        "max": 40.4
+      },
+      "gateway_cpu_mean": {
+        "n": 1,
+        "mean": 81.9,
+        "min": 81.9,
+        "max": 81.9
+      },
+      "redis_cpu_mean": {
+        "n": 1,
+        "mean": 1.1,
+        "min": 1.1,
+        "max": 1.1
+      },
+      "system_cpu_mean": {
+        "n": 1,
+        "mean": 37.9,
+        "min": 37.9,
+        "max": 37.9
+      },
+      "other_cpu_before": {
+        "n": 1,
+        "mean": 37.0,
+        "min": 37.0,
+        "max": 37.0
+      },
+      "other_cpu_during": {
+        "n": 1,
+        "mean": 153.25581395348837,
+        "min": 153.25581395348837,
+        "max": 153.25581395348837
+      },
+      "overhead_ttft_p50": {
+        "n": 1,
+        "mean": 0.0012115419667679816,
+        "min": 0.0012115419667679816,
+        "max": 0.0012115419667679816
+      },
+      "overhead_ttft_p95": {
+        "n": 1,
+        "mean": 0.002808364166412498,
+        "min": 0.002808364166412498,
+        "max": 0.002808364166412498
+      },
+      "overhead_ttft_p99": {
+        "n": 1,
+        "mean": 0.006465840929886335,
+        "min": 0.006465840929886335,
+        "max": 0.006465840929886335
+      },
+      "rps_vs_direct_pct": {
+        "n": 1,
+        "mean": -0.0513962652047284,
+        "min": -0.0513962652047284,
+        "max": -0.0513962652047284
+      }
+    },
+    "redis4-c1000": {
+      "rounds": [
+        1,
+        2,
+        3
+      ],
+      "rps": {
+        "n": 3,
+        "mean": 259.3333333333333,
+        "min": 259.24444444444447,
+        "max": 259.4
+      },
+      "ttft_p50": {
+        "n": 3,
+        "mean": 0.5034432983084116,
+        "min": 0.5033481039863545,
+        "max": 0.5035486659617163
+      },
+      "ttft_p99": {
+        "n": 3,
+        "mean": 1.1259059806550311,
+        "min": 1.1254783395939743,
+        "max": 1.1263396317581649
+      },
+      "loadgen_cpu_mean": {
+        "n": 3,
+        "mean": 228.26666666666665,
+        "min": 227.1,
+        "max": 229.2
+      },
+      "mock_cpu_mean": {
+        "n": 3,
+        "mean": 96.63333333333333,
+        "min": 94.8,
+        "max": 98.8
+      },
+      "gateway_cpu_mean": {
+        "n": 3,
+        "mean": 209.96666666666667,
+        "min": 205.2,
+        "max": 216.6
+      },
+      "redis_cpu_mean": {
+        "n": 3,
+        "mean": 2.6,
+        "min": 2.6,
+        "max": 2.6
+      },
+      "system_cpu_mean": {
+        "n": 3,
+        "mean": 70.5,
+        "min": 66.2,
+        "max": 73.5
+      },
+      "other_cpu_before": {
+        "n": 3,
+        "mean": 114.89999999999999,
+        "min": 58.8,
+        "max": 150.8
+      },
+      "other_cpu_during": {
+        "n": 3,
+        "mean": 167.784496124031,
+        "min": 126.1906976744186,
+        "max": 190.19534883720928
+      },
+      "overhead_ttft_p50": {
+        "n": 3,
+        "mean": 0.0018273469856164108,
+        "min": 0.0018178129685111344,
+        "max": 0.001844020007411018
+      },
+      "overhead_ttft_p95": {
+        "n": 3,
+        "mean": 0.004136244801338761,
+        "min": 0.004097249783808363,
+        "max": 0.004177297611022367
+      },
+      "overhead_ttft_p99": {
+        "n": 3,
+        "mean": 0.010351384890382174,
+        "min": 0.009388286055764162,
+        "max": 0.01170841275015847
+      },
+      "rps_vs_direct_pct": {
+        "n": 3,
+        "mean": -0.03140760626615021,
+        "min": -0.05996744624344741,
+        "max": 0.008567511994495014
+      }
+    },
+    "redis4-c2000": {
+      "rounds": [
+        1,
+        2,
+        3
+      ],
+      "rps": {
+        "n": 3,
+        "mean": 506.82222222222225,
+        "min": 504.4888888888889,
+        "max": 508.46666666666664
+      },
+      "ttft_p50": {
+        "n": 3,
+        "mean": 0.559379263674297,
+        "min": 0.5538180409930646,
+        "max": 0.567417458514683
+      },
+      "ttft_p99": {
+        "n": 3,
+        "mean": 1.1971778499659083,
+        "min": 1.1893817165633676,
+        "max": 1.2075141210685267
+      },
+      "loadgen_cpu_mean": {
+        "n": 3,
+        "mean": 297.6,
+        "min": 293.6,
+        "max": 303.1
+      },
+      "mock_cpu_mean": {
+        "n": 3,
+        "mean": 205.79999999999998,
+        "min": 203.9,
+        "max": 209.2
+      },
+      "gateway_cpu_mean": {
+        "n": 3,
+        "mean": 310.7,
+        "min": 305.8,
+        "max": 319.2
+      },
+      "redis_cpu_mean": {
+        "n": 3,
+        "mean": 3.3666666666666667,
+        "min": 3.3,
+        "max": 3.4
+      },
+      "system_cpu_mean": {
+        "n": 3,
+        "mean": 98.03333333333335,
+        "min": 97.7,
+        "max": 98.4
+      },
+      "other_cpu_before": {
+        "n": 3,
+        "mean": 26.633333333333336,
+        "min": 19.3,
+        "max": 33.1
+      },
+      "other_cpu_during": {
+        "n": 3,
+        "mean": 162.75151515151515,
+        "min": 149.77045454545456,
+        "max": 173.4659090909091
+      },
+      "overhead_ttft_p50": {
+        "n": 3,
+        "mean": 0.04615771501751927,
+        "min": 0.04189295804826543,
+        "max": 0.05306716600898653
+      },
+      "overhead_ttft_p95": {
+        "n": 3,
+        "mean": 0.15007271738140845,
+        "min": 0.1359722496010364,
+        "max": 0.17233807131415235
+      },
+      "overhead_ttft_p99": {
+        "n": 3,
+        "mean": 0.24732896896952306,
+        "min": 0.22809875786770142,
+        "max": 0.2734986330033279
+      },
+      "rps_vs_direct_pct": {
+        "n": 3,
+        "mean": -1.877231492646536,
+        "min": -2.3317845465496423,
+        "max": -1.5532226142328631
+      }
+    },
+    "redis4-c500": {
+      "rounds": [
+        1
+      ],
+      "rps": {
+        "n": 1,
+        "mean": 130.46666666666667,
+        "min": 130.46666666666667,
+        "max": 130.46666666666667
+      },
+      "ttft_p50": {
+        "n": 1,
+        "mean": 0.5013395419809967,
+        "min": 0.5013395419809967,
+        "max": 0.5013395419809967
+      },
+      "ttft_p99": {
+        "n": 1,
+        "mean": 1.1475185455987236,
+        "min": 1.1475185455987236,
+        "max": 1.1475185455987236
+      },
+      "loadgen_cpu_mean": {
+        "n": 1,
+        "mean": 106.4,
+        "min": 106.4,
+        "max": 106.4
+      },
+      "mock_cpu_mean": {
+        "n": 1,
+        "mean": 42.6,
+        "min": 42.6,
+        "max": 42.6
+      },
+      "gateway_cpu_mean": {
+        "n": 1,
+        "mean": 100.3,
+        "min": 100.3,
+        "max": 100.3
+      },
+      "redis_cpu_mean": {
+        "n": 1,
+        "mean": 1.2,
+        "min": 1.2,
+        "max": 1.2
+      },
+      "system_cpu_mean": {
+        "n": 1,
+        "mean": 51.6,
+        "min": 51.6,
+        "max": 51.6
+      },
+      "other_cpu_before": {
+        "n": 1,
+        "mean": 62.6,
+        "min": 62.6,
+        "max": 62.6
+      },
+      "other_cpu_during": {
+        "n": 1,
+        "mean": 265.16046511627906,
+        "min": 265.16046511627906,
+        "max": 265.16046511627906
+      },
+      "overhead_ttft_p50": {
+        "n": 1,
+        "mean": 0.0011863339459523559,
+        "min": 0.0011863339459523559,
+        "max": 0.0011863339459523559
+      },
+      "overhead_ttft_p95": {
+        "n": 1,
+        "mean": 0.002444975182879716,
+        "min": 0.002444975182879716,
+        "max": 0.002444975182879716
+      },
+      "overhead_ttft_p99": {
+        "n": 1,
+        "mean": 0.0031802046927623473,
+        "min": 0.0031802046927623473,
+        "max": 0.0031802046927623473
+      },
+      "rps_vs_direct_pct": {
+        "n": 1,
+        "mean": 0.5824910056535959,
+        "min": 0.5824910056535959,
+        "max": 0.5824910056535959
+      }
+    }
+  }
+}

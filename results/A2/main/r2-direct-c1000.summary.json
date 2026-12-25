@@ -1,0 +1,128 @@
+{
+  "file": "~/Development/llm-gateway-bench/results/A2/main/r2-direct-c1000.jsonl",
+  "concurrency": 1000,
+  "requests_total": 15751,
+  "requests_in_window": 11676,
+  "window_s": 45.0,
+  "success_in_window": 11676,
+  "success_rate_in_window": 1.0,
+  "rps_completed": 259.46666666666664,
+  "tokens_per_s_delivered": 54994.333333333336,
+  "ttft_s": {
+    "p50": 0.5015754165069666,
+    "p95": 0.8900168857799144,
+    "p99": 1.12353673997859,
+    "mean": 0.5326776708514661,
+    "n": 11676
+  },
+  "total_s": {
+    "p50": 2.8669636664853897,
+    "p95": 10.267858062477899,
+    "p99": 15.993137468787609,
+    "mean": 3.8581430096570917,
+    "n": 11676
+  },
+  "errors": {},
+  "label": "r2-direct-c1000",
+  "mode": "direct",
+  "workers": 0,
+  "level": 1000,
+  "rate": null,
+  "resources": {
+    "system_cpu_pct": {
+      "mean": 41.5,
+      "max": 48.6
+    },
+    "load1": {
+      "mean": 4.3,
+      "max": 4.6
+    },
+    "mem_available_mb": {
+      "mean": 3969.0,
+      "max": 4033.4
+    },
+    "mock_cpu_pct": {
+      "mean": 76.3,
+      "max": 78.4
+    },
+    "mock_max_proc_cpu_pct": {
+      "mean": 24.9,
+      "max": 25.7
+    },
+    "mock_rss_mb": {
+      "mean": 227.3,
+      "max": 228.5
+    },
+    "loadgen_cpu_pct": {
+      "mean": 165.7,
+      "max": 172.0
+    },
+    "loadgen_max_proc_cpu_pct": {
+      "mean": 28.2,
+      "max": 29.4
+    },
+    "loadgen_rss_mb": {
+      "mean": 312.8,
+      "max": 317.1
+    },
+    "other_cpu_pct_est": {
+      "mean": 173.4,
+      "max": 235.6
+    }
+  },
+  "contention_before": {
+    "other_cpu_pct_total": 109.2,
+    "cpu_probe_s": 0.188,
+    "top": [
+      {
+        "name": "mediaanalysisd",
+        "cpu_pct": 61.8
+      },
+      {
+        "name": "spotlightknowledged",
+        "cpu_pct": 14.1
+      },
+      {
+        "name": "Google Chrome",
+        "cpu_pct": 12.3
+      },
+      {
+        "name": "corespotlightd",
+        "cpu_pct": 10.6
+      },
+      {
+        "name": "logioptionsplus_agent",
+        "cpu_pct": 1.2
+      },
+      {
+        "name": "cfprefsd",
+        "cpu_pct": 1.2
+      },
+      {
+        "name": "Python",
+        "cpu_pct": 1.1
+      },
+      {
+        "name": "searchpartyuseragent",
+        "cpu_pct": 0.7
+      }
+    ],
+    "load_avg": [
+      4.001953125,
+      4.646484375,
+      6.49462890625
+    ],
+    "logical_cpus": 10
+  },
+  "gateway_stats_one_worker": null,
+  "power_before": {
+    "source": "AC",
+    "charge_pct": 44,
+    "low_power_mode": 0
+  },
+  "power_after": {
+    "source": "AC",
+    "charge_pct": 44,
+    "low_power_mode": 0
+  }
+}

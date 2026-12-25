@@ -80,7 +80,8 @@ class Stack:
         if workers > 1:
             time.sleep(2.0)  # let every worker finish start-up, not just the first
 
-    def redis(self, port: int = 6390) -> str:
+    def redis(self, port: int = 6390, maxmemory: str = "1gb",
+              policy: str = "allkeys-lru") -> str:
         """A fresh, empty Redis for one run: no persistence, LRU eviction."""
         import shutil
 
@@ -90,8 +91,8 @@ class Stack:
         d = self.logdir / "redis-data"
         d.mkdir(parents=True, exist_ok=True)
         self.start("redis", [exe, "--port", str(port), "--bind", "127.0.0.1", "--save", "",
-                             "--appendonly", "no", "--maxmemory", "1gb",
-                             "--maxmemory-policy", "allkeys-lru", "--dir", str(d)])
+                             "--appendonly", "no", "--maxmemory", maxmemory,
+                             "--maxmemory-policy", policy, "--dir", str(d)])
         import socket
 
         for _ in range(100):

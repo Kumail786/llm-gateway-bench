@@ -1,0 +1,128 @@
+{
+  "file": "~/Development/llm-gateway-bench/results/A2/main/r2-direct-c750.jsonl",
+  "concurrency": 750,
+  "requests_total": 11770,
+  "requests_in_window": 8691,
+  "window_s": 45.0,
+  "success_in_window": 8691,
+  "success_rate_in_window": 1.0,
+  "rps_completed": 193.13333333333333,
+  "tokens_per_s_delivered": 41149.4,
+  "ttft_s": {
+    "p50": 0.5019486249657348,
+    "p95": 0.8930660005134996,
+    "p99": 1.1437842744169757,
+    "mean": 0.5337442323564304,
+    "n": 8691
+  },
+  "total_s": {
+    "p50": 2.8729045829968527,
+    "p95": 10.254712229507277,
+    "p99": 16.077434937213553,
+    "mean": 3.8801167422517766,
+    "n": 8691
+  },
+  "errors": {},
+  "label": "r2-direct-c750",
+  "mode": "direct",
+  "workers": 0,
+  "level": 750,
+  "rate": null,
+  "resources": {
+    "system_cpu_pct": {
+      "mean": 33.3,
+      "max": 44.6
+    },
+    "load1": {
+      "mean": 3.9,
+      "max": 4.7
+    },
+    "mem_available_mb": {
+      "mean": 4273.7,
+      "max": 4504.4
+    },
+    "mock_cpu_pct": {
+      "mean": 65.2,
+      "max": 76.1
+    },
+    "mock_max_proc_cpu_pct": {
+      "mean": 14.7,
+      "max": 17.3
+    },
+    "mock_rss_mb": {
+      "mean": 217.1,
+      "max": 218.1
+    },
+    "loadgen_cpu_pct": {
+      "mean": 130.9,
+      "max": 152.4
+    },
+    "loadgen_max_proc_cpu_pct": {
+      "mean": 22.3,
+      "max": 26.0
+    },
+    "loadgen_rss_mb": {
+      "mean": 306.9,
+      "max": 310.3
+    },
+    "other_cpu_pct_est": {
+      "mean": 137.4,
+      "max": 246.7
+    }
+  },
+  "contention_before": {
+    "other_cpu_pct_total": 127.4,
+    "cpu_probe_s": 0.18,
+    "top": [
+      {
+        "name": "CGPDFService",
+        "cpu_pct": 99.5
+      },
+      {
+        "name": "Google Chrome",
+        "cpu_pct": 14.1
+      },
+      {
+        "name": "mongod",
+        "cpu_pct": 1.5
+      },
+      {
+        "name": "zsh",
+        "cpu_pct": 1.3
+      },
+      {
+        "name": "logioptionsplus_agent",
+        "cpu_pct": 1.3
+      },
+      {
+        "name": "Google Chrome Helper (Aperitif Renderer)",
+        "cpu_pct": 1.3
+      },
+      {
+        "name": "mdworker_shared",
+        "cpu_pct": 1.0
+      },
+      {
+        "name": "Python",
+        "cpu_pct": 1.0
+      }
+    ],
+    "load_avg": [
+      3.2314453125,
+      4.83837890625,
+      6.9677734375
+    ],
+    "logical_cpus": 10
+  },
+  "gateway_stats_one_worker": null,
+  "power_before": {
+    "source": "AC",
+    "charge_pct": 41,
+    "low_power_mode": 0
+  },
+  "power_after": {
+    "source": "AC",
+    "charge_pct": 43,
+    "low_power_mode": 0
+  }
+}

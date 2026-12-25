@@ -1,0 +1,128 @@
+{
+  "file": "~/Development/llm-gateway-bench/results/A2/main/r3-direct-c2000.jsonl",
+  "concurrency": 2000,
+  "requests_total": 31349,
+  "requests_in_window": 23244,
+  "window_s": 45.0,
+  "success_in_window": 23244,
+  "success_rate_in_window": 1.0,
+  "rps_completed": 516.5333333333333,
+  "tokens_per_s_delivered": 109823.46666666666,
+  "ttft_s": {
+    "p50": 0.500269604526693,
+    "p95": 0.8924424375349188,
+    "p99": 1.1256469996209488,
+    "mean": 0.5321869627281923,
+    "n": 23244
+  },
+  "total_s": {
+    "p50": 2.8718015835038386,
+    "p95": 10.250489996455139,
+    "p99": 16.06832745839143,
+    "mean": 3.867114237155556,
+    "n": 23244
+  },
+  "errors": {},
+  "label": "r3-direct-c2000",
+  "mode": "direct",
+  "workers": 0,
+  "level": 2000,
+  "rate": null,
+  "resources": {
+    "system_cpu_pct": {
+      "mean": 65.1,
+      "max": 73.6
+    },
+    "load1": {
+      "mean": 6.3,
+      "max": 6.7
+    },
+    "mem_available_mb": {
+      "mean": 3523.2,
+      "max": 3591.5
+    },
+    "mock_cpu_pct": {
+      "mean": 154.9,
+      "max": 173.5
+    },
+    "mock_max_proc_cpu_pct": {
+      "mean": 46.6,
+      "max": 51.8
+    },
+    "mock_rss_mb": {
+      "mean": 278.6,
+      "max": 280.3
+    },
+    "loadgen_cpu_pct": {
+      "mean": 316.9,
+      "max": 343.9
+    },
+    "loadgen_max_proc_cpu_pct": {
+      "mean": 53.5,
+      "max": 57.9
+    },
+    "loadgen_rss_mb": {
+      "mean": 342.4,
+      "max": 351.5
+    },
+    "other_cpu_pct_est": {
+      "mean": 179.2,
+      "max": 219.5
+    }
+  },
+  "contention_before": {
+    "other_cpu_pct_total": 46.3,
+    "cpu_probe_s": 0.181,
+    "top": [
+      {
+        "name": "Google Chrome Helper (Aperitif Renderer)",
+        "cpu_pct": 21.6
+      },
+      {
+        "name": "Google Chrome",
+        "cpu_pct": 15.1
+      },
+      {
+        "name": "2.1.353",
+        "cpu_pct": 1.6
+      },
+      {
+        "name": "com.apple.WebKit.WebContent",
+        "cpu_pct": 0.9
+      },
+      {
+        "name": "Python",
+        "cpu_pct": 0.9
+      },
+      {
+        "name": "logioptionsplus_agent",
+        "cpu_pct": 0.5
+      },
+      {
+        "name": "chrome_crashpad_handler",
+        "cpu_pct": 0.4
+      },
+      {
+        "name": "Agent",
+        "cpu_pct": 0.4
+      }
+    ],
+    "load_avg": [
+      5.31201171875,
+      5.1640625,
+      5.7802734375
+    ],
+    "logical_cpus": 10
+  },
+  "gateway_stats_one_worker": null,
+  "power_before": {
+    "source": "AC",
+    "charge_pct": 57,
+    "low_power_mode": 0
+  },
+  "power_after": {
+    "source": "AC",
+    "charge_pct": 59,
+    "low_power_mode": 0
+  }
+}

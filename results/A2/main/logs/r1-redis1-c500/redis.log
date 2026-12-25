@@ -1,0 +1,11 @@
+92874:C 25 Dec 2026 15:02:56.014 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+92874:C 25 Dec 2026 15:02:56.014 * Redis version=8.0.3, bits=64, commit=00000000, modified=1, pid=92874, just started
+92874:C 25 Dec 2026 15:02:56.014 * Configuration loaded
+92874:M 25 Dec 2026 15:02:56.014 * monotonic clock: POSIX clock_gettime
+92874:M 25 Dec 2026 15:02:56.014 * Running mode=standalone, port=6390.
+92874:M 25 Dec 2026 15:02:56.014 # WARNING: The TCP backlog setting of 511 cannot be enforced because kern.ipc.somaxconn is set to the lower value of 128.
+92874:M 25 Dec 2026 15:02:56.015 * Server initialized
+92874:M 25 Dec 2026 15:02:56.015 * Ready to accept connections tcp
+92874:signal-handler (1798193059) Received SIGTERM scheduling shutdown...
+92874:M 25 Dec 2026 15:04:19.277 * User requested shutdown...
+92874:M 25 Dec 2026 15:04:19.277 # Redis is now ready to exit, bye bye...

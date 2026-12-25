@@ -26,6 +26,7 @@ from fastapi.responses import Response, StreamingResponse
 from opentelemetry import propagate, trace
 from opentelemetry.trace import SpanKind, Status, StatusCode
 
+from . import __version__
 from .cache import (
     CacheEntry,
     SemanticCache,
@@ -115,6 +116,7 @@ class Gateway:
         self.tel = Telemetry(cfg.telemetry)
         self.rng = random.Random()
         self.stats = Stats()
+        self.draining = False  # set by POST /v1/gateway/drain: refuse new work, finish old
 
     async def startup(self) -> None:
         await self.state.start()
@@ -159,6 +161,9 @@ class Gateway:
     async def handle(self, request: Request, api: Api) -> Response:
         t_start = time.perf_counter()
         self.stats.requests += 1
+        if self.draining:
+            return _json(503, error_body(api, 503, "gateway is draining", "overloaded_error"),
+                         {"retry-after": "1", "connection": "close"})
         raw = await request.body()
         try:
             body = orjson.loads(raw)
@@ -244,7 +249,7 @@ class Gateway:
     async def _handle_coalesced(self, ctx: Ctx) -> Response:
         """Single-flight: identical requests that arrive while the first copy is
         still running share its upstream call instead of starting their own."""
-        key = exact_key(ctx.decision.logical_model, ctx.req)
+        key = exact_key(ctx.decision.logical_model, ctx.req, ctx.tenant)
         leader = self.inflight.get(key)
         if leader is not None:
             await leader.ready.wait()
@@ -348,7 +353,7 @@ class Gateway:
             if cacheable:
                 cache_state = "miss"
                 if cfg.cache.exact_enabled:
-                    ekey = exact_key(logical, req)
+                    ekey = exact_key(logical, req, ctx.tenant)
                     entry = await self.state.cache_get(ekey)
                     if entry is not None:
                         cache_state = "hit-exact"
@@ -357,7 +362,7 @@ class Gateway:
                     if 0 < len(text) <= cfg.cache.semantic_max_prompt_chars:
                         sem_vec = await asyncio.to_thread(self.semantic.embed_if_fits, text)
                         if sem_vec is not None:
-                            part = semantic_partition(logical, req)
+                            part = semantic_partition(logical, req, ctx.tenant)
                             hit = self.semantic.lookup(part, sem_vec)
                             if hit is not None:
                                 entry, sim = hit.entry, hit.similarity
@@ -615,7 +620,7 @@ def create_app(cfg: GatewayConfig | None = None) -> FastAPI:
         sweeper.cancel()
         await gw.shutdown()
 
-    app = FastAPI(title="llm-gateway", lifespan=lifespan)
+    app = FastAPI(title="llm-gateway", version=__version__, lifespan=lifespan)
     app.state.gw = gw
 
     @app.post("/v1/chat/completions")
@@ -628,7 +633,57 @@ def create_app(cfg: GatewayConfig | None = None) -> FastAPI:
 
     @app.get("/healthz")
     async def healthz() -> dict[str, str]:
+        """Liveness: the process is up and the event loop answers."""
         return {"status": "ok"}
+
+    @app.get("/readyz")
+    async def readyz() -> Response:
+        """Readiness: not draining, and the shared state store answers (redis mode)."""
+        checks: dict[str, str] = {"draining": "yes" if gw.draining else "no"}
+        ok = not gw.draining
+        if gw.cfg.state.backend == "redis":
+            try:
+                await asyncio.wait_for(gw.state.r.ping(), 1.0)
+                checks["redis"] = "ok"
+            except Exception as e:  # noqa: BLE001
+                checks["redis"] = f"error: {type(e).__name__}"
+                ok = False
+        checks["providers"] = str(len(gw.providers))
+        return _json(200 if ok else 503, {"status": "ready" if ok else "not_ready", **checks})
+
+    @app.post("/v1/gateway/drain")
+    async def drain(request: Request) -> Response:
+        """Stop taking new chat requests (503 + Retry-After); streams in flight finish.
+        Requires the GATEWAY_ADMIN_TOKEN environment variable and a matching bearer token.
+        In multi-worker mode this drains only the worker that receives the call; send
+        SIGTERM to the server to drain all of them (uvicorn waits for open streams)."""
+        token = os.environ.get("GATEWAY_ADMIN_TOKEN")
+        auth = request.headers.get("authorization", "")
+        if not token or auth != f"Bearer {token}":
+            return _json(403, {"error": "forbidden"})
+        gw.draining = True
+        return _json(200, {"status": "draining", "worker_pid": os.getpid()})
+
+    @app.get("/metrics")
+    async def prometheus_metrics() -> Response:
+        """Prometheus text format: gateway counters (always) plus the OpenTelemetry
+        metrics when telemetry.prometheus is true. Per worker."""
+        lines = []
+        for k, v in vars(gw.stats).items():
+            lines.append(f"# TYPE llm_gateway_{k}_total counter")
+            lines.append(f"llm_gateway_{k}_total {v}")
+        lines.append("# TYPE llm_gateway_draining gauge")
+        lines.append(f"llm_gateway_draining {int(gw.draining)}")
+        for tenant, u in gw.ledger.snapshot().items():
+            t = tenant.replace('"', "")
+            lines.append(f'llm_gateway_cost_usd_total{{tenant="{t}"}} {u["cost_usd"]}')
+            lines.append(f'llm_gateway_cache_saved_usd_total{{tenant="{t}"}} {u["saved_usd"]}')
+        body = "\n".join(lines) + "\n"
+        if gw.cfg.telemetry.prometheus:
+            from prometheus_client import REGISTRY, generate_latest
+
+            body += generate_latest(REGISTRY).decode()
+        return Response(body, media_type="text/plain; version=0.0.4")
 
     @app.get("/v1/gateway/stats")
     async def stats() -> Response:
@@ -637,6 +692,7 @@ def create_app(cfg: GatewayConfig | None = None) -> FastAPI:
             "usage": gw.ledger.snapshot(),
             "retry_budget": {"tokens": gw.budget.tokens, "spent": gw.budget.spent,
                              "denied": gw.budget.denied},
+            "version": __version__,
             "state_backend": gw.cfg.state.backend,
             "worker_pid": os.getpid(),
             "cache": {"exact_entries": gw.state.cache_size(),

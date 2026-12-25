@@ -1,0 +1,3 @@
+[main] direct-rate150 other_cpu=27.9%
+    rps=149.4 ttft p50=0.49940166604937986 p99=1.1336821417394098 lg_cpu={'mean': 101.0, 'max': 141.2} errors={}
+[main] mem1-rate150 other_cpu=41.4%

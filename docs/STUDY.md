@@ -416,7 +416,85 @@ redis-py's default connection pool raised "Too many connections". We switched
 to a blocking pool, made a store error return 503 instead of 500, and reran.
 The failed run was not kept.
 
-A2_RESULTS
+## A2. Workers sweep and repeats (AC power)
+
+**Setup.** Same mock profile, method and pairing as study A (60 s runs, first 15 s
+dropped, same seeds in direct and gateway runs of the same round). Changes: 6 load
+generator processes, 6 mock workers, a fresh Redis per gateway run (no
+persistence). Modes: `mem1` is the default single process with in-memory state;
+`redisN` is N workers with Redis state. Round 1 ran the sweep and the repeat set;
+rounds 2 and 3 ran the repeat set only. Order inside a round: by stream count, the
+direct run first. Raw: `results/A2/main/` (`report.json` holds every number below).
+Before every run we sampled other processes for 1 s (`contention_before`); during
+runs we estimate CPU used by everything outside the measured processes
+(`other_cpu_during_mean`): 89 to 265% of one core across the 31 runs.
+
+**Sweep (round 1).** Overhead is gateway minus direct per seed; "Errors" counts
+failed client requests in the window.
+
+| Streams | Gateway | Req/s (direct) | TTFT overhead p50 / p95 / p99 (ms) | Gateway CPU mean (%) | Redis CPU mean (%) | Load gen CPU mean (%) | System CPU mean (%) | Errors |
+|---|---|---|---|---|---|---|---|---|
+| 500 | mem1 | 129.6 (129.7) | 1.1 / 11.4 / 44.4 | 68.6 | - | 100.6 | 38.7 | 0 |
+| 500 | redis1 | 129.5 (129.7) | 2.0 / 33.0 / 96.0 | 74.4 | 0.9 | 105.4 | 36.4 | 0 |
+| 500 | redis2 | 129.6 (129.7) | 1.2 / 2.8 / 6.4 | 81.9 | 1.1 | 102.3 | 37.9 | 0 |
+| 500 | redis4 | 130.4 (129.7) | 1.1 / 2.4 / 3.1 | 100.3 | 1.2 | 106.4 | 51.6 | 0 |
+| 750 | mem1 | 192.1 (193.1) | 23.4 / 114.7 / 161.2 | 97.4 | - | 157.2 | 53.9 | 0 |
+| 1000 | redis1 | 246.3 (259.4) | 159.9 / 331.5 / 453.7 | 99.3 | 1.4 | 105.2 | 47.3 | 0 |
+| 1000 | redis2 | 259.2 (259.4) | 2.3 / 11.5 / 43.9 | 158.9 | 2.3 | 220.4 | 68.3 | 0 |
+| 1000 | redis4 | 259.2 (259.4) | 1.8 / 4.0 / 9.3 | 208.1 | 2.6 | 229.2 | 66.2 | 0 |
+| 2000 | redis1 | 289.8 (516.5) | 514.7 / 3280.6 / 12042.0 | 96.6 | 1.6 | 71.7 | 34.5 | 1872 |
+| 2000 | redis2 | 484.3 (516.5) | 212.3 / 406.1 / 544.9 | 192.1 | 3.7 | 199.4 | 79.1 | 1 |
+| 2000 | redis4 | 507.5 (516.5) | 43.5 / 141.9 / 240.3 | 307.1 | 3.4 | 296.1 | 98.4 | 1 |
+
+**Repeats.** Mean, then min to max over 3 rounds.
+
+| Config | Runs | Req/s | Req/s vs direct (%) | TTFT overhead p50 (ms) | TTFT overhead p95 (ms) | TTFT overhead p99 (ms) | Gateway CPU mean (%) | System CPU mean (%) |
+|---|---|---|---|---|---|---|---|---|
+| mem1-c500 | 3 | 129.6 (129.6 to 129.6) | -0.03 (-0.06 to 0.00) | 1.0 (0.9 to 1.1) | 6.2 (3.4 to 11.4) | 24.7 (14.4 to 44.4) | 65.3 (63.5 to 68.6) | 36.1 (31.0 to 38.7) |
+| mem1-c750 | 3 | 191.3 (191.0 to 192.1) | -0.93 (-1.18 to -0.54) | 42.3 (23.4 to 54.0) | 150.1 (114.7 to 173.2) | 180.8 (161.2 to 196.4) | 98.8 (97.4 to 99.5) | 49.0 (45.7 to 53.9) |
+| redis4-c1000 | 3 | 259.3 (259.2 to 259.4) | -0.03 (-0.05 to 0.00) | 1.8 (1.8 to 1.8) | 4.1 (4.0 to 4.1) | 10.3 (9.3 to 11.7) | 209.9 (205.2 to 216.6) | 70.5 (66.2 to 73.5) |
+| redis4-c2000 | 3 | 506.8 (504.4 to 508.4) | -1.87 (-2.33 to -1.55) | 46.1 (41.8 to 53.0) | 150.0 (135.9 to 172.3) | 247.3 (228.0 to 273.4) | 310.7 (305.8 to 319.2) | 98.0 (97.7 to 98.4) |
+| direct-c500 | 3 | 129.7 (129.6 to 129.7) | n/a | n/a | n/a | n/a | n/a | 30.3 (24.9 to 37.3) |
+| direct-c750 | 3 | 193.1 (193.1 to 193.2) | n/a | n/a | n/a | n/a | n/a | 36.9 (33.3 to 40.9) |
+| direct-c1000 | 3 | 259.4 (259.3 to 259.4) | n/a | n/a | n/a | n/a | n/a | 42.2 (39.5 to 45.8) |
+| direct-c2000 | 3 | 516.5 (516.4 to 516.5) | n/a | n/a | n/a | n/a | n/a | 63.6 (60.7 to 65.1) |
+
+**Reading.**
+- The load generator was not the bottleneck: the direct runs held 516.5 req/s at
+  2,000 streams in all 3 rounds with TTFT matching the profile, and the load
+  generator used 316.9 to 319.8% of a core on average (peak 343.9%) across 6
+  processes, so no process was near a full core. We did not stop any sweep.
+- **4 workers at 1,000 streams:** p99 TTFT overhead 10.3 ms (9.3 to 11.7 over 3
+  runs), median 1.8 ms, throughput equal to direct within 0.05%. Gateway CPU about
+  2.1 cores, Redis 2.6% of a core.
+- **4 workers at 2,000 streams:** the whole machine is saturated (system CPU 97.7 to
+  98.4% of all 10 cores; gateway, mock, load generator and other agents compete).
+  p99 overhead 247.3 ms (228.0 to 273.4), throughput 1.87% below direct. This is a
+  machine limit as much as a gateway limit; we cannot separate the two here.
+- **1 worker, Redis vs memory:** at 500 streams Redis mode costs CPU (74.4% vs
+  68.6% of a core in round 1) and its p99 was higher in that run (96.0 vs 44.4 ms).
+  At 1,000 streams one Redis-mode worker saturates (99.3% CPU, p50 overhead
+  159.9 ms); at 2,000 it falls over: 1,872 client errors (connection errors and
+  503s from the rate-limit store timing out on the overloaded loop).
+- **2 workers** hold 1,000 streams (p99 43.9 ms) but not 2,000 (p99 544.9 ms).
+- **Single process (memory, the round-1 configuration):** 500 streams p99 24.7 ms
+  mean (14.4 to 44.4); 750 streams p99 180.8 ms (161.2 to 196.4) at 98.8% of a core.
+  Round 1 measured 31.3 and 180.9 ms on battery with 4 load-generator processes.
+
+## B repeats (AC power)
+
+Scenarios 2 and 3 of study B, 3 more runs each (`results/B/rep1` to `rep3`):
+
+| Scenario | Runs | Success (%) | TTFT p50 (ms) | TTFT p99 (ms) | Observed fault rate (%) |
+|---|---|---|---|---|---|
+| err10_fallback_off | 3 | 90.50 (90.08 to 90.86) | 503.4 (501.2 to 505.8) | 1143.5 (1137.4 to 1152.0) | 9.49 (9.13 to 9.91) |
+| err10_fallback_on | 3 | 99.91 (99.91 to 99.91) | 517.4 (516.1 to 518.9) | 2615.5 (2585.7 to 2630.6) | 9.31 (9.13 to 9.56) |
+
+Fallback raised success from 90.50% to 99.91% (mean of 3 runs each). The round-1
+run (89.06% and 99.91%) falls inside or close to these ranges.
+
+OPEN_RESULTS
+
 
 ## Threats to validity
 

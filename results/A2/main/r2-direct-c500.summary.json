@@ -1,0 +1,128 @@
+{
+  "file": "~/Development/llm-gateway-bench/results/A2/main/r2-direct-c500.jsonl",
+  "concurrency": 500,
+  "requests_total": 7893,
+  "requests_in_window": 5836,
+  "window_s": 45.0,
+  "success_in_window": 5836,
+  "success_rate_in_window": 1.0,
+  "rps_completed": 129.6888888888889,
+  "tokens_per_s_delivered": 27215.355555555554,
+  "ttft_s": {
+    "p50": 0.5000487084616907,
+    "p95": 0.8836050314712338,
+    "p99": 1.1453851648228004,
+    "mean": 0.5325849082026021,
+    "n": 5836
+  },
+  "total_s": {
+    "p50": 2.8439851044968236,
+    "p95": 10.153568448018632,
+    "p99": 15.956657498341494,
+    "mean": 3.835312757073293,
+    "n": 5836
+  },
+  "errors": {},
+  "label": "r2-direct-c500",
+  "mode": "direct",
+  "workers": 0,
+  "level": 500,
+  "rate": null,
+  "resources": {
+    "system_cpu_pct": {
+      "mean": 29.0,
+      "max": 38.2
+    },
+    "load1": {
+      "mean": 4.4,
+      "max": 5.0
+    },
+    "mem_available_mb": {
+      "mean": 4246.2,
+      "max": 4360.2
+    },
+    "mock_cpu_pct": {
+      "mean": 61.1,
+      "max": 71.1
+    },
+    "mock_max_proc_cpu_pct": {
+      "mean": 19.4,
+      "max": 22.9
+    },
+    "mock_rss_mb": {
+      "mean": 201.4,
+      "max": 202.1
+    },
+    "loadgen_cpu_pct": {
+      "mean": 133.1,
+      "max": 156.7
+    },
+    "loadgen_max_proc_cpu_pct": {
+      "mean": 22.8,
+      "max": 27.1
+    },
+    "loadgen_rss_mb": {
+      "mean": 295.4,
+      "max": 297.5
+    },
+    "other_cpu_pct_est": {
+      "mean": 96.0,
+      "max": 187.0
+    }
+  },
+  "contention_before": {
+    "other_cpu_pct_total": 21.9,
+    "cpu_probe_s": 0.169,
+    "top": [
+      {
+        "name": "Google Chrome",
+        "cpu_pct": 13.5
+      },
+      {
+        "name": "Python",
+        "cpu_pct": 0.9
+      },
+      {
+        "name": "mongod",
+        "cpu_pct": 0.8
+      },
+      {
+        "name": "com.apple.WebKit.WebContent",
+        "cpu_pct": 0.8
+      },
+      {
+        "name": "logioptionsplus_agent",
+        "cpu_pct": 0.4
+      },
+      {
+        "name": "Epson Scanner Monitor",
+        "cpu_pct": 0.4
+      },
+      {
+        "name": "Agent",
+        "cpu_pct": 0.4
+      },
+      {
+        "name": "2.1.353",
+        "cpu_pct": 0.4
+      }
+    ],
+    "load_avg": [
+      5.80322265625,
+      6.30224609375,
+      7.87109375
+    ],
+    "logical_cpus": 10
+  },
+  "gateway_stats_one_worker": null,
+  "power_before": {
+    "source": "AC",
+    "charge_pct": 37,
+    "low_power_mode": 0
+  },
+  "power_after": {
+    "source": "AC",
+    "charge_pct": 39,
+    "low_power_mode": 0
+  }
+}

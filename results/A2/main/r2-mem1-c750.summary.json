@@ -1,0 +1,182 @@
+{
+  "file": "~/Development/llm-gateway-bench/results/A2/main/r2-mem1-c750.jsonl",
+  "concurrency": 750,
+  "requests_total": 11645,
+  "requests_in_window": 8598,
+  "window_s": 45.0,
+  "success_in_window": 8598,
+  "success_rate_in_window": 1.0,
+  "rps_completed": 191.06666666666666,
+  "tokens_per_s_delivered": 40690.13333333333,
+  "ttft_s": {
+    "p50": 0.5701172080007382,
+    "p95": 0.984132070603664,
+    "p99": 1.214267893033686,
+    "mean": 0.6027077004585836,
+    "n": 8598
+  },
+  "total_s": {
+    "p50": 2.932322603999637,
+    "p95": 10.311581862575256,
+    "p99": 16.101600823506597,
+    "mean": 3.9322172615864277,
+    "n": 8598
+  },
+  "errors": {},
+  "label": "r2-mem1-c750",
+  "mode": "mem1",
+  "workers": 1,
+  "level": 750,
+  "rate": null,
+  "resources": {
+    "system_cpu_pct": {
+      "mean": 45.7,
+      "max": 54.3
+    },
+    "load1": {
+      "mean": 4.6,
+      "max": 4.9
+    },
+    "mem_available_mb": {
+      "mean": 3931.2,
+      "max": 3994.7
+    },
+    "mock_cpu_pct": {
+      "mean": 61.6,
+      "max": 68.6
+    },
+    "mock_max_proc_cpu_pct": {
+      "mean": 22.1,
+      "max": 24.2
+    },
+    "mock_rss_mb": {
+      "mean": 174.2,
+      "max": 175.2
+    },
+    "gateway_cpu_pct": {
+      "mean": 99.5,
+      "max": 99.6
+    },
+    "gateway_max_proc_cpu_pct": {
+      "mean": 99.5,
+      "max": 99.6
+    },
+    "gateway_rss_mb": {
+      "mean": 145.2,
+      "max": 152.0
+    },
+    "loadgen_cpu_pct": {
+      "mean": 121.9,
+      "max": 127.6
+    },
+    "loadgen_max_proc_cpu_pct": {
+      "mean": 20.7,
+      "max": 21.8
+    },
+    "loadgen_rss_mb": {
+      "mean": 272.2,
+      "max": 290.2
+    },
+    "other_cpu_pct_est": {
+      "mean": 174.0,
+      "max": 252.2
+    }
+  },
+  "contention_before": {
+    "other_cpu_pct_total": 179.8,
+    "cpu_probe_s": 0.182,
+    "top": [
+      {
+        "name": "mediaanalysisd",
+        "cpu_pct": 97.8
+      },
+      {
+        "name": "Google Chrome Helper (Aperitif Renderer)",
+        "cpu_pct": 40.7
+      },
+      {
+        "name": "Google Chrome",
+        "cpu_pct": 23.5
+      },
+      {
+        "name": "spotlightknowledged",
+        "cpu_pct": 6.5
+      },
+      {
+        "name": "cfprefsd",
+        "cpu_pct": 1.5
+      },
+      {
+        "name": "Google Chrome Helper (Aperitif)",
+        "cpu_pct": 1.3
+      },
+      {
+        "name": "Python",
+        "cpu_pct": 0.9
+      },
+      {
+        "name": "fontd",
+        "cpu_pct": 0.8
+      }
+    ],
+    "load_avg": [
+      4.66845703125,
+      4.87158203125,
+      6.7734375
+    ],
+    "logical_cpus": 10
+  },
+  "gateway_stats_one_worker": {
+    "stats": {
+      "requests": 11645,
+      "rejected_rate_limit": 0,
+      "cache_exact_hits": 0,
+      "cache_semantic_hits": 0,
+      "cache_misses": 11645,
+      "upstream_attempts": 11645,
+      "upstream_failures": 0,
+      "fallback_successes": 0,
+      "failed_requests": 0,
+      "midstream_failures": 0,
+      "idempotent_replays": 0,
+      "idempotency_conflicts": 0,
+      "client_disconnects": 0,
+      "cache_coalesced": 0
+    },
+    "usage": {
+      "default": {
+        "requests": 11645,
+        "upstream_calls_billed": 11645,
+        "cache_hits": 0,
+        "input_tokens": 174575,
+        "output_tokens": 2473770,
+        "cost_usd": 1.2543425000000012,
+        "saved_usd": 0.0
+      }
+    },
+    "retry_budget": {
+      "tokens": 100.0,
+      "spent": 0,
+      "denied": 0
+    },
+    "state_backend": "memory",
+    "worker_pid": 97033,
+    "cache": {
+      "exact_entries": 11645,
+      "semantic_entries": 0,
+      "embedder": null
+    },
+    "idempotency_jobs": 0,
+    "spans_exported": 23280
+  },
+  "power_before": {
+    "source": "AC",
+    "charge_pct": 43,
+    "low_power_mode": 0
+  },
+  "power_after": {
+    "source": "AC",
+    "charge_pct": 44,
+    "low_power_mode": 0
+  }
+}
