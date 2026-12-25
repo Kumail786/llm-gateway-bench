@@ -384,7 +384,7 @@ writes, which are priced differently from plain input. Raw: `results/smoke/main/
 # Round 2 (2026-12-24/25): workers, repeats, open loop, coalescing
 
 Round 1 above is kept as it ran. Round 2 adds a multi-worker mode, repeats,
-an open-loop test and request coalescing. Code: commit `dafaf4f` and later
+an open-loop test and request coalescing. Code: commit `9a87ded` and later
 (sampler and report additions only after that). Redis 8.0.3 (Homebrew,
 already installed), redis-py 8.2.1. Settings changed from round 1: 6 load
 generator processes and 6 mock workers (was 4 and 4), so the client and mock
@@ -534,6 +534,12 @@ building up). Raw: `results/OPEN/main/`.
 
 
 # Round 3 (2026-12-25): soak, million-scale cache replay, labelled semantic hits
+
+Repository note: to keep the repository small, raw per-request files are committed
+gzipped, and the uncompressed copies were removed from git history (commit hashes
+changed on 2026-12-25; the round-1 study A commit `51102ec` is unchanged).
+Two unused fields were dropped from the A, A2 and OPEN raw files
+(`results/RAW_FILES_SLIMMED.json` lists the original SHA-256 of each).
 
 Timed runs in round 3 hold the shared CPU lock (`~/Development/.cpu-bench.lock`,
 see `scripts/with_cpu_lock.sh`): other agents run benchmarks on this machine too.
