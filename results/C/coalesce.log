@@ -1,0 +1,21 @@
+{
+  "name": "replay-full-exact-coalesce",
+  "source": "wildchat_s0_replay.jsonl",
+  "requests": 59385,
+  "wall_s": 27.105081796646118,
+  "concurrency": 4,
+  "semantic": false,
+  "threshold": null,
+  "embedder": null,
+  "cache_states": {
+    "miss": 51651,
+    "hit-coalesced": 693,
+    "hit-exact": 7041
+  },
+  "exact_hit_rate": 0.11856529426622885,
+  "coalesced_hit_rate": 0.011669613538772418,
+  "semantic_hit_rate": 0.0,
+  "total_hit_rate": 0.13023490780500127,
+  "errors": 0,
+  "exact_hits_same_hashed_ip_as_first_sender": 3813
+}

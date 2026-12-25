@@ -1,0 +1,155 @@
+{
+  "file": "~/Development/llm-gateway-bench/results/A2/main/r2-mem1-c500.jsonl",
+  "concurrency": 500,
+  "requests_total": 7889,
+  "requests_in_window": 5833,
+  "window_s": 45.0,
+  "success_in_window": 5833,
+  "success_rate_in_window": 1.0,
+  "rps_completed": 129.62222222222223,
+  "tokens_per_s_delivered": 27194.577777777777,
+  "ttft_s": {
+    "p50": 0.501730082964059,
+    "p95": 0.8865693753585219,
+    "p99": 1.1475397914508365,
+    "mean": 0.5341013347945168,
+    "n": 5833
+  },
+  "total_s": {
+    "p50": 2.844963415991515,
+    "p95": 10.153485666576307,
+    "p99": 15.958925666403976,
+    "mean": 3.835500913541394,
+    "n": 5833
+  },
+  "errors": {},
+  "label": "r2-mem1-c500",
+  "mode": "mem1",
+  "workers": 1,
+  "level": 500,
+  "rate": null,
+  "resources": {
+    "system_cpu_pct": {
+      "mean": 32.1,
+      "max": 39.6
+    },
+    "load1": {
+      "mean": 3.6,
+      "max": 3.9
+    },
+    "mem_available_mb": {
+      "mean": 4744.2,
+      "max": 4909.5
+    },
+    "mock_cpu_pct": {
+      "mean": 35.6,
+      "max": 38.1
+    },
+    "mock_rss_mb": {
+      "mean": 157.7,
+      "max": 158.6
+    },
+    "gateway_cpu_pct": {
+      "mean": 64.6,
+      "max": 68.7
+    },
+    "gateway_rss_mb": {
+      "mean": 111.8,
+      "max": 116.6
+    },
+    "loadgen_cpu_pct": {
+      "mean": 95.4,
+      "max": 104.0
+    },
+    "loadgen_rss_mb": {
+      "mean": 257.8,
+      "max": 264.3
+    }
+  },
+  "contention_before": {
+    "other_cpu_pct_total": 211.1,
+    "top": [
+      {
+        "name": "mediaanalysisd",
+        "cpu_pct": 98.3
+      },
+      {
+        "name": "triald",
+        "cpu_pct": 31.9
+      },
+      {
+        "name": "cloudd",
+        "cpu_pct": 18.1
+      },
+      {
+        "name": "com.docker.backend",
+        "cpu_pct": 10.4
+      },
+      {
+        "name": "Google Chrome",
+        "cpu_pct": 8.2
+      },
+      {
+        "name": "tccd",
+        "cpu_pct": 6.8
+      },
+      {
+        "name": "AMPLibraryAgent",
+        "cpu_pct": 4.8
+      },
+      {
+        "name": "Finder",
+        "cpu_pct": 4.7
+      }
+    ],
+    "load_avg": [
+      3.37548828125,
+      5.17578125,
+      4.6796875
+    ],
+    "logical_cpus": 10
+  },
+  "gateway_stats_one_worker": {
+    "stats": {
+      "requests": 7889,
+      "rejected_rate_limit": 0,
+      "cache_exact_hits": 0,
+      "cache_semantic_hits": 0,
+      "cache_misses": 7889,
+      "upstream_attempts": 7889,
+      "upstream_failures": 0,
+      "fallback_successes": 0,
+      "failed_requests": 0,
+      "midstream_failures": 0,
+      "idempotent_replays": 0,
+      "idempotency_conflicts": 0,
+      "client_disconnects": 0,
+      "cache_coalesced": 0
+    },
+    "usage": {
+      "default": {
+        "requests": 7889,
+        "upstream_calls_billed": 7889,
+        "cache_hits": 0,
+        "input_tokens": 118235,
+        "output_tokens": 1665468,
+        "cost_usd": 0.8445574999999961,
+        "saved_usd": 0.0
+      }
+    },
+    "retry_budget": {
+      "tokens": 100.0,
+      "spent": 0,
+      "denied": 0
+    },
+    "state_backend": "memory",
+    "worker_pid": 84443,
+    "cache": {
+      "exact_entries": 7889,
+      "semantic_entries": 0,
+      "embedder": null
+    },
+    "idempotency_jobs": 0,
+    "spans_exported": 15776
+  }
+}

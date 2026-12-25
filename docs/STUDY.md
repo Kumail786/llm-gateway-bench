@@ -380,6 +380,43 @@ $0.0069657 per call, $0.0662966 in total, using the Haiku 5.5 list price for
 all input tokens. That is not a real bill: the CLI reports prompt-cache reads and
 writes, which are priced differently from plain input. Raw: `results/smoke/main/smoke.json`.
 
+# Round 2 (2026-12-24/25): workers, repeats, open loop, coalescing
+
+Round 1 above is kept as it ran. Round 2 adds a multi-worker mode, repeats,
+an open-loop test and request coalescing. Code: commit `dafaf4f` and later
+(sampler and report additions only after that). Redis 8.0.3 (Homebrew,
+already installed), redis-py 8.2.1. Settings changed from round 1: 6 load
+generator processes and 6 mock workers (was 4 and 4), so the client and mock
+have more headroom at 2,000 streams.
+
+## Multi-worker mode
+
+`--workers N` runs N uvicorn workers. It requires `state.backend: redis`;
+memory stays the default and refuses to start with more than one worker. What
+moves to Redis and what stays per worker is in
+[ARCHITECTURE.md](ARCHITECTURE.md#state-and-workers).
+
+**Tests** (`tests/test_shared_state.py`, a throwaway `redis-server` per test
+session, two gateway instances sharing only Redis):
+rate limit shared across workers; a 40-request burst split over two workers
+admits exactly the bucket size (10); an idempotent retry on the other worker
+is replayed and billed once; three joins on the other worker while the first
+call is still waiting for its first token share one upstream call; a key
+reused with another body gets 422 across workers; a clean failure can be
+retried on the other worker; the exact cache is shared; and the same request
+sequence gives the same status codes on memory and Redis backends.
+
+**Rate limiting across real worker processes** (Study D rerun with 4 workers
+and Redis, `results/D/workers4/`): 611 admitted vs a theoretical maximum of
+615.3; at most 150 admitted in any 1 s window (bound 150) and at most 350 in
+any 5 s window (bound 350); the other tenant had 0 of 119 rejected; 0 errors.
+The first attempt of this run returned 380 HTTP 500s in the burst phase:
+redis-py's default connection pool raised "Too many connections". We switched
+to a blocking pool, made a store error return 503 instead of 500, and reran.
+The failed run was not kept.
+
+A2_RESULTS
+
 ## Threats to validity
 
 - **Mock, not a model.** The upstream is a mock with assumed timing. Real

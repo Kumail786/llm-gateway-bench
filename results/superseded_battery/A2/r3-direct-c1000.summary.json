@@ -1,0 +1,105 @@
+{
+  "file": "~/Development/llm-gateway-bench/results/A2/main/r3-direct-c1000.jsonl",
+  "concurrency": 1000,
+  "requests_total": 15747,
+  "requests_in_window": 11672,
+  "window_s": 45.0,
+  "success_in_window": 11672,
+  "success_rate_in_window": 1.0,
+  "rps_completed": 259.3777777777778,
+  "tokens_per_s_delivered": 54975.35555555556,
+  "ttft_s": {
+    "p50": 0.5013626870058943,
+    "p95": 0.889613235744764,
+    "p99": 1.1233604603534324,
+    "mean": 0.5326120663495896,
+    "n": 11672
+  },
+  "total_s": {
+    "p50": 2.866953645978356,
+    "p95": 10.263992893762763,
+    "p99": 15.995372286454058,
+    "mean": 3.8579093200796812,
+    "n": 11672
+  },
+  "errors": {},
+  "label": "r3-direct-c1000",
+  "mode": "direct",
+  "workers": 0,
+  "level": 1000,
+  "rate": null,
+  "resources": {
+    "system_cpu_pct": {
+      "mean": 31.9,
+      "max": 41.0
+    },
+    "load1": {
+      "mean": 3.6,
+      "max": 4.4
+    },
+    "mem_available_mb": {
+      "mean": 5120.9,
+      "max": 5138.3
+    },
+    "mock_cpu_pct": {
+      "mean": 71.4,
+      "max": 73.5
+    },
+    "mock_rss_mb": {
+      "mean": 224.2,
+      "max": 225.1
+    },
+    "loadgen_cpu_pct": {
+      "mean": 159.2,
+      "max": 162.4
+    },
+    "loadgen_rss_mb": {
+      "mean": 314.6,
+      "max": 318.9
+    }
+  },
+  "contention_before": {
+    "other_cpu_pct_total": 22.1,
+    "top": [
+      {
+        "name": "Google Chrome",
+        "cpu_pct": 7.4
+      },
+      {
+        "name": "Terminal",
+        "cpu_pct": 2.2
+      },
+      {
+        "name": "WhatsApp",
+        "cpu_pct": 1.8
+      },
+      {
+        "name": "logioptionsplus_agent",
+        "cpu_pct": 1.7
+      },
+      {
+        "name": "2.1.353",
+        "cpu_pct": 1.7
+      },
+      {
+        "name": "Python",
+        "cpu_pct": 1.1
+      },
+      {
+        "name": "mongod",
+        "cpu_pct": 0.6
+      },
+      {
+        "name": "WindowManager",
+        "cpu_pct": 0.6
+      }
+    ],
+    "load_avg": [
+      3.38818359375,
+      3.93798828125,
+      4.265625
+    ],
+    "logical_cpus": 10
+  },
+  "gateway_stats_one_worker": null
+}

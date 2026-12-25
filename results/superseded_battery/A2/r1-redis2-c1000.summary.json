@@ -1,0 +1,163 @@
+{
+  "file": "~/Development/llm-gateway-bench/results/A2/main/r1-redis2-c1000.jsonl",
+  "concurrency": 1000,
+  "requests_total": 15733,
+  "requests_in_window": 11666,
+  "window_s": 45.0,
+  "success_in_window": 11666,
+  "success_rate_in_window": 1.0,
+  "rps_completed": 259.24444444444447,
+  "tokens_per_s_delivered": 54928.73333333333,
+  "ttft_s": {
+    "p50": 0.5048014579806477,
+    "p95": 0.8944864162476733,
+    "p99": 1.1270211977884173,
+    "mean": 0.5364357028873112,
+    "n": 11666
+  },
+  "total_s": {
+    "p50": 2.8705700625141617,
+    "p95": 10.273951613999088,
+    "p99": 16.000022151679154,
+    "mean": 3.861133599328479,
+    "n": 11666
+  },
+  "errors": {},
+  "label": "r1-redis2-c1000",
+  "mode": "redis2",
+  "workers": 2,
+  "level": 1000,
+  "rate": null,
+  "resources": {
+    "system_cpu_pct": {
+      "mean": 62.5,
+      "max": 68.5
+    },
+    "load1": {
+      "mean": 5.1,
+      "max": 6.0
+    },
+    "mem_available_mb": {
+      "mean": 4760.2,
+      "max": 4781.6
+    },
+    "mock_cpu_pct": {
+      "mean": 97.1,
+      "max": 105.2
+    },
+    "mock_rss_mb": {
+      "mean": 231.8,
+      "max": 233.4
+    },
+    "redis_cpu_pct": {
+      "mean": 2.4,
+      "max": 2.7
+    },
+    "redis_rss_mb": {
+      "mean": 20.1,
+      "max": 27.7
+    },
+    "gateway_cpu_pct": {
+      "mean": 159.6,
+      "max": 167.2
+    },
+    "gateway_rss_mb": {
+      "mean": 292.9,
+      "max": 295.6
+    },
+    "loadgen_cpu_pct": {
+      "mean": 224.8,
+      "max": 231.4
+    },
+    "loadgen_rss_mb": {
+      "mean": 314.9,
+      "max": 320.2
+    }
+  },
+  "contention_before": {
+    "other_cpu_pct_total": 44.5,
+    "top": [
+      {
+        "name": "Google Chrome",
+        "cpu_pct": 15.0
+      },
+      {
+        "name": "Finder",
+        "cpu_pct": 5.6
+      },
+      {
+        "name": "2.1.358",
+        "cpu_pct": 3.6
+      },
+      {
+        "name": "2.1.358",
+        "cpu_pct": 2.4
+      },
+      {
+        "name": "Terminal",
+        "cpu_pct": 1.9
+      },
+      {
+        "name": "logioptionsplus_agent",
+        "cpu_pct": 1.5
+      },
+      {
+        "name": "WhatsApp",
+        "cpu_pct": 1.5
+      },
+      {
+        "name": "Python",
+        "cpu_pct": 1.2
+      }
+    ],
+    "load_avg": [
+      3.892578125,
+      4.240234375,
+      3.5478515625
+    ],
+    "logical_cpus": 10
+  },
+  "gateway_stats_one_worker": {
+    "stats": {
+      "requests": 8791,
+      "rejected_rate_limit": 0,
+      "cache_exact_hits": 0,
+      "cache_semantic_hits": 0,
+      "cache_misses": 8791,
+      "upstream_attempts": 8791,
+      "upstream_failures": 0,
+      "fallback_successes": 0,
+      "failed_requests": 0,
+      "midstream_failures": 0,
+      "idempotent_replays": 0,
+      "idempotency_conflicts": 0,
+      "client_disconnects": 0,
+      "cache_coalesced": 0
+    },
+    "usage": {
+      "default": {
+        "requests": 8791,
+        "upstream_calls_billed": 8791,
+        "cache_hits": 0,
+        "input_tokens": 131805,
+        "output_tokens": 1839017,
+        "cost_usd": 0.9326889999999961,
+        "saved_usd": 0.0
+      }
+    },
+    "retry_budget": {
+      "tokens": 100.0,
+      "spent": 0,
+      "denied": 0
+    },
+    "state_backend": "redis",
+    "worker_pid": 81989,
+    "cache": {
+      "exact_entries": -1,
+      "semantic_entries": 0,
+      "embedder": null
+    },
+    "idempotency_jobs": 0,
+    "spans_exported": 17566
+  }
+}

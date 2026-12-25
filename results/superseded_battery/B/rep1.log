@@ -1,0 +1,5 @@
+[B] err10_fallback_off
+{"logical_success_rate": 0.8976226993865031, "duplicate_billed_logical": 0, "first_attempt_success_rate": 0.8976226993865031}
+[B] err10_fallback_on
+{"logical_success_rate": 0.9987239472564866, "duplicate_billed_logical": 0, "first_attempt_success_rate": 0.9987239472564866}
+[B] done: ~/Development/llm-gateway-bench/results/B/rep1

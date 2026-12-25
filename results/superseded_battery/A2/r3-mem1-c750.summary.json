@@ -1,0 +1,155 @@
+{
+  "file": "~/Development/llm-gateway-bench/results/A2/main/r3-mem1-c750.jsonl",
+  "concurrency": 750,
+  "requests_total": 11746,
+  "requests_in_window": 8676,
+  "window_s": 45.0,
+  "success_in_window": 8676,
+  "success_rate_in_window": 1.0,
+  "rps_completed": 192.8,
+  "tokens_per_s_delivered": 41090.311111111114,
+  "ttft_s": {
+    "p50": 0.51220404196647,
+    "p95": 0.9041209162387531,
+    "p99": 1.162739135499578,
+    "mean": 0.5453881682910147,
+    "n": 8676
+  },
+  "total_s": {
+    "p50": 2.8897029580257367,
+    "p95": 10.25595926072856,
+    "p99": 16.085070927496417,
+    "mean": 3.889880854735651,
+    "n": 8676
+  },
+  "errors": {},
+  "label": "r3-mem1-c750",
+  "mode": "mem1",
+  "workers": 1,
+  "level": 750,
+  "rate": null,
+  "resources": {
+    "system_cpu_pct": {
+      "mean": 40.4,
+      "max": 50.1
+    },
+    "load1": {
+      "mean": 3.4,
+      "max": 3.7
+    },
+    "mem_available_mb": {
+      "mean": 5015.3,
+      "max": 5035.2
+    },
+    "mock_cpu_pct": {
+      "mean": 61.4,
+      "max": 64.0
+    },
+    "mock_rss_mb": {
+      "mean": 211.8,
+      "max": 212.8
+    },
+    "gateway_cpu_pct": {
+      "mean": 95.6,
+      "max": 98.3
+    },
+    "gateway_rss_mb": {
+      "mean": 145.3,
+      "max": 152.2
+    },
+    "loadgen_cpu_pct": {
+      "mean": 149.6,
+      "max": 156.3
+    },
+    "loadgen_rss_mb": {
+      "mean": 310.0,
+      "max": 314.0
+    }
+  },
+  "contention_before": {
+    "other_cpu_pct_total": 156.4,
+    "top": [
+      {
+        "name": "pmset",
+        "cpu_pct": 99.9
+      },
+      {
+        "name": "tail",
+        "cpu_pct": 19.7
+      },
+      {
+        "name": "Google Chrome",
+        "cpu_pct": 13.5
+      },
+      {
+        "name": "2.1.353",
+        "cpu_pct": 10.7
+      },
+      {
+        "name": "Terminal",
+        "cpu_pct": 5.0
+      },
+      {
+        "name": "logioptionsplus_agent",
+        "cpu_pct": 1.5
+      },
+      {
+        "name": "WhatsApp",
+        "cpu_pct": 1.2
+      },
+      {
+        "name": "mongod",
+        "cpu_pct": 0.7
+      }
+    ],
+    "load_avg": [
+      2.2734375,
+      3.92138671875,
+      4.29296875
+    ],
+    "logical_cpus": 10
+  },
+  "gateway_stats_one_worker": {
+    "stats": {
+      "requests": 11746,
+      "rejected_rate_limit": 0,
+      "cache_exact_hits": 0,
+      "cache_semantic_hits": 0,
+      "cache_misses": 11746,
+      "upstream_attempts": 11746,
+      "upstream_failures": 0,
+      "fallback_successes": 0,
+      "failed_requests": 0,
+      "midstream_failures": 0,
+      "idempotent_replays": 0,
+      "idempotency_conflicts": 0,
+      "client_disconnects": 0,
+      "cache_coalesced": 0
+    },
+    "usage": {
+      "default": {
+        "requests": 11746,
+        "upstream_calls_billed": 11746,
+        "cache_hits": 0,
+        "input_tokens": 176090,
+        "output_tokens": 2491504,
+        "cost_usd": 1.2633609999999995,
+        "saved_usd": 0.0
+      }
+    },
+    "retry_budget": {
+      "tokens": 100.0,
+      "spent": 0,
+      "denied": 0
+    },
+    "state_backend": "memory",
+    "worker_pid": 86182,
+    "cache": {
+      "exact_entries": 11746,
+      "semantic_entries": 0,
+      "embedder": null
+    },
+    "idempotency_jobs": 0,
+    "spans_exported": 23474
+  }
+}

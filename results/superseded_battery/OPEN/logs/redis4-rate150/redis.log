@@ -1,0 +1,8 @@
+87932:C 25 Dec 2026 14:52:24.720 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+87932:C 25 Dec 2026 14:52:24.720 * Redis version=8.0.3, bits=64, commit=00000000, modified=1, pid=87932, just started
+87932:C 25 Dec 2026 14:52:24.720 * Configuration loaded
+87932:M 25 Dec 2026 14:52:24.721 * monotonic clock: POSIX clock_gettime
+87932:M 25 Dec 2026 14:52:24.723 * Running mode=standalone, port=6390.
+87932:M 25 Dec 2026 14:52:24.724 # WARNING: The TCP backlog setting of 511 cannot be enforced because kern.ipc.somaxconn is set to the lower value of 128.
+87932:M 25 Dec 2026 14:52:24.725 * Server initialized
+87932:M 25 Dec 2026 14:52:24.726 * Ready to accept connections tcp

@@ -195,11 +195,14 @@ def run(a) -> None:
     name = f"replay-{a.replay}-{'semantic' if a.semantic else 'exact'}"
     if a.semantic:
         name += f"-t{a.threshold}"
+    if a.coalesce:
+        name += "-coalesce"
     run_dir = RESULTS / (a.tag or "runs")
     run_dir.mkdir(parents=True, exist_ok=True)
     cfg = gw_config(run_dir / f"{name}.gateway.yaml",
                     cache={"exact_enabled": True, "semantic_enabled": a.semantic,
                            "semantic_threshold": a.threshold, "embedder": a.embedder,
+                           "coalesce": a.coalesce,
                            "ttl_s": 10 ** 9, "max_entries": 10 ** 7},
                     tenants={"default": {"requests_per_s": 100000, "burst": 100000}})
     stack = Stack(run_dir / "logs" / name)
@@ -224,8 +227,10 @@ def run(a) -> None:
         "threshold": a.threshold if a.semantic else None, "embedder": stats["cache"]["embedder"],
         "cache_states": dict(states),
         "exact_hit_rate": states.get("hit-exact", 0) / n,
+        "coalesced_hit_rate": states.get("hit-coalesced", 0) / n,
         "semantic_hit_rate": states.get("hit-semantic", 0) / n,
-        "total_hit_rate": (states.get("hit-exact", 0) + states.get("hit-semantic", 0)) / n,
+        "total_hit_rate": (states.get("hit-exact", 0) + states.get("hit-semantic", 0)
+                           + states.get("hit-coalesced", 0)) / n,
         "errors": sum(1 for r in recs if r["status"] != 200),
         "gateway_stats": stats,
     }
@@ -298,7 +303,8 @@ def cost(a) -> None:
         for model, (pin, pout) in PRICES.items():
             costs = np.array([(r["prompt_tokens"] * pin + r["response_tokens"] * pout) / 1e6
                               for r in rows])
-            miss = np.array([rec["cache"] not in ("hit-exact", "hit-semantic") for rec in recs])
+            miss = np.array([rec["cache"] not in ("hit-exact", "hit-semantic", "hit-coalesced")
+                             for rec in recs])
             before = costs.sum() / len(rows) * 1000
             after = costs[miss].sum() / len(rows) * 1000
             res[model] = {"usd_per_1k_before": before, "usd_per_1k_after": after,
@@ -324,6 +330,7 @@ def add_parsers(sub) -> None:
     r.add_argument("--embedder", default="fastembed")
     r.add_argument("--concurrency", type=int, default=4)
     r.add_argument("--limit", type=int, default=0)
+    r.add_argument("--coalesce", action="store_true")
     r.add_argument("--tag")
     c = sub.add_parser("c-cost")
     c.add_argument("--tag")

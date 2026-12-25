@@ -1,0 +1,30 @@
+[main] r1-direct-c500 other_cpu=43.7%
+    rps=129.7 ttft p50=0.4998507500276901 p99=1.145597553160042 lg_cpu={'mean': 117.2, 'max': 146.2} errors={}
+[main] r1-mem1-c500 other_cpu=27.1%
+    rps=129.7 ttft p50=0.5021233539737295 p99=1.149102614790899 lg_cpu={'mean': 98.3, 'max': 118.1} errors={}
+[main] r1-redis1-c500 other_cpu=53.6%
+    rps=129.6 ttft p50=0.5019482090137899 p99=1.1462246913393028 lg_cpu={'mean': 96.4, 'max': 109.4} errors={}
+[main] r1-redis2-c500 other_cpu=73.7%
+    rps=129.6 ttft p50=0.5011744580115192 p99=1.1469898995943375 lg_cpu={'mean': 97.6, 'max': 112.9} errors={}
+[main] r1-redis4-c500 other_cpu=43.9%
+    rps=129.6 ttft p50=0.5011180209985469 p99=1.1458931192196906 lg_cpu={'mean': 98.8, 'max': 118.3} errors={}
+[main] r1-direct-c750 other_cpu=39.6%
+    rps=193.2 ttft p50=0.5019763124873862 p99=1.1432129167666425 lg_cpu={'mean': 126.5, 'max': 132.4} errors={}
+[main] r1-mem1-c750 other_cpu=38.9%
+    rps=192.6 ttft p50=0.5152939380204771 p99=1.160596235198319 lg_cpu={'mean': 151.0, 'max': 162.0} errors={}
+[main] r1-direct-c1000 other_cpu=72.2%
+    rps=259.4 ttft p50=0.5013114170287736 p99=1.1230279529979459 lg_cpu={'mean': 159.3, 'max': 169.4} errors={}
+[main] r1-redis4-c1000 other_cpu=31.0%
+    rps=259.4 ttft p50=0.5036656250013039 p99=1.125374066282529 lg_cpu={'mean': 230.4, 'max': 238.6} errors={}
+[main] r1-redis1-c1000 other_cpu=29.2%
+    rps=246.0 ttft p50=0.7168679169844836 p99=1.3728388655860906 lg_cpu={'mean': 107.1, 'max': 116.7} errors={}
+[main] r1-redis2-c1000 other_cpu=44.5%
+    rps=259.2 ttft p50=0.5048014579806477 p99=1.1270211977884173 lg_cpu={'mean': 224.8, 'max': 231.4} errors={}
+[main] r1-direct-c2000 other_cpu=59.0%
+    rps=516.5 ttft p50=0.5002126669860445 p99=1.125614816811866 lg_cpu={'mean': 325.8, 'max': 356.2} errors={}
+[main] r1-redis4-c2000 other_cpu=28.7%
+    rps=507.4 ttft p50=0.5615589794761036 p99=1.202310806539607 lg_cpu={'mean': 297.0, 'max': 328.4} errors={'http_504': 1}
+[main] r1-redis1-c2000 other_cpu=30.8%
+    rps=285.6 ttft p50=1.039172895514639 p99=14.583170167516801 lg_cpu={'mean': 73.8, 'max': 94.5} errors={'conn:ClientConnectorError': 1565, 'http_503': 33, 'http_504': 1}
+[main] r1-redis2-c2000 other_cpu=33.1%
+    rps=483.2 ttft p50=0.7758774590329267 p99=1.5298110949946584 lg_cpu={'mean': 198.7, 'max': 217.3} errors={'http_504': 1}

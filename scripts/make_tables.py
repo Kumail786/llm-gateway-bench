@@ -147,8 +147,94 @@ def table_d(tag="main"):
         print(f"| {w} | {v['max_admitted']} | {_trunc(v['bound_burst_plus_rate_w'], 0)} |")
 
 
+def _rng(g, scale=1.0, nd=1):
+    """mean (min to max) over repeats, truncated."""
+    if not g:
+        return "n/a"
+    if g["n"] == 1:
+        return _trunc(g["mean"] * scale, nd)
+    return f"{_trunc(g['mean'] * scale, nd)} ({_trunc(g['min'] * scale, nd)} to {_trunc(g['max'] * scale, nd)})"
+
+
+def table_a2(tag="main"):
+    rp = R / "A2" / tag / "report.json"
+    rep = json.loads(rp.read_text())
+    runs = {r["label"]: r for r in rep["runs"]}
+    print("\n### A2. Workers sweep (round 1 runs; overhead paired with the direct run of the same round)\n")
+    print("| Streams | Gateway | Req/s (direct) | TTFT overhead p50 / p95 / p99 (ms) | Gateway CPU mean (%) | Redis CPU mean (%) | Load gen CPU mean (%) | System CPU mean (%) | Errors |")
+    print("|---|---|---|---|---|---|---|---|---|")
+    for lvl in (500, 750, 1000, 2000):
+        for mode in ("mem1", "redis1", "redis2", "redis4"):
+            r = runs.get(f"r1-{mode}-c{lvl}")
+            if not r:
+                continue
+            p = r["paired"]["ttft_diff_s"]
+            res = r["resources"]
+
+            def m(k, res=res):
+                v = res.get(k)
+                return "-" if not v else _trunc(v["mean"], 1)
+            err = sum(r["errors"].values())
+            print(f"| {lvl} | {mode} | {_trunc(r['rps'], 1)} ({_trunc(r['direct_rps'], 1)}) | "
+                  f"{ms(p['p50'])} / {ms(p['p95'])} / {ms(p['p99'])} | {m('gateway_cpu_pct')} | "
+                  f"{m('redis_cpu_pct')} | {m('loadgen_cpu_pct')} | {m('system_cpu_pct')} | {err} |")
+    print("\n### A2. Repeats (mean, min to max over rounds)\n")
+    print("| Config | Runs | Req/s | Req/s vs direct (%) | TTFT overhead p50 (ms) | TTFT overhead p95 (ms) | TTFT overhead p99 (ms) | Gateway CPU mean (%) | System CPU mean (%) |")
+    print("|---|---|---|---|---|---|---|---|---|")
+    for k in ("mem1-c500", "mem1-c750", "redis4-c1000", "redis4-c2000", "direct-c500", "direct-c750",
+              "direct-c1000", "direct-c2000"):
+        g = rep["by_config"].get(k)
+        if not g:
+            continue
+        print(f"| {k} | {g['rps']['n']} | {_rng(g['rps'])} | {_rng(g.get('rps_vs_direct_pct'), 1, 2)} | "
+              f"{_rng(g.get('overhead_ttft_p50'), 1000)} | {_rng(g.get('overhead_ttft_p95'), 1000)} | "
+              f"{_rng(g.get('overhead_ttft_p99'), 1000)} | {_rng(g.get('gateway_cpu_mean'))} | "
+              f"{_rng(g.get('system_cpu_mean'))} |")
+
+
+def table_open(tag="main"):
+    d = R / "OPEN" / tag
+    sums = [json.loads(p.read_text()) for p in d.glob("*.summary.json")]
+    print("\n### Open loop (Poisson arrivals, 60 s, first 15 s dropped)\n")
+    print("| Offered req/s | Mode | Completed req/s | Success | TTFT p50 / p99 (ms) | TTFT p50 by third of window (ms) | Peak in flight | Errors | Gateway CPU mean (%) |")
+    print("|---|---|---|---|---|---|---|---|---|")
+    order = {"direct": 0, "mem1": 1, "redis4": 2}
+    for s in sorted(sums, key=lambda s: (s["rate"], order.get(s["mode"], 9))):
+        t = s["ttft_s"]
+        th = " / ".join(ms(x["p50"]) for x in s["ttft_s_by_third"])
+        g = s["resources"].get("gateway_cpu_pct")
+        errs = ", ".join(f"{k}: {v}" for k, v in s["errors"].items()) or "0"
+        sr = "n/a" if s["success_rate"] is None else f"{_trunc(s['success_rate'] * 100, 2)}%"
+        print(f"| {int(s['rate'])} | {s['mode']} | {_trunc(s['completed_rps'], 1)} | {sr} | "
+              f"{ms(t['p50'])} / {ms(t['p99'])} | {th} | {s['peak_inflight_sum_over_procs']} | {errs} | "
+              f"{'-' if not g else _trunc(g['mean'], 1)} |")
+
+
+def table_b_repeats():
+    import statistics
+    rows = {}
+    for i in (1, 2, 3):
+        f = R / "B" / f"rep{i}" / "summary.json"
+        if not f.exists():
+            continue
+        for r in json.loads(f.read_text())["runs"]:
+            rows.setdefault(r["name"], []).append(r)
+    if not rows:
+        return
+    print("\n### B. Repeats (3 runs each; mean, min to max)\n")
+    print("| Scenario | Runs | Success (%) | TTFT p50 (ms) | TTFT p99 (ms) | Observed fault rate (%) |")
+    print("|---|---|---|---|---|---|")
+    for name, rs in rows.items():
+        def g(vals):
+            return {"n": len(vals), "mean": statistics.fmean(vals), "min": min(vals), "max": max(vals)}
+        print(f"| {name} | {len(rs)} | {_rng(g([r['logical_success_rate'] * 100 for r in rs]), 1, 2)} | "
+              f"{_rng(g([r['ttft_s_success']['p50'] for r in rs]), 1000)} | "
+              f"{_rng(g([r['ttft_s_success']['p99'] for r in rs]), 1000)} | "
+              f"{_rng(g([r['upstream_fault_rate_observed'] * 100 for r in rs]), 1, 2)} |")
+
+
 if __name__ == "__main__":
-    for fn in (table_a, table_b, table_c, table_d):
+    for fn in (table_a, table_b, table_c, table_d, table_a2, table_b_repeats, table_open):
         try:
             fn()
         except FileNotFoundError as e:

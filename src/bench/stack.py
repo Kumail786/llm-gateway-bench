@@ -154,19 +154,26 @@ class Sampler(threading.Thread):
             row: dict = {"t": time.time(), "system_cpu_pct": psutil.cpu_percent(None),
                          "load1": os.getloadavg()[0],
                          "mem_available_mb": psutil.virtual_memory().available / 2**20}
+            ours = 0.0
             for g, fn in self.groups.items():
-                cpu = rss = 0.0
+                cpu = rss = top = 0.0
                 for pid in fn():
                     p = self._proc(pid)
                     if p is None:
                         continue
                     try:
-                        cpu += p.cpu_percent(None)
+                        c = p.cpu_percent(None)
+                        cpu += c
+                        top = max(top, c)
                         rss += p.memory_info().rss
                     except psutil.NoSuchProcess:
                         pass
                 row[f"{g}_cpu_pct"] = cpu
+                row[f"{g}_max_proc_cpu_pct"] = top  # busiest single process in the group
                 row[f"{g}_rss_mb"] = rss / 2**20
+                ours += cpu
+            # Everything else on the machine during the run (other agents' builds etc.).
+            row["other_cpu_pct_est"] = max(0.0, row["system_cpu_pct"] * psutil.cpu_count() - ours)
             self.samples.append(row)
 
     def stop(self) -> list[dict]:
@@ -195,6 +202,34 @@ def contention_snapshot(exclude: set[int], top: int = 8) -> dict:
             "load_avg": os.getloadavg(), "logical_cpus": psutil.cpu_count()}
 
 
+def power_source() -> dict:
+    """macOS power state: AC or battery, charge, and Low Power Mode."""
+    out = {}
+    try:
+        batt = subprocess.run(["pmset", "-g", "batt"], capture_output=True, text=True,
+                              timeout=5).stdout
+        out["source"] = "AC" if "AC Power" in batt else ("battery" if "Battery Power" in batt
+                                                         else "unknown")
+        import re
+
+        m = re.search(r"(\d+)%", batt)
+        out["charge_pct"] = int(m.group(1)) if m else None
+        lp = subprocess.run(["pmset", "-g"], capture_output=True, text=True, timeout=5).stdout
+        m = re.search(r"lowpowermode\s+(\d)", lp)
+        out["low_power_mode"] = int(m.group(1)) if m else None
+    except Exception:  # noqa: BLE001
+        out["source"] = "unknown"
+    return out
+
+
+def require_ac() -> dict:
+    """Load tests must not run on battery: a draining battery made one round unreliable."""
+    p = power_source()
+    if p.get("source") == "battery":
+        raise RuntimeError(f"on battery power ({p}); plug in before running load tests")
+    return p
+
+
 def machine_info() -> dict:
     def sh(cmd: list[str]) -> str:
         try:
@@ -212,4 +247,5 @@ def machine_info() -> dict:
         "os": f"{platform.system()} {platform.mac_ver()[0] or platform.release()}",
         "python": platform.python_version(),
         "fd_limit": resource.getrlimit(resource.RLIMIT_NOFILE),
+        "power": power_source(),
     }

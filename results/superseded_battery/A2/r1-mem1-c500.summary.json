@@ -1,0 +1,155 @@
+{
+  "file": "~/Development/llm-gateway-bench/results/A2/main/r1-mem1-c500.jsonl",
+  "concurrency": 500,
+  "requests_total": 7891,
+  "requests_in_window": 5836,
+  "window_s": 45.0,
+  "success_in_window": 5836,
+  "success_rate_in_window": 1.0,
+  "rps_completed": 129.6888888888889,
+  "tokens_per_s_delivered": 27207.755555555555,
+  "ttft_s": {
+    "p50": 0.5021233539737295,
+    "p95": 0.8872305730037624,
+    "p99": 1.149102614790899,
+    "mean": 0.5342586033295473,
+    "n": 5836
+  },
+  "total_s": {
+    "p50": 2.844597145507578,
+    "p95": 10.153865333486465,
+    "p99": 15.95683184615916,
+    "mean": 3.835690816789308,
+    "n": 5836
+  },
+  "errors": {},
+  "label": "r1-mem1-c500",
+  "mode": "mem1",
+  "workers": 1,
+  "level": 500,
+  "rate": null,
+  "resources": {
+    "system_cpu_pct": {
+      "mean": 35.4,
+      "max": 62.7
+    },
+    "load1": {
+      "mean": 4.6,
+      "max": 5.0
+    },
+    "mem_available_mb": {
+      "mean": 5335.9,
+      "max": 5388.9
+    },
+    "mock_cpu_pct": {
+      "mean": 37.3,
+      "max": 47.5
+    },
+    "mock_rss_mb": {
+      "mean": 184.1,
+      "max": 200.8
+    },
+    "gateway_cpu_pct": {
+      "mean": 65.8,
+      "max": 75.1
+    },
+    "gateway_rss_mb": {
+      "mean": 115.6,
+      "max": 118.8
+    },
+    "loadgen_cpu_pct": {
+      "mean": 98.3,
+      "max": 118.1
+    },
+    "loadgen_rss_mb": {
+      "mean": 268.2,
+      "max": 299.5
+    }
+  },
+  "contention_before": {
+    "other_cpu_pct_total": 27.1,
+    "top": [
+      {
+        "name": "Google Chrome",
+        "cpu_pct": 6.7
+      },
+      {
+        "name": "Python",
+        "cpu_pct": 3.8
+      },
+      {
+        "name": "logioptionsplus_agent",
+        "cpu_pct": 1.6
+      },
+      {
+        "name": "WhatsApp",
+        "cpu_pct": 1.6
+      },
+      {
+        "name": "2.1.353",
+        "cpu_pct": 1.1
+      },
+      {
+        "name": "2.1.347",
+        "cpu_pct": 1.0
+      },
+      {
+        "name": "com.apple.WebKit.WebContent",
+        "cpu_pct": 0.9
+      },
+      {
+        "name": "Python",
+        "cpu_pct": 0.8
+      }
+    ],
+    "load_avg": [
+      4.21240234375,
+      2.615234375,
+      2.64892578125
+    ],
+    "logical_cpus": 10
+  },
+  "gateway_stats_one_worker": {
+    "stats": {
+      "requests": 7891,
+      "rejected_rate_limit": 0,
+      "cache_exact_hits": 0,
+      "cache_semantic_hits": 0,
+      "cache_misses": 7891,
+      "upstream_attempts": 7891,
+      "upstream_failures": 0,
+      "fallback_successes": 0,
+      "failed_requests": 0,
+      "midstream_failures": 0,
+      "idempotent_replays": 0,
+      "idempotency_conflicts": 0,
+      "client_disconnects": 0,
+      "cache_coalesced": 0
+    },
+    "usage": {
+      "default": {
+        "requests": 7891,
+        "upstream_calls_billed": 7891,
+        "cache_hits": 0,
+        "input_tokens": 118265,
+        "output_tokens": 1665924,
+        "cost_usd": 0.8447884999999961,
+        "saved_usd": 0.0
+      }
+    },
+    "retry_budget": {
+      "tokens": 100.0,
+      "spent": 0,
+      "denied": 0
+    },
+    "state_backend": "memory",
+    "worker_pid": 78511,
+    "cache": {
+      "exact_entries": 7891,
+      "semantic_entries": 0,
+      "embedder": null
+    },
+    "idempotency_jobs": 0,
+    "spans_exported": 15780
+  }
+}

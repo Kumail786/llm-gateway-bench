@@ -1,0 +1,16 @@
+[main] r3-direct-c500 other_cpu=30.0%
+    rps=129.7 ttft p50=0.4999828329891898 p99=1.1454627671325583 lg_cpu={'mean': 126.9, 'max': 154.2} errors={}
+[main] r3-mem1-c500 other_cpu=32.1%
+    rps=129.7 ttft p50=0.5012461045116652 p99=1.1464103245409198 lg_cpu={'mean': 92.7, 'max': 103.1} errors={}
+[main] r3-direct-c750 other_cpu=58.2%
+    rps=193.2 ttft p50=0.5022348534839693 p99=1.1441781099594663 lg_cpu={'mean': 128.2, 'max': 144.2} errors={}
+[main] r3-mem1-c750 other_cpu=156.4%
+    rps=192.8 ttft p50=0.51220404196647 p99=1.162739135499578 lg_cpu={'mean': 149.6, 'max': 156.3} errors={}
+[main] r3-direct-c1000 other_cpu=22.1%
+    rps=259.4 ttft p50=0.5013626870058943 p99=1.1233604603534324 lg_cpu={'mean': 159.2, 'max': 162.4} errors={}
+[main] r3-redis4-c1000 other_cpu=27.9%
+    rps=226.4 ttft p50=0.5711415210098494 p99=3.4476516829890866 lg_cpu={'mean': 196.6, 'max': 275.8} errors={}
+[main] r3-direct-c2000 other_cpu=22.9%
+    rps=417.0 ttft p50=0.9906997704820242 p99=5.814009802174394 lg_cpu={'mean': 306.0, 'max': 324.1} errors={}
+[main] r3-redis4-c2000 other_cpu=27.7%
+    rps=251.3 ttft p50=2.8265683330246247 p99=6.7196033699996836 lg_cpu={'mean': 110.4, 'max': 131.2} errors={'http_504': 3598, 'stream_error': 112}

@@ -1,0 +1,11 @@
+78862:C 25 Dec 2026 00:00:43.062 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+78862:C 25 Dec 2026 00:00:43.062 * Redis version=8.0.3, bits=64, commit=00000000, modified=1, pid=78862, just started
+78862:C 25 Dec 2026 00:00:43.062 * Configuration loaded
+78862:M 25 Dec 2026 00:00:43.063 * monotonic clock: POSIX clock_gettime
+78862:M 25 Dec 2026 00:00:43.063 * Running mode=standalone, port=6390.
+78862:M 25 Dec 2026 00:00:43.063 # WARNING: The TCP backlog setting of 511 cannot be enforced because kern.ipc.somaxconn is set to the lower value of 128.
+78862:M 25 Dec 2026 00:00:43.063 * Server initialized
+78862:M 25 Dec 2026 00:00:43.063 * Ready to accept connections tcp
+78862:signal-handler (1798138926) Received SIGTERM scheduling shutdown...
+78862:M 25 Dec 2026 00:02:06.128 * User requested shutdown...
+78862:M 25 Dec 2026 00:02:06.128 # Redis is now ready to exit, bye bye...

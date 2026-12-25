@@ -162,6 +162,9 @@ def cmd_a(a) -> None:
 
 def cmd_b(a) -> None:
     raise_fd_limit()
+    from .stack import require_ac
+
+    power = require_ac()
     run_dir = RESULTS / "B" / (a.tag or stamp())
     run_dir.mkdir(parents=True, exist_ok=True)
     scenarios = [
@@ -181,7 +184,8 @@ def cmd_b(a) -> None:
                 "= 1:1:1 (before first byte)", "gateway_ttft_timeout_s": 2.0, "mock_hang_s": 60,
                 "max_attempts": 3, "backoff": "full jitter, base 0.05 s, cap 1 s",
                 "retry_budget": "ratio 0.2, floor 10/s, max 100", "scenarios": [s[0] for s in scenarios],
-                "providers": "mock-a (OpenAI format) then mock-b (Anthropic format), same profile"}
+                "providers": "mock-a (OpenAI format) then mock-b (Anthropic format), same profile",
+                "power_at_start": power}
     write_json(run_dir / "settings.json", settings)
     summary = {"settings": settings, "runs": []}
     for name, err, fallback, idem, client in scenarios:

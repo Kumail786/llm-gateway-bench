@@ -1,0 +1,5 @@
+[main] direct-rate150 other_cpu=30.5%
+    rps=149.4 ttft p50=0.4997280840179883 p99=1.133393103254494 lg_cpu={'mean': 130.9, 'max': 155.8} errors={}
+[main] mem1-rate150 other_cpu=20.6%
+    rps=49.4 ttft p50=0.6340290415100753 p99=54.53330991235327 lg_cpu={'mean': 95.0, 'max': 154.7} errors={'http_504': 281, 'client_timeout': 4191, 'stream_error': 29}
+[main] redis4-rate150 other_cpu=84.8%

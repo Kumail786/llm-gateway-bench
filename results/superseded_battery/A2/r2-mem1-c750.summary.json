@@ -1,0 +1,155 @@
+{
+  "file": "~/Development/llm-gateway-bench/results/A2/main/r2-mem1-c750.jsonl",
+  "concurrency": 750,
+  "requests_total": 11744,
+  "requests_in_window": 8671,
+  "window_s": 45.0,
+  "success_in_window": 8671,
+  "success_rate_in_window": 1.0,
+  "rps_completed": 192.6888888888889,
+  "tokens_per_s_delivered": 41074.955555555556,
+  "ttft_s": {
+    "p50": 0.5130050419829786,
+    "p95": 0.9048678959952667,
+    "p99": 1.159288687596563,
+    "mean": 0.5455913168024927,
+    "n": 8671
+  },
+  "total_s": {
+    "p50": 2.8837584169814363,
+    "p95": 10.26777822949225,
+    "p99": 16.086027321196152,
+    "mean": 3.8913842374023377,
+    "n": 8671
+  },
+  "errors": {},
+  "label": "r2-mem1-c750",
+  "mode": "mem1",
+  "workers": 1,
+  "level": 750,
+  "rate": null,
+  "resources": {
+    "system_cpu_pct": {
+      "mean": 42.2,
+      "max": 54.8
+    },
+    "load1": {
+      "mean": 2.7,
+      "max": 3.3
+    },
+    "mem_available_mb": {
+      "mean": 4641.8,
+      "max": 4833.0
+    },
+    "mock_cpu_pct": {
+      "mean": 63.0,
+      "max": 67.4
+    },
+    "mock_rss_mb": {
+      "mean": 206.3,
+      "max": 216.1
+    },
+    "gateway_cpu_pct": {
+      "mean": 96.0,
+      "max": 98.0
+    },
+    "gateway_rss_mb": {
+      "mean": 143.3,
+      "max": 149.8
+    },
+    "loadgen_cpu_pct": {
+      "mean": 150.2,
+      "max": 157.2
+    },
+    "loadgen_rss_mb": {
+      "mean": 295.9,
+      "max": 311.9
+    }
+  },
+  "contention_before": {
+    "other_cpu_pct_total": 29.5,
+    "top": [
+      {
+        "name": "Google Chrome",
+        "cpu_pct": 15.0
+      },
+      {
+        "name": "Terminal",
+        "cpu_pct": 2.2
+      },
+      {
+        "name": "mongod",
+        "cpu_pct": 1.5
+      },
+      {
+        "name": "WhatsApp",
+        "cpu_pct": 1.4
+      },
+      {
+        "name": "Python",
+        "cpu_pct": 1.2
+      },
+      {
+        "name": "2.1.353",
+        "cpu_pct": 1.1
+      },
+      {
+        "name": "2.1.348",
+        "cpu_pct": 0.9
+      },
+      {
+        "name": "2.1.345",
+        "cpu_pct": 0.6
+      }
+    ],
+    "load_avg": [
+      2.65625,
+      4.16259765625,
+      4.3515625
+    ],
+    "logical_cpus": 10
+  },
+  "gateway_stats_one_worker": {
+    "stats": {
+      "requests": 11744,
+      "rejected_rate_limit": 0,
+      "cache_exact_hits": 0,
+      "cache_semantic_hits": 0,
+      "cache_misses": 11744,
+      "upstream_attempts": 11744,
+      "upstream_failures": 0,
+      "fallback_successes": 0,
+      "failed_requests": 0,
+      "midstream_failures": 0,
+      "idempotent_replays": 0,
+      "idempotency_conflicts": 0,
+      "client_disconnects": 0,
+      "cache_coalesced": 0
+    },
+    "usage": {
+      "default": {
+        "requests": 11744,
+        "upstream_calls_billed": 11744,
+        "cache_hits": 0,
+        "input_tokens": 176060,
+        "output_tokens": 2491260,
+        "cost_usd": 1.263236,
+        "saved_usd": 0.0
+      }
+    },
+    "retry_budget": {
+      "tokens": 100.0,
+      "spent": 0,
+      "denied": 0
+    },
+    "state_backend": "memory",
+    "worker_pid": 85120,
+    "cache": {
+      "exact_entries": 11744,
+      "semantic_entries": 0,
+      "embedder": null
+    },
+    "idempotency_jobs": 0,
+    "spans_exported": 23470
+  }
+}

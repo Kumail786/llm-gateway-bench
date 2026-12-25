@@ -1,0 +1,11 @@
+82703:C 25 Dec 2026 00:15:18.623 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+82703:C 25 Dec 2026 00:15:18.623 * Redis version=8.0.3, bits=64, commit=00000000, modified=1, pid=82703, just started
+82703:C 25 Dec 2026 00:15:18.623 * Configuration loaded
+82703:M 25 Dec 2026 00:15:18.623 * monotonic clock: POSIX clock_gettime
+82703:M 25 Dec 2026 00:15:18.623 * Running mode=standalone, port=6390.
+82703:M 25 Dec 2026 00:15:18.623 # WARNING: The TCP backlog setting of 511 cannot be enforced because kern.ipc.somaxconn is set to the lower value of 128.
+82703:M 25 Dec 2026 00:15:18.624 * Server initialized
+82703:M 25 Dec 2026 00:15:18.624 * Ready to accept connections tcp
+82703:signal-handler (1798139807) Received SIGTERM scheduling shutdown...
+82703:M 25 Dec 2026 00:16:47.064 * User requested shutdown...
+82703:M 25 Dec 2026 00:16:47.064 # Redis is now ready to exit, bye bye...

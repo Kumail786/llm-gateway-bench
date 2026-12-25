@@ -1,0 +1,204 @@
+{
+  "file": "~/Development/llm-gateway-bench/results/OPEN/main/mem1-rate150.jsonl",
+  "offered_rps": 150.0,
+  "arrivals_in_window": 6725,
+  "arrival_rps_in_window": 149.44444444444446,
+  "success_in_window": 2224,
+  "success_rate": 0.3307063197026022,
+  "completed_rps": 49.422222222222224,
+  "ttft_s": {
+    "p50": 0.6340290415100753,
+    "p95": 28.572280576717457,
+    "p99": 54.53330991235327,
+    "mean": 4.69311704547614,
+    "n": 2224
+  },
+  "total_s": {
+    "p50": 4.742504000023473,
+    "p95": 42.221607954424684,
+    "p99": 56.36764429590431,
+    "mean": 13.244805585126329,
+    "n": 2224
+  },
+  "ttft_s_by_third": [
+    {
+      "p50": 0.5704583335027564,
+      "p95": 4.857964724866895,
+      "p99": 54.26342834227483,
+      "mean": 2.6482966003657102,
+      "n": 1848
+    },
+    {
+      "p50": 1.4685025000362657,
+      "p95": 36.45655204999493,
+      "p99": 56.14804263603757,
+      "mean": 11.19500092822719,
+      "n": 295
+    },
+    {
+      "p50": 27.844864292012062,
+      "p95": 28.620913166960236,
+      "p99": 28.67745683323592,
+      "mean": 27.66561626958126,
+      "n": 81
+    }
+  ],
+  "send_lag_s": {
+    "p50": 50005.24786067009,
+    "p95": 50024.19462089539,
+    "p99": 50026.04321493149,
+    "mean": 31041.67673048732,
+    "n": 6725
+  },
+  "errors": {
+    "http_504": 281,
+    "client_timeout": 4191,
+    "stream_error": 29
+  },
+  "peak_inflight_sum_over_procs": 5074,
+  "label": "mem1-rate150",
+  "mode": "mem1",
+  "workers": 1,
+  "level": null,
+  "rate": 150.0,
+  "resources": {
+    "system_cpu_pct": {
+      "mean": 35.8,
+      "max": 53.5
+    },
+    "load1": {
+      "mean": 6.6,
+      "max": 28.7
+    },
+    "mem_available_mb": {
+      "mean": 5023.0,
+      "max": 5090.9
+    },
+    "mock_cpu_pct": {
+      "mean": 51.1,
+      "max": 121.1
+    },
+    "mock_max_proc_cpu_pct": {
+      "mean": 19.1,
+      "max": 47.7
+    },
+    "mock_rss_mb": {
+      "mean": 194.0,
+      "max": 203.4
+    },
+    "gateway_cpu_pct": {
+      "mean": 72.1,
+      "max": 97.1
+    },
+    "gateway_max_proc_cpu_pct": {
+      "mean": 72.1,
+      "max": 97.1
+    },
+    "gateway_rss_mb": {
+      "mean": 122.3,
+      "max": 141.2
+    },
+    "loadgen_cpu_pct": {
+      "mean": 95.0,
+      "max": 154.7
+    },
+    "loadgen_max_proc_cpu_pct": {
+      "mean": 17.6,
+      "max": 27.7
+    },
+    "loadgen_rss_mb": {
+      "mean": 280.7,
+      "max": 298.8
+    },
+    "other_cpu_pct_est": {
+      "mean": 139.6,
+      "max": 338.2
+    }
+  },
+  "contention_before": {
+    "other_cpu_pct_total": 20.6,
+    "top": [
+      {
+        "name": "Google Chrome",
+        "cpu_pct": 7.2
+      },
+      {
+        "name": "Terminal",
+        "cpu_pct": 2.1
+      },
+      {
+        "name": "WhatsApp",
+        "cpu_pct": 1.5
+      },
+      {
+        "name": "2.1.353",
+        "cpu_pct": 1.4
+      },
+      {
+        "name": "mongod",
+        "cpu_pct": 1.3
+      },
+      {
+        "name": "Python",
+        "cpu_pct": 1.3
+      },
+      {
+        "name": "logioptionsplus_agent",
+        "cpu_pct": 0.4
+      },
+      {
+        "name": "WindowManager",
+        "cpu_pct": 0.4
+      }
+    ],
+    "load_avg": [
+      2.47509765625,
+      2.466796875,
+      3.3759765625
+    ],
+    "logical_cpus": 10
+  },
+  "gateway_stats_one_worker": {
+    "stats": {
+      "requests": 4800,
+      "rejected_rate_limit": 0,
+      "cache_exact_hits": 0,
+      "cache_semantic_hits": 0,
+      "cache_misses": 4800,
+      "upstream_attempts": 5235,
+      "upstream_failures": 718,
+      "fallback_successes": 134,
+      "failed_requests": 283,
+      "midstream_failures": 30,
+      "idempotent_replays": 0,
+      "idempotency_conflicts": 0,
+      "client_disconnects": 54,
+      "cache_coalesced": 0
+    },
+    "usage": {
+      "default": {
+        "requests": 4800,
+        "upstream_calls_billed": 4517,
+        "cache_hits": 0,
+        "input_tokens": 67155,
+        "output_tokens": 909230,
+        "cost_usd": 0.46133050000000136,
+        "saved_usd": 0.0
+      }
+    },
+    "retry_budget": {
+      "tokens": 100.0,
+      "spent": 435,
+      "denied": 217
+    },
+    "state_backend": "memory",
+    "worker_pid": 87216,
+    "cache": {
+      "exact_entries": 4433,
+      "semantic_entries": 0,
+      "embedder": null
+    },
+    "idempotency_jobs": 0,
+    "spans_exported": 10031
+  }
+}

@@ -19,7 +19,7 @@ import time
 from pathlib import Path
 
 from . import analyze
-from .stack import Stack, contention_snapshot, machine_info, raise_fd_limit
+from .stack import Stack, contention_snapshot, machine_info, power_source, raise_fd_limit, require_ac
 
 RESULTS = Path(__file__).resolve().parents[2] / "results"
 MOCK_PROFILE = "configs/mock-realistic.yaml"
@@ -46,6 +46,7 @@ def run_one(run_dir: Path, label: str, mode: str, level: int | None = None,
     from .study import gw_stats, run_loadgen
 
     raise_fd_limit(65536)
+    power_before = require_ac()
     cfg, workers = _gw_cfg(run_dir, mode, label)
     stack = Stack(run_dir / "logs" / label)
     try:
@@ -81,7 +82,8 @@ def run_one(run_dir: Path, label: str, mode: str, level: int | None = None,
     s = analyze.summarize_open(out, WARMUP) if rate else analyze.summarize_load(out, WARMUP)
     s.update({"label": label, "mode": mode, "workers": workers, "level": level, "rate": rate,
               "resources": analyze.summarize_samples(samples, meta["start_at"], WARMUP, DURATION),
-              "contention_before": cont, "gateway_stats_one_worker": stats})
+              "contention_before": cont, "gateway_stats_one_worker": stats,
+              "power_before": power_before, "power_after": power_source()})
     (run_dir / f"{label}.summary.json").write_text(json.dumps(s, indent=2))
     lg = s["resources"].get("loadgen_cpu_pct", {})
     t = s["ttft_s"]
@@ -136,7 +138,16 @@ def cmd_a2_report(a) -> None:
     for label, s in sorted(sums.items()):
         rnd, mode, lvl = label.split("-")
         lvl_n = int(lvl[1:])
-        row = {"label": label, "round": int(rnd[1:]), "mode": mode, "level": lvl_n,
+        samples = json.loads((run_dir / f"{label}.samples.json").read_text())
+        meta = json.loads((run_dir / f"{label}.jsonl.meta.json").read_text())
+        lo, hi = meta["start_at"] + WARMUP, meta["start_at"] + DURATION
+        win = [x for x in samples if lo <= x["t"] <= hi]
+        others = [x["system_cpu_pct"] * 10 - sum(v for k, v in x.items()
+                                                  if k.endswith("_cpu_pct") and k != "system_cpu_pct"
+                                                  and "max_proc" not in k and k != "other_cpu_pct_est")
+                  for x in win]
+        row = {"other_cpu_during_mean": statistics.fmean(others) if others else None,
+               "label": label, "round": int(rnd[1:]), "mode": mode, "level": lvl_n,
                "rps": s["rps_completed"], "ttft": s["ttft_s"], "total": s["total_s"],
                "errors": s["errors"], "resources": s["resources"],
                "other_cpu_before": s["contention_before"]["other_cpu_pct_total"]}
@@ -173,7 +184,8 @@ def cmd_a2_report(a) -> None:
                                     for r in rs]),
              "system_cpu_mean": agg([r["resources"].get("system_cpu_pct", {}).get("mean")
                                      for r in rs]),
-             "other_cpu_before": agg([r["other_cpu_before"] for r in rs])}
+             "other_cpu_before": agg([r["other_cpu_before"] for r in rs]),
+             "other_cpu_during": agg([r["other_cpu_during_mean"] for r in rs])}
         if all("paired" in r for r in rs):
             for q in ("p50", "p95", "p99"):
                 g[f"overhead_ttft_{q}"] = agg([r["paired"]["ttft_diff_s"][q] for r in rs])

@@ -1,6 +1,6 @@
 # Architecture
 
-One Python process. FastAPI on uvicorn (uvloop, httptools) for the client side,
+One Python process by default, or N uvicorn workers sharing state in Redis. FastAPI on uvicorn (uvloop, httptools) for the client side,
 one shared aiohttp `ClientSession` for upstream calls.
 
 ```
@@ -74,12 +74,34 @@ client ──HTTP/SSE──▶ gateway ──HTTP/SSE──▶ provider A (OpenA
 The GenAI conventions are still marked "Development" upstream, so names may
 change.
 
-## State
+## State and workers
 
-All state is in process memory: token buckets, caches, idempotency jobs, cost
-ledger. That is why the gateway runs as one uvicorn worker. Running several
-workers needs a shared store (for example Redis with a Lua token bucket, and a
-Redis stream per idempotency job). This repo does not implement that.
+Two state backends with the same behaviour (`state.backend` in the config):
+
+| | `memory` (default) | `redis` |
+|---|---|---|
+| Workers | 1 only (`--workers > 1` refuses to start) | any number (`--workers N`) |
+| Token buckets | Python objects; atomic because one event loop | one Lua script per request: refill, check and take in a single atomic step, on Redis's clock (`TIME`), so all workers share one clock |
+| Exact cache | in-process LRU with TTL | `GET`/`SET EX`; eviction by Redis (`allkeys-lru` in the study) |
+| Idempotency | in-process job buffer | claim key `SET NX` = "body hash:job id"; the winning worker runs the call and mirrors events to a Redis stream in ~20 ms batches; a retry on another worker reads the stream from the start, then follows it live; a retry on the same worker reads the in-memory job |
+| Stays per worker | everything | semantic cache, retry budget, request coalescing, cost ledger and `/v1/gateway/stats` counters |
+
+Failure handling in `redis` mode: if the rate-limit script cannot run, the
+request gets `503` (fail closed); a cache read or write error counts as a miss.
+The connection pool blocks (up to 5 s) for a free connection instead of
+failing: a 1,000-request burst exhausted the default pool in the first test
+run and produced 380 `500`s; that run was discarded and the pool changed.
+
+If an idempotent job's owner dies mid-stream, followers on other workers give
+up after 120 s without new events. There is no takeover by another worker.
+
+**Request coalescing** (`cache.coalesce: true`, off by default): identical
+cacheable requests that arrive while the first copy is still running attach to
+its job instead of starting their own upstream call (`x-gateway-cache:
+hit-coalesced`). If the first copy fails before its first token, the waiting
+requests run their own attempts. It is per worker. With coalescing on, the
+upstream call is detached from the first client's connection, so it keeps
+running if that client leaves.
 
 ## Files
 
@@ -91,9 +113,10 @@ Redis stream per idempotency job). This repo does not implement that.
 | `src/gateway/ratelimit.py` | token buckets |
 | `src/gateway/cache.py` | exact and semantic caches, embedders |
 | `src/gateway/idempotency.py` | job buffer and store |
+| `src/gateway/state.py` | memory and Redis state backends |
 | `src/gateway/costs.py` | price table and ledger |
 | `src/gateway/telemetry.py` | OpenTelemetry setup |
 | `src/gateway/formats.py` | wire formats, SSE parsers and encoders |
 | `src/mockllm/server.py` | mock provider with timing and fault injection |
 | `src/bench/loadgen.py` | multi-process async load generator |
-| `src/bench/study.py`, `cache_study.py` | study runners |
+| `src/bench/study.py`, `cache_study.py`, `study2.py` | study runners (round 2: workers, repeats, open loop) |
