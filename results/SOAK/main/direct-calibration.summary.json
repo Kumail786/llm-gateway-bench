@@ -1,0 +1,107 @@
+{
+  "label": "direct-calibration",
+  "rate": 90.0,
+  "duration_s": 600.0,
+  "logical_requests": 54068,
+  "http_requests": 54068,
+  "logical_success_rate": 1.0,
+  "client_errors_all_attempts": {},
+  "client_retries": 0,
+  "idempotent_replays_seen": 0,
+  "overhead_first_attempt_single_upstream_attempt": {
+    "n": 54068,
+    "p50_ms": 0.7126405647473188,
+    "p95_ms": 1.724904191281301,
+    "p99_ms": 2.3001590668300382,
+    "p99.9_ms": 5.118124264534986,
+    "mean_ms": 0.7356363898116519
+  },
+  "upstream_faults_injected": {},
+  "upstream_billed_records": 54068,
+  "billed_logical_ids": 54068,
+  "duplicate_billed_logical_ids": 0,
+  "peak_inflight": 506,
+  "redis_used_memory_mb_max": null,
+  "redis_evicted_keys_max": null,
+  "series_window_s": 600.0,
+  "contention_before": {
+    "other_cpu_pct_total": 119.9,
+    "cpu_probe_s": 0.169,
+    "top": [
+      {
+        "name": "mediaanalysisd",
+        "cpu_pct": 70.4
+      },
+      {
+        "name": "2.1.358",
+        "cpu_pct": 11.0
+      },
+      {
+        "name": "mediaanalysisd-access",
+        "cpu_pct": 9.8
+      },
+      {
+        "name": "Google Chrome",
+        "cpu_pct": 7.5
+      },
+      {
+        "name": "Finder",
+        "cpu_pct": 4.2
+      },
+      {
+        "name": "2.1.353",
+        "cpu_pct": 2.2
+      },
+      {
+        "name": "2.1.358",
+        "cpu_pct": 1.8
+      },
+      {
+        "name": "Python",
+        "cpu_pct": 1.4
+      }
+    ],
+    "load_avg": [
+      3.69775390625,
+      4.759765625,
+      4.50244140625
+    ],
+    "logical_cpus": 10
+  },
+  "gateway_stats_one_worker": null,
+  "power_before": {
+    "source": "AC",
+    "charge_pct": 100,
+    "low_power_mode": 0
+  },
+  "power_after": {
+    "source": "AC",
+    "charge_pct": 100,
+    "low_power_mode": 0
+  },
+  "loadgen_args": {
+    "url": "http://127.0.0.1:9001/v1/chat/completions",
+    "format": "openai",
+    "model": "claude-haiku-5-5",
+    "concurrency": 100,
+    "duration": 600.0,
+    "ramp": 5.0,
+    "procs": 6,
+    "max_tokens": 1024,
+    "prompt": "Explain how a token bucket rate limiter works.",
+    "prompt_file": null,
+    "seed": "soak-direct-calibration",
+    "tenant": null,
+    "header": null,
+    "no_stream": false,
+    "requests_per_worker": 0,
+    "think_time": 0.0,
+    "client_retries": 0,
+    "client_timeout": 60.0,
+    "idempotency": false,
+    "drop_rate": 0.0,
+    "rate": 90.0,
+    "max_inflight": 6000,
+    "out": "~/Development/llm-gateway-bench/results_raw/soak/main/direct-calibration.jsonl"
+  }
+}

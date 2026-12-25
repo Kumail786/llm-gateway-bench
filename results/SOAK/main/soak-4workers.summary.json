@@ -1,0 +1,159 @@
+{
+  "label": "soak-4workers",
+  "rate": 90.0,
+  "duration_s": 11700.0,
+  "logical_requests": 1051296,
+  "http_requests": 1106349,
+  "logical_success_rate": 0.9998487581042828,
+  "client_errors_all_attempts": {
+    "client_drop": 54010,
+    "http_502": 1027,
+    "http_504": 131,
+    "http_429": 44
+  },
+  "client_retries": 55053,
+  "idempotent_replays_seen": 53885,
+  "overhead_first_attempt_single_upstream_attempt": {
+    "n": 945643,
+    "p50_ms": 2.2593094151166504,
+    "p95_ms": 5.741101466842429,
+    "p99_ms": 128.81886281235955,
+    "p99.9_ms": 232.7964043513163,
+    "mean_ms": 5.252185416311011
+  },
+  "upstream_faults_injected": {
+    "429": 39105,
+    "timeout": 39178,
+    "500": 39144
+  },
+  "upstream_billed_records": 1051265,
+  "billed_logical_ids": 1051265,
+  "duplicate_billed_logical_ids": 0,
+  "peak_inflight": 570,
+  "redis_used_memory_mb_max": 392.1198425292969,
+  "redis_evicted_keys_max": 0,
+  "series_window_s": 600.0,
+  "contention_before": {
+    "other_cpu_pct_total": 109.5,
+    "cpu_probe_s": 0.165,
+    "top": [
+      {
+        "name": "mediaanalysisd",
+        "cpu_pct": 68.1
+      },
+      {
+        "name": "Google Chrome",
+        "cpu_pct": 14.2
+      },
+      {
+        "name": "mediaanalysisd-access",
+        "cpu_pct": 11.2
+      },
+      {
+        "name": "2.1.353",
+        "cpu_pct": 1.4
+      },
+      {
+        "name": "Python",
+        "cpu_pct": 1.3
+      },
+      {
+        "name": "Terminal",
+        "cpu_pct": 1.0
+      },
+      {
+        "name": "Google Chrome Helper (Aperitif Renderer)",
+        "cpu_pct": 1.0
+      },
+      {
+        "name": "2.1.358",
+        "cpu_pct": 1.0
+      }
+    ],
+    "load_avg": [
+      6.19482421875,
+      5.48486328125,
+      4.93701171875
+    ],
+    "logical_cpus": 10
+  },
+  "gateway_stats_one_worker": {
+    "stats": {
+      "requests": 504952,
+      "rejected_rate_limit": 0,
+      "cache_exact_hits": 0,
+      "cache_semantic_hits": 0,
+      "cache_misses": 0,
+      "upstream_attempts": 533877,
+      "upstream_failures": 53934,
+      "fallback_successes": 47830,
+      "failed_requests": 551,
+      "midstream_failures": 0,
+      "idempotent_replays": 24458,
+      "idempotency_conflicts": 0,
+      "client_disconnects": 0,
+      "cache_coalesced": 0
+    },
+    "usage": {
+      "default": {
+        "requests": 504952,
+        "upstream_calls_billed": 479943,
+        "cache_hits": 0,
+        "input_tokens": 9089396,
+        "output_tokens": 101152397,
+        "cost_usd": 51.485138100004946,
+        "saved_usd": 0.0
+      }
+    },
+    "retry_budget": {
+      "tokens": 99.0,
+      "spent": 53383,
+      "denied": 0
+    },
+    "version": "0.2.0",
+    "state_backend": "redis",
+    "worker_pid": 38898,
+    "cache": {
+      "exact_entries": -1,
+      "semantic_entries": 0,
+      "embedder": null
+    },
+    "idempotency_jobs": 634,
+    "spans_exported": 1014371
+  },
+  "power_before": {
+    "source": "AC",
+    "charge_pct": 100,
+    "low_power_mode": 0
+  },
+  "power_after": {
+    "source": "AC",
+    "charge_pct": 100,
+    "low_power_mode": 0
+  },
+  "loadgen_args": {
+    "url": "http://127.0.0.1:8080/v1/chat/completions",
+    "format": "openai",
+    "model": "cheap",
+    "concurrency": 100,
+    "duration": 11700.0,
+    "ramp": 5.0,
+    "procs": 6,
+    "max_tokens": 1024,
+    "prompt": "Explain how a token bucket rate limiter works.",
+    "prompt_file": null,
+    "seed": "soak-soak-4workers",
+    "tenant": null,
+    "header": null,
+    "no_stream": false,
+    "requests_per_worker": 0,
+    "think_time": 0.0,
+    "client_retries": 2,
+    "client_timeout": 60.0,
+    "idempotency": true,
+    "drop_rate": 0.05,
+    "rate": 90.0,
+    "max_inflight": 6000,
+    "out": "~/Development/llm-gateway-bench/results_raw/soak/main/soak-4workers.jsonl"
+  }
+}

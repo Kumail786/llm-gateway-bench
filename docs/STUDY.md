@@ -540,7 +540,65 @@ see `scripts/with_cpu_lock.sh`): other agents run benchmarks on this machine too
 Round-2 runs started before 15:50 PKT did not use the lock (it did not exist yet);
 their contention is logged per run as before. All round-3 runs were on AC power.
 
-SOAK_RESULTS
+## Soak: 3 h 15 min, 1,051,296 requests, 10% upstream faults
+
+**Setup** (`python -m bench.study soak --rate 90 --duration 11700 --calibrate 600`).
+- Open loop, Poisson arrivals at 90 requests/s for 11,700 s, 6 load generator
+  processes. With about 3.8 s per request that is about 340 streams open at once
+  (peak 570 in flight).
+- Gateway: 4 workers, Redis state (fresh `redis-server`, `noeviction`, 3 GB cap),
+  idempotency on (TTL 600 s, events mirrored to Redis every 100 ms), exact cache off.
+- Upstream: two mock providers (6 and 3 workers), each failing 10% of requests
+  before the first byte (429, 500, 60 s hang, 1:1:1). Gateway TTFT timeout 2 s,
+  fallback A, B, A.
+- Clients: an `Idempotency-Key` per logical request; 5% of streams are dropped by
+  the client after 1 to 40 tokens and retried (up to 2 retries).
+- Held the shared CPU lock for the whole run; AC power, battery 100%.
+- **Overhead method without a paired run:** the mock's time to first token is a pure
+  function of the request seed, so we recompute the intended TTFT offline and
+  subtract it from the measured one. Only first client attempts that needed a
+  single upstream attempt count (945,643 requests), so fallback time is excluded.
+  A 10-minute direct run (no gateway) at the same rate measures what this method
+  reports with no gateway in the path.
+
+**Results** (`results/SOAK/main/`; the 540 MB raw client file and the provider
+ledgers are not committed: checksums in `raw_files_not_committed.txt`, a 1% sample
+in `soak-4workers.sample1pct.jsonl.gz`).
+
+| | Value |
+|---|---|
+| Logical requests | 1,051,296 |
+| HTTP requests (with client retries) | 1,106,349 |
+| Logical success | 99.98% (159 failed after all client retries) |
+| Upstream faults injected | 117,427 (10.04% of upstream attempts) |
+| Client drops, then retried | 54,010; 53,885 retries were served as idempotent replays |
+| Billed upstream responses | 1,051,265, every one for a different logical request |
+| **Logical requests billed more than once** | **0** |
+| TTFT overhead p50 / p95 / p99 / p99.9 | 2.25 / 5.74 / 128.8 / 232.7 ms |
+| Same method, direct (no gateway), 54,068 requests | 0.71 / 1.72 / 2.30 / 5.11 ms |
+| Gateway memory (master + 4 workers, max per 10 min) | 454.0 and 438.3 MB in the first two windows, then 391.4 to 412.8 MB to the end |
+| Redis used memory | 330.7 MB after 10 min, then 374.1 to 392.1 MB; 0 keys evicted |
+| Gateway CPU (10-min means) | 95.7% to 131.0% of one core |
+| CPU of everything outside the measured processes (10-min means) | 198.7% to 302.1% of one core |
+
+Per-10-minute series (overhead percentiles, success, CPU, memory, Redis):
+`soak-4workers.timeseries.json`.
+
+**Reading.**
+- No leak: gateway memory did not grow after the first 20 minutes, and Redis used
+  memory stayed flat once the 600 s idempotency TTL reached steady state. Redis's
+  RSS did grow (118.7 to 404.5 MB) while its used memory stayed flat, which looks
+  like allocator fragmentation; it would need watching in a longer run.
+- No drift: the p99 overhead moved between 92.9 and 157.6 ms from window to window
+  with no upward trend.
+- Zero duplicate billing over 1.05 million requests and 54,010 client drops.
+- The p99 overhead (128.8 ms) is much higher than in the closed-loop 4-worker runs
+  without idempotency or faults (10.3 ms at 1,000 streams), while the median is
+  close (2.25 ms). This run differs in idempotency (a Redis claim per request and
+  stream mirroring), fault handling and background load (2 to 3 cores of other
+  processes). We did not isolate which one causes the tail. It should not be
+  quoted as the gateway's overhead without that caveat.
+
 
 ## C1M. Cache replay of the full public WildChat-1M
 

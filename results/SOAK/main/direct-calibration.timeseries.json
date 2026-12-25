@@ -1,0 +1,20 @@
+[
+  {
+    "window": 0,
+    "t_start_s": 0.0,
+    "http_requests": 54068,
+    "http_success_rate": 1.0,
+    "overhead_p50_ms": 0.7126405647473188,
+    "overhead_p95_ms": 1.724904191281301,
+    "overhead_p99_ms": 2.3001590668300382,
+    "overhead_p99.9_ms": 5.118124264534986,
+    "mock_cpu_mean": 37.90034071550256,
+    "mock_rss_mb_mean": 136.04517142248721,
+    "mock_rss_mb_max": 197.671875,
+    "loadgen_cpu_mean": 82.80954003407155,
+    "loadgen_rss_mb_mean": 212.41263841567292,
+    "loadgen_rss_mb_max": 296.0625,
+    "system_cpu_mean": 38.009369676320276,
+    "other_cpu_est_mean": 259.3838160136286
+  }
+]

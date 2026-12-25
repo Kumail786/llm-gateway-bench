@@ -1,0 +1,28 @@
+[
+  {
+    "window": 0,
+    "t_start_s": 0.0,
+    "http_requests": 1830,
+    "http_success_rate": 0.9606557377049181,
+    "overhead_p50_ms": 2.6104121623728993,
+    "overhead_p95_ms": 4.578293750150174,
+    "overhead_p99_ms": 7.709050581068267,
+    "overhead_p99.9_ms": 39.45122629335479,
+    "gateway_cpu_mean": 33.651948051948054,
+    "gateway_rss_mb_mean": 359.6487418831169,
+    "gateway_rss_mb_max": 394.5625,
+    "mock_cpu_mean": 12.205194805194804,
+    "mock_rss_mb_mean": 217.80296266233765,
+    "mock_rss_mb_max": 283.09375,
+    "loadgen_cpu_mean": 23.810389610389606,
+    "loadgen_rss_mb_mean": 233.4640827922078,
+    "loadgen_rss_mb_max": 290.59375,
+    "redis_cpu_mean": 1.9129870129870128,
+    "redis_rss_mb_mean": 14.198051948051948,
+    "redis_rss_mb_max": 18.484375,
+    "system_cpu_mean": 32.797402597402595,
+    "other_cpu_est_mean": 256.39350649350644,
+    "redis_used_memory_mb_max": 11.022537231445312,
+    "redis_keys_max": 4936
+  }
+]

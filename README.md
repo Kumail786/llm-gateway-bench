@@ -21,7 +21,7 @@ never rounded up.
 | Overhead, 4 workers, 1,000 concurrent streams | p99 time-to-first-token overhead 10.3 ms (9.3 to 11.7 over 3 runs), median 1.8 ms, throughput equal to direct within 0.05% | A2 repeats |
 | Overhead, 1 process, 500 / 750 streams | p99 24.7 ms / 180.8 ms (means of 3 runs); one process saturates one core at about 750 streams | A2 repeats |
 | 2,000 streams, 4 workers | p99 overhead 247.3 ms (3 runs); the whole 10-core machine was at 98% CPU, so this is a machine limit as much as a gateway one | A2 repeats |
-| Soak | SOAK_HEADLINE | Round 3 soak |
+| Soak, 3 h 15 min, 4 workers, 10% upstream faults, idempotency on | 1,051,296 requests, 99.98% success, 0 requests billed twice, no memory growth; TTFT overhead p50 2.25 ms, p99 128.8 ms (tail cause not isolated) | Round 3 soak |
 | Fallback with 10% upstream errors | success 90.50% without fallback, 99.91% with it (3 runs each); p99 TTFT 1.1 s to 2.6 s | B repeats |
 | Double billing on client retries | 125 of 2,337 requests billed more than once without idempotency keys, 0 with them | B |
 | Exact cache on the full public WildChat-1M (831,263 first prompts) | 13.15% hit rate; 15.26% with request coalescing; modelled cost saving 10.95% / 13.46% | C1M |

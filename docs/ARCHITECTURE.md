@@ -83,7 +83,7 @@ Two state backends with the same behaviour (`state.backend` in the config):
 | Workers | 1 only (`--workers > 1` refuses to start) | any number (`--workers N`) |
 | Token buckets | Python objects; atomic because one event loop | one Lua script per request: refill, check and take in a single atomic step, on Redis's clock (`TIME`), so all workers share one clock |
 | Exact cache | in-process LRU with TTL | `GET`/`SET EX`; eviction by Redis (`allkeys-lru` in the study) |
-| Idempotency | in-process job buffer | claim key `SET NX` = "body hash:job id"; the winning worker runs the call and mirrors events to a Redis stream in ~20 ms batches; a retry on another worker reads the stream from the start, then follows it live; a retry on the same worker reads the in-memory job |
+| Idempotency | in-process job buffer | claim key `SET NX` = "body hash:job id"; the winning worker runs the call and mirrors events to a Redis stream in batches (every `idempotency.mirror_interval_s`, 50 ms by default, 100 ms in the soak); finished jobs stay in worker memory for at most 30 s; a retry on another worker reads the stream from the start, then follows it live; a retry on the same worker reads the in-memory job |
 | Stays per worker | everything | semantic cache, retry budget, request coalescing, cost ledger and `/v1/gateway/stats` counters |
 
 Failure handling in `redis` mode: if the rate-limit script cannot run, the

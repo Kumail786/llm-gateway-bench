@@ -233,8 +233,41 @@ def table_b_repeats():
               f"{_rng(g([r['upstream_fault_rate_observed'] * 100 for r in rs]), 1, 2)} |")
 
 
+def table_round3():
+    sp = R / "SOAK" / "main" / "soak-4workers.summary.json"
+    if sp.exists():
+        s = json.loads(sp.read_text())
+        c = json.loads((R / "SOAK" / "main" / "direct-calibration.summary.json").read_text())
+        o, oc = s["overhead_first_attempt_single_upstream_attempt"], c["overhead_first_attempt_single_upstream_attempt"]
+        print("\n### Soak\n")
+        print("| Logical requests | HTTP requests | Success | Billed more than once | Overhead p50 / p95 / p99 / p99.9 (ms) | Direct baseline (ms) | Redis used max (MB) |")
+        print("|---|---|---|---|---|---|---|")
+        q = lambda d: " / ".join(_trunc(d[k], 2 if k == "p50_ms" else 1) for k in ("p50_ms", "p95_ms", "p99_ms", "p99.9_ms"))  # noqa: E731
+        print(f"| {s['logical_requests']} | {s['http_requests']} | {_trunc(s['logical_success_rate'] * 100, 2)}% | "
+              f"{s['duplicate_billed_logical_ids']} | {q(o)} | {q(oc)} | {_trunc(s['redis_used_memory_mb_max'], 1)} |")
+    cp = R / "C1M" / "cost.json"
+    if cp.exists():
+        c = json.loads(cp.read_text())
+        print("\n### C1M\n")
+        print("| Run | Requests | Hit rate | Haiku 5.5 USD/1k before / after | Sonnet 5.5 USD/1k before / after | Saving |")
+        print("|---|---|---|---|---|---|")
+        for name, r in c["runs"].items():
+            h, so = r["by_model"]["claude-haiku-5-5"], r["by_model"]["claude-sonnet-5-5"]
+            print(f"| {name} | {r['requests']} | {_trunc(r['total_hit_rate'] * 100, 2)}% | {_trunc(h['usd_per_1k_before'], 4)} / "
+                  f"{_trunc(h['usd_per_1k_after'], 4)} | {_trunc(so['usd_per_1k_before'], 4)} / {_trunc(so['usd_per_1k_after'], 4)} | "
+                  f"{_trunc(h['saving_pct'], 2)}% |")
+    lp = R / "C" / "labels" / "semantic_false_hits.json"
+    if lp.exists():
+        d = json.loads(lp.read_text())
+        lo, hi = d["wilson95"]
+        print("\n### Semantic labels\n")
+        print(f"{d['labels_per_hit']} -> false share {_trunc(d['false_hit_share_of_near_duplicate_hits'] * 100, 1)}% "
+              f"(95% CI {_trunc(lo * 100, 1)} to {_trunc(hi * 100, 1)}%); spot check "
+              f"{d['spot_check']['agree_with_haiku']} of {d['spot_check']['pairs']} agree")
+
+
 if __name__ == "__main__":
-    for fn in (table_a, table_b, table_c, table_d, table_a2, table_b_repeats, table_open):
+    for fn in (table_a, table_b, table_c, table_d, table_a2, table_b_repeats, table_open, table_round3):
         try:
             fn()
         except FileNotFoundError as e:
