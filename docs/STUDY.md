@@ -14,6 +14,7 @@ Displayed numbers are truncated to the shown precision, never rounded up.
 | Python | 3.12.11 (uv venv) |
 | Key packages | fastapi 0.168.4, starlette 1.11.2, uvicorn 0.58.0 (uvloop 0.24.0, httptools 0.9.0), aiohttp 3.14.5, orjson 3.13.0, opentelemetry-sdk 1.46.2, fastembed 0.10.0, onnxruntime 1.32.0, numpy 2.5.5, tiktoken 0.14.0 |
 | Full list | `results/env/pip-freeze.txt`, machine facts in `results/env/machine.json` |
+| Power | Round 1 (studies A to D and the smoke test, 2026-12-24 about 22:00 to 23:55 PKT) ran on **battery**, Low Power Mode off; the charge per run was not recorded. Round 2 ran on AC power; the runner now refuses to start a load test on battery and records the power state per run. |
 | Load generator | our own (`src/bench/loadgen.py`): aiohttp + uvloop, split across processes. k6 and locust were not installed; k6 has no built-in SSE client. |
 
 **Contention.** Other agents were building on the same machine during every

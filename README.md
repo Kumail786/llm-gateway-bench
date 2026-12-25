@@ -72,7 +72,8 @@ Numbers are truncated to the shown precision, never rounded up.
 Machine: Apple M2 Pro (6 performance + 4 efficiency cores), 16 GB RAM,
 macOS 15.7.4, Python 3.12.11. The machine was shared with other agents' builds
 during all runs; other processes used between 0.34 and 1.58 cores at the start of
-each run (logged per run). Gateway runs as one uvicorn worker.
+each run (logged per run). Round 1 (the tables below) ran on battery power with
+Low Power Mode off; round 2 (workers, repeats, open loop) ran on AC.
 
 ### A. Overhead
 

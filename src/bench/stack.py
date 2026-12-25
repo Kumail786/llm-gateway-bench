@@ -182,6 +182,16 @@ class Sampler(threading.Thread):
         return self.samples
 
 
+def cpu_probe() -> float:
+    """Seconds for a fixed single-thread loop (5M additions). Rises when the CPU is
+    throttled or the machine is overloaded; about 0.15 s on this M2 Pro when lightly loaded."""
+    t = time.perf_counter()
+    s = 0
+    for i in range(5_000_000):
+        s += i
+    return round(time.perf_counter() - t, 3)
+
+
 def contention_snapshot(exclude: set[int], top: int = 8) -> dict:
     """CPU use by processes that are not part of the benchmark, over one second."""
     procs = []
@@ -198,6 +208,7 @@ def contention_snapshot(exclude: set[int], top: int = 8) -> dict:
             rows.append((p.cpu_percent(None), p.info["name"]))
     rows.sort(reverse=True)
     return {"other_cpu_pct_total": round(sum(r[0] for r in rows), 1),
+            "cpu_probe_s": cpu_probe(),
             "top": [{"name": n, "cpu_pct": round(c, 1)} for c, n in rows[:top]],
             "load_avg": os.getloadavg(), "logical_cpus": psutil.cpu_count()}
 
