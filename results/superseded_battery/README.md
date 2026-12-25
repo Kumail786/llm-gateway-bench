@@ -9,3 +9,4 @@ not explain from the data and that may come from the low battery.
 All of round 2 was rerun on AC power with a guard that refuses to start a run
 on battery. The numbers in README.md and docs/STUDY.md come from the AC runs.
 These files are kept as they were for transparency; do not quote them.
+Raw per-request files of these runs were deleted to keep the repository small; summaries and report.json remain.

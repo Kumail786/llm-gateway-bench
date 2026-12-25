@@ -1,0 +1,157 @@
+{
+  "file": "~/Development/llm-gateway-bench/results/OPEN/main/direct-rate200.jsonl",
+  "offered_rps": 200.0,
+  "arrivals_in_window": 8869,
+  "arrival_rps_in_window": 197.0888888888889,
+  "success_in_window": 8869,
+  "success_rate": 1.0,
+  "completed_rps": 197.0888888888889,
+  "ttft_s": {
+    "p50": 0.5026437920168974,
+    "p95": 0.8909758663969115,
+    "p99": 1.1340237849857657,
+    "mean": 0.5335431002341492,
+    "n": 8869
+  },
+  "total_s": {
+    "p50": 2.8660669160308316,
+    "p95": 9.942953958385626,
+    "p99": 16.26535704299108,
+    "mean": 3.8206910584943374,
+    "n": 8869
+  },
+  "ttft_s_by_third": [
+    {
+      "p50": 0.49906954099424183,
+      "p95": 0.8898284832015633,
+      "p99": 1.1567226802301571,
+      "mean": 0.5342994457336996,
+      "n": 2929
+    },
+    {
+      "p50": 0.5033199375320692,
+      "p95": 0.9025107607536484,
+      "p99": 1.1102389172773115,
+      "mean": 0.5327889819324817,
+      "n": 3048
+    },
+    {
+      "p50": 0.5048372290038969,
+      "p95": 0.8730471787799614,
+      "p99": 1.133442633255618,
+      "mean": 0.5335718749973926,
+      "n": 2892
+    }
+  ],
+  "send_lag_s": {
+    "p50": 0.00015854835510253906,
+    "p95": 0.0002949237823486328,
+    "p99": 0.0003784465789794921,
+    "mean": 0.00017586605486223026,
+    "n": 8869
+  },
+  "errors": {},
+  "peak_inflight_sum_over_procs": 905,
+  "label": "direct-rate200",
+  "mode": "direct",
+  "workers": 0,
+  "level": null,
+  "rate": 200.0,
+  "resources": {
+    "system_cpu_pct": {
+      "mean": 47.5,
+      "max": 63.2
+    },
+    "load1": {
+      "mean": 5.7,
+      "max": 6.2
+    },
+    "mem_available_mb": {
+      "mean": 3700.4,
+      "max": 3886.1
+    },
+    "mock_cpu_pct": {
+      "mean": 58.8,
+      "max": 67.2
+    },
+    "mock_max_proc_cpu_pct": {
+      "mean": 21.1,
+      "max": 23.8
+    },
+    "mock_rss_mb": {
+      "mean": 185.4,
+      "max": 212.8
+    },
+    "loadgen_cpu_pct": {
+      "mean": 134.1,
+      "max": 149.7
+    },
+    "loadgen_max_proc_cpu_pct": {
+      "mean": 23.8,
+      "max": 26.6
+    },
+    "loadgen_rss_mb": {
+      "mean": 236.2,
+      "max": 307.0
+    },
+    "other_cpu_pct_est": {
+      "mean": 282.4,
+      "max": 420.5
+    }
+  },
+  "contention_before": {
+    "other_cpu_pct_total": 133.9,
+    "cpu_probe_s": 0.162,
+    "top": [
+      {
+        "name": "Python",
+        "cpu_pct": 95.0
+      },
+      {
+        "name": "Google Chrome",
+        "cpu_pct": 10.9
+      },
+      {
+        "name": "WhatsApp",
+        "cpu_pct": 6.6
+      },
+      {
+        "name": "Finder",
+        "cpu_pct": 4.0
+      },
+      {
+        "name": "2.1.358",
+        "cpu_pct": 2.3
+      },
+      {
+        "name": "2.1.358",
+        "cpu_pct": 2.0
+      },
+      {
+        "name": "Python",
+        "cpu_pct": 1.8
+      },
+      {
+        "name": "mongod",
+        "cpu_pct": 1.6
+      }
+    ],
+    "load_avg": [
+      4.61669921875,
+      4.615234375,
+      4.6904296875
+    ],
+    "logical_cpus": 10
+  },
+  "gateway_stats_one_worker": null,
+  "power_before": {
+    "source": "AC",
+    "charge_pct": 79,
+    "low_power_mode": 0
+  },
+  "power_after": {
+    "source": "AC",
+    "charge_pct": 80,
+    "low_power_mode": 0
+  }
+}

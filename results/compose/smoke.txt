@@ -1,0 +1,19 @@
+ Container llm-gateway-bench-mock-b-1  Healthy
+ Container llm-gateway-bench-gateway-1  Starting
+ Container llm-gateway-bench-gateway-1  Started
+{"status":"ready","draining":"no","redis":"ok","providers":"2"}
+: x-gateway-cost-usd=0.00000410
+
+data: [DONE]
+
+200
+llm_gateway_requests_total 2
+# HELP gen_ai_client_token_usage Measures number of input and output tokens used
+# TYPE gen_ai_client_token_usage histogram
+gen_ai_client_token_usage_bucket{gen_ai_operation_name="chat",gen_ai_provider_name="mock-a",gen_ai_request_model="claude-haiku-5-5",gen_ai_token_type="input",le="1",otel_scope_name="gateway",otel_scope_schema_url="",otel_scope_version=""} 1.0
+gateway Up 2 seconds (health: starting)
+mock-a Up 8 seconds (healthy)
+mock-b Up 8 seconds (healthy)
+redis Up 8 seconds (healthy)
+
+[exited with code 0]

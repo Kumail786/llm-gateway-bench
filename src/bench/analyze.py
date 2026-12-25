@@ -9,8 +9,19 @@ from pathlib import Path
 import numpy as np
 
 
+def open_any(path: str | Path, mode: str = "rt"):
+    """Open `path`, or `path.gz` if only the compressed copy exists (committed raw
+    files are gzipped to keep the repository small)."""
+    import gzip
+
+    p = Path(path)
+    if not p.exists() and Path(str(p) + ".gz").exists():
+        return gzip.open(str(p) + ".gz", mode, encoding="utf-8")
+    return open(p, mode, encoding="utf-8")
+
+
 def load_jsonl(path: str | Path, with_meta: bool = False) -> list[dict]:
-    with open(path) as f:
+    with open_any(path) as f:
         rows = [json.loads(x) for x in f if x.strip()]
     return rows if with_meta else [r for r in rows if not r.get("_meta")]
 

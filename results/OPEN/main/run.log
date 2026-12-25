@@ -1,3 +1,24 @@
 [main] direct-rate150 other_cpu=27.9%
     rps=149.4 ttft p50=0.49940166604937986 p99=1.1336821417394098 lg_cpu={'mean': 101.0, 'max': 141.2} errors={}
 [main] mem1-rate150 other_cpu=41.4%
+    rps=149.4 ttft p50=0.5042211669497192 p99=1.1364472629409286 lg_cpu={'mean': 120.5, 'max': 141.4} errors={}
+[main] redis4-rate150 other_cpu=56.7%
+    rps=149.4 ttft p50=0.5017173329833895 p99=1.135620049985592 lg_cpu={'mean': 113.7, 'max': 141.8} errors={}
+[main] direct-rate200 other_cpu=133.9%
+    rps=197.1 ttft p50=0.5026437920168974 p99=1.1340237849857657 lg_cpu={'mean': 134.1, 'max': 149.7} errors={}
+[main] mem1-rate200 other_cpu=153.2%
+    rps=197.1 ttft p50=0.5939745000214316 p99=1.249627855988219 lg_cpu={'mean': 125.7, 'max': 153.8} errors={}
+[main] redis4-rate200 other_cpu=151.6%
+    rps=197.1 ttft p50=0.5073836249648593 p99=1.1382998279854644 lg_cpu={'mean': 184.4, 'max': 201.1} errors={}
+[main] direct-rate250 other_cpu=151.6%
+    rps=246.2 ttft p50=0.5001708749914542 p99=1.130158621177543 lg_cpu={'mean': 164.0, 'max': 193.6} errors={}
+[main] mem1-rate250 other_cpu=39.9%
+    rps=246.2 ttft p50=0.6711958750383928 p99=1.411405863096005 lg_cpu={'mean': 117.4, 'max': 132.8} errors={}
+[main] redis4-rate250 other_cpu=62.2%
+    rps=246.2 ttft p50=0.5105502079823054 p99=1.1379430668335409 lg_cpu={'mean': 219.1, 'max': 238.9} errors={}
+[main] direct-rate400 other_cpu=146.7%
+    rps=398.9 ttft p50=0.5025741250137798 p99=1.1369558398588562 lg_cpu={'mean': 286.2, 'max': 313.1} errors={}
+[main] mem1-rate400 other_cpu=68.1%
+    rps=336.1 ttft p50=1.0003753960190807 p99=13.014019801979885 lg_cpu={'mean': 84.3, 'max': 102.6} errors={'conn:ClientConnectorError': 2822, 'http_504': 1}
+[main] redis4-rate400 other_cpu=55.7%
+    rps=398.9 ttft p50=0.5423879580339417 p99=1.1914919203100738 lg_cpu={'mean': 277.7, 'max': 315.9} errors={}

@@ -138,7 +138,8 @@ def cmd_a2_report(a) -> None:
     for label, s in sorted(sums.items()):
         rnd, mode, lvl = label.split("-")
         lvl_n = int(lvl[1:])
-        samples = json.loads((run_dir / f"{label}.samples.json").read_text())
+        with analyze.open_any(run_dir / f"{label}.samples.json") as fh:
+            samples = json.load(fh)
         meta = json.loads((run_dir / f"{label}.jsonl.meta.json").read_text())
         lo, hi = meta["start_at"] + WARMUP, meta["start_at"] + DURATION
         win = [x for x in samples if lo <= x["t"] <= hi]
@@ -152,7 +153,7 @@ def cmd_a2_report(a) -> None:
                "errors": s["errors"], "resources": s["resources"],
                "other_cpu_before": s["contention_before"]["other_cpu_pct_total"]}
         d = run_dir / f"{rnd}-direct-{lvl}.jsonl"
-        if mode != "direct" and d.exists():
+        if mode != "direct" and (d.exists() or Path(str(d) + ".gz").exists()):
             row["paired"] = analyze.paired_overhead(d, run_dir / f"{label}.jsonl", WARMUP)
             row["direct_rps"] = sums[f"{rnd}-direct-{lvl}"]["rps_completed"]
         rows.append(row)

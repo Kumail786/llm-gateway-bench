@@ -103,6 +103,21 @@ requests run their own attempts. It is per worker. With coalescing on, the
 upstream call is detached from the first client's connection, so it keeps
 running if that client leaves.
 
+## Operations (0.2.0)
+
+| Endpoint / flag | What it does |
+|---|---|
+| `GET /healthz` | liveness: the process and its event loop answer |
+| `GET /readyz` | readiness: 503 while draining or when Redis does not answer a ping within 1 s (redis mode) |
+| `GET /metrics` | Prometheus text: gateway counters and per-tenant cost always; OpenTelemetry metrics (`gen_ai_*`, `gateway_*`) with `telemetry.prometheus: true`. Per worker. |
+| `POST /v1/gateway/drain` | with `Authorization: Bearer $GATEWAY_ADMIN_TOKEN`: this worker answers new chat requests with 503 + `Retry-After: 1` and `/readyz` turns 503; open streams finish |
+| `SIGTERM` | uvicorn stops accepting, waits up to `--graceful-timeout` (30 s) for open streams, then exits. Tested with a real process (`tests/test_ops.py`) and in Docker (`results/compose/graceful_stop.txt`) |
+| `--check-config` | validates the YAML and exits; unknown keys, bad URLs, zero rates, empty routes, duplicate API keys and auth without keys are errors |
+
+Docker: `Dockerfile` (python:3.12-slim, non-root user, health check) and
+`docker-compose.yml` (gateway with 2 workers, Redis 8, two mocks). The compose
+stack was built and smoke-tested locally (`results/compose/smoke.txt`).
+
 ## Files
 
 | Path | What |
@@ -114,6 +129,8 @@ running if that client leaves.
 | `src/gateway/cache.py` | exact and semantic caches, embedders |
 | `src/gateway/idempotency.py` | job buffer and store |
 | `src/gateway/state.py` | memory and Redis state backends |
+| `src/bench/soak.py`, `cache1m.py` | round 3: soak test, million-scale cache replay |
+| `scripts/label_semantic.py` | semantic-hit labelling with a rubric (Claude Haiku via the CLI) |
 | `src/gateway/costs.py` | price table and ledger |
 | `src/gateway/telemetry.py` | OpenTelemetry setup |
 | `src/gateway/formats.py` | wire formats, SSE parsers and encoders |

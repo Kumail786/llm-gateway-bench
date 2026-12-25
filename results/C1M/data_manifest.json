@@ -1,0 +1,141 @@
+{
+  "dataset": "allenai/WildChat-1M",
+  "revision": "f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+  "license": "ODC-BY 1.0 (dataset card on Hugging Face)",
+  "url": "https://huggingface.co/datasets/allenai/WildChat-1M",
+  "shards": [
+    {
+      "file": "train-00000-of-00014.parquet",
+      "sha256": "26f20268b34238aa38fe898eed618232c1f6be52371ea398e1bbd983f15c1882",
+      "conversations": 59855,
+      "replay_rows": 59385
+    },
+    {
+      "file": "train-00001-of-00014.parquet",
+      "sha256": "f10fa35bb52703baad5e3177d3382d63b855fce9e9d1b9ab1fe2f0e762464f2a",
+      "conversations": 59857,
+      "replay_rows": 59291
+    },
+    {
+      "file": "train-00002-of-00014.parquet",
+      "sha256": "9a4912ec14c1012970f57b6710518dda17dbf6cdfb9b6e694880f5456b0b031f",
+      "conversations": 59857,
+      "replay_rows": 59263
+    },
+    {
+      "file": "train-00003-of-00014.parquet",
+      "sha256": "3f2d50ee227e32848f6c4fdb0f8ea543b379b2219bec72be9446e232d3d2a670",
+      "conversations": 59857,
+      "replay_rows": 59260
+    },
+    {
+      "file": "train-00004-of-00014.parquet",
+      "sha256": "08c7e0c31edc120606d67cfa82486471d82945a7a414761501ea44b1ab0cd804",
+      "conversations": 59857,
+      "replay_rows": 59270
+    },
+    {
+      "file": "train-00005-of-00014.parquet",
+      "sha256": "1caab40d8d4f01d76d8e1fa03e80f31b2f4d8b8b4c47cb3aa0280f4467e04555",
+      "conversations": 59856,
+      "replay_rows": 59456
+    },
+    {
+      "file": "train-00006-of-00014.parquet",
+      "sha256": "0bd2fff31c74feb6b44b0397b4e7ab6285dd69ccbe4cc8b5f19c42cdbf691303",
+      "conversations": 59856,
+      "replay_rows": 59430
+    },
+    {
+      "file": "train-00007-of-00014.parquet",
+      "sha256": "f498ea6771be5bf00d259ec76bd9fba51ceaa99c76147a0bb95fd7fa1769b984",
+      "conversations": 59856,
+      "replay_rows": 59416
+    },
+    {
+      "file": "train-00008-of-00014.parquet",
+      "sha256": "a69578183dde5de1aa94134da2d7c2d13f00d88a577ef91140a492fbbbf10792",
+      "conversations": 59856,
+      "replay_rows": 59402
+    },
+    {
+      "file": "train-00009-of-00014.parquet",
+      "sha256": "d2eb8868323274c60c9fd5437eaf2159a08ac278598b1197bc20ac04c633648a",
+      "conversations": 59856,
+      "replay_rows": 59172
+    },
+    {
+      "file": "train-00010-of-00014.parquet",
+      "sha256": "328b0d702d91ffd47e51aff2de56d74d0f2b874a31f2530f1948474a582f0467",
+      "conversations": 59856,
+      "replay_rows": 59389
+    },
+    {
+      "file": "train-00011-of-00014.parquet",
+      "sha256": "a458b915aeab7a4a81bd18770f33c3ebb908c91e67d916db5525819c88dbe778",
+      "conversations": 59856,
+      "replay_rows": 59427
+    },
+    {
+      "file": "train-00012-of-00014.parquet",
+      "sha256": "5353f1a829ac86de165c2fb537a30d7d756259dbe37a8a0fa6ec791321a37d6e",
+      "conversations": 59856,
+      "replay_rows": 59527
+    },
+    {
+      "file": "train-00013-of-00014.parquet",
+      "sha256": "440be579bf012a6e98d179b8dd0bedd73634e5527f7000c067d19c88b5cefa6c",
+      "conversations": 59856,
+      "replay_rows": 59575
+    }
+  ],
+  "conversations": 837987,
+  "replay_rows": 831263,
+  "rows_whose_prompt_appeared_before": 126868,
+  "distinct_prompts": 704395,
+  "rows_out_of_timestamp_order": 0,
+  "first_ts_last_ts": "see data/derived/wildchat1m_replay.jsonl",
+  "languages_top": [
+    [
+      "English",
+      477102
+    ],
+    [
+      "Chinese",
+      118741
+    ],
+    [
+      "Russian",
+      86779
+    ],
+    [
+      "French",
+      26849
+    ],
+    [
+      "Spanish",
+      20342
+    ],
+    [
+      "German",
+      16842
+    ],
+    [
+      "Arabic",
+      11754
+    ],
+    [
+      "Portuguese",
+      10330
+    ],
+    [
+      "Turkish",
+      6082
+    ],
+    [
+      "Italian",
+      5089
+    ]
+  ],
+  "tokenizer_for_cost": "tiktoken o200k_base (approximation, not Claude's tokenizer)"
+}

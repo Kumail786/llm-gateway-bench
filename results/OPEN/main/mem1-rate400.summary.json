@@ -1,0 +1,215 @@
+{
+  "file": "~/Development/llm-gateway-bench/results/OPEN/main/mem1-rate400.jsonl",
+  "offered_rps": 400.0,
+  "arrivals_in_window": 17949,
+  "arrival_rps_in_window": 398.8666666666667,
+  "success_in_window": 15126,
+  "success_rate": 0.8427210429550392,
+  "completed_rps": 336.1333333333333,
+  "ttft_s": {
+    "p50": 1.0003753960190807,
+    "p95": 1.8666204480250599,
+    "p99": 13.014019801979885,
+    "mean": 1.4633652817988394,
+    "n": 15126
+  },
+  "total_s": {
+    "p50": 3.3385438330296893,
+    "p95": 13.113182156783296,
+    "p99": 18.492061854500207,
+    "mean": 4.611145928269433,
+    "n": 15126
+  },
+  "ttft_s_by_third": [
+    {
+      "p50": 0.8523150420514867,
+      "p95": 8.5419481087825,
+      "p99": 11.347336474864328,
+      "mean": 1.3817005494420573,
+      "n": 4537
+    },
+    {
+      "p50": 0.9952034795132931,
+      "p95": 1.7457925727358088,
+      "p99": 13.488833747489865,
+      "mean": 1.506926128511672,
+      "n": 5016
+    },
+    {
+      "p50": 1.1434516250155866,
+      "p95": 1.9946953249862351,
+      "p99": 11.953366715263083,
+      "mean": 1.4906417367766167,
+      "n": 5573
+    }
+  ],
+  "send_lag_s": {
+    "p50": 0.00030684471130371094,
+    "p95": 0.0011433601379394528,
+    "p99": 0.0012978744506835947,
+    "mean": 0.0004521438793735163,
+    "n": 17949
+  },
+  "errors": {
+    "conn:ClientConnectorError": 2822,
+    "http_504": 1
+  },
+  "peak_inflight_sum_over_procs": 2859,
+  "label": "mem1-rate400",
+  "mode": "mem1",
+  "workers": 1,
+  "level": null,
+  "rate": 400.0,
+  "resources": {
+    "system_cpu_pct": {
+      "mean": 52.1,
+      "max": 70.4
+    },
+    "load1": {
+      "mean": 8.0,
+      "max": 8.6
+    },
+    "mem_available_mb": {
+      "mean": 2970.3,
+      "max": 3045.9
+    },
+    "mock_cpu_pct": {
+      "mean": 113.4,
+      "max": 131.7
+    },
+    "mock_max_proc_cpu_pct": {
+      "mean": 33.6,
+      "max": 39.8
+    },
+    "mock_rss_mb": {
+      "mean": 170.1,
+      "max": 178.7
+    },
+    "gateway_cpu_pct": {
+      "mean": 90.7,
+      "max": 94.2
+    },
+    "gateway_max_proc_cpu_pct": {
+      "mean": 90.7,
+      "max": 94.2
+    },
+    "gateway_rss_mb": {
+      "mean": 203.8,
+      "max": 241.2
+    },
+    "loadgen_cpu_pct": {
+      "mean": 84.3,
+      "max": 102.6
+    },
+    "loadgen_max_proc_cpu_pct": {
+      "mean": 15.0,
+      "max": 17.9
+    },
+    "loadgen_rss_mb": {
+      "mean": 245.9,
+      "max": 275.0
+    },
+    "other_cpu_pct_est": {
+      "mean": 233.1,
+      "max": 389.4
+    }
+  },
+  "contention_before": {
+    "other_cpu_pct_total": 68.1,
+    "cpu_probe_s": 0.172,
+    "top": [
+      {
+        "name": "python3.12",
+        "cpu_pct": 10.8
+      },
+      {
+        "name": "Google Chrome",
+        "cpu_pct": 8.9
+      },
+      {
+        "name": "Finder",
+        "cpu_pct": 8.4
+      },
+      {
+        "name": "com.apple.Virtualization.VirtualMachine",
+        "cpu_pct": 6.8
+      },
+      {
+        "name": "2.1.358",
+        "cpu_pct": 5.3
+      },
+      {
+        "name": "2.1.358",
+        "cpu_pct": 3.5
+      },
+      {
+        "name": "com.docker.backend",
+        "cpu_pct": 2.1
+      },
+      {
+        "name": "Python",
+        "cpu_pct": 1.8
+      }
+    ],
+    "load_avg": [
+      7.84814453125,
+      7.84326171875,
+      6.4208984375
+    ],
+    "logical_cpus": 10
+  },
+  "gateway_stats_one_worker": {
+    "stats": {
+      "requests": 19491,
+      "rejected_rate_limit": 0,
+      "cache_exact_hits": 0,
+      "cache_semantic_hits": 0,
+      "cache_misses": 19491,
+      "upstream_attempts": 19501,
+      "upstream_failures": 12,
+      "fallback_successes": 5,
+      "failed_requests": 2,
+      "midstream_failures": 0,
+      "idempotent_replays": 0,
+      "idempotency_conflicts": 0,
+      "client_disconnects": 0,
+      "cache_coalesced": 0
+    },
+    "usage": {
+      "default": {
+        "requests": 19491,
+        "upstream_calls_billed": 19489,
+        "cache_hits": 0,
+        "input_tokens": 291735,
+        "output_tokens": 4078653,
+        "cost_usd": 2.0684999999999905,
+        "saved_usd": 0.0
+      }
+    },
+    "retry_budget": {
+      "tokens": 100.0,
+      "spent": 10,
+      "denied": 0
+    },
+    "version": "0.2.0",
+    "state_backend": "memory",
+    "worker_pid": 12051,
+    "cache": {
+      "exact_entries": 19489,
+      "semantic_entries": 0,
+      "embedder": null
+    },
+    "idempotency_jobs": 0,
+    "spans_exported": 38962
+  },
+  "power_before": {
+    "source": "AC",
+    "charge_pct": 86,
+    "low_power_mode": 0
+  },
+  "power_after": {
+    "source": "AC",
+    "charge_pct": 87,
+    "low_power_mode": 0
+  }
+}

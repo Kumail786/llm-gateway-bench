@@ -1,0 +1,51 @@
+{
+  "source": "WildChat-1M shard 0 replay, semantic cache threshold 0.98, near-duplicate hits",
+  "sampled_hits": 1000,
+  "distinct_pairs": 541,
+  "labels_per_hit": {
+    "ACCEPTABLE": 514,
+    "NOT_ACCEPTABLE": 486
+  },
+  "false_hit_share_of_near_duplicate_hits": 0.486,
+  "wilson95": [
+    0.4551346916565153,
+    0.5169724615039037
+  ],
+  "excluded_unsure_or_unlabelled": 0,
+  "near_duplicate_share_of_all_semantic_hits": 0.9134361233480176,
+  "false_hit_share_of_all_semantic_hits_est": 0.4439299559471365,
+  "wilson95_all_semantic_hits": [
+    0.41573646834792266,
+    0.4722213211138081
+  ],
+  "labeller": "Claude Haiku via Claude Code CLI (claude -p --model haiku), rubric in scripts/label_semantic.py",
+  "cli_calls": 28,
+  "cli_backoffs": 0,
+  "spot_check": {
+    "pairs": 60,
+    "agree_with_haiku": 56,
+    "by": "the AI agent that built the study (not a human)",
+    "disagreements": [
+      {
+        "haiku": "NOT_ACCEPTABLE",
+        "agent": "ACCEPTABLE",
+        "note": ""
+      },
+      {
+        "haiku": "NOT_ACCEPTABLE",
+        "agent": "ACCEPTABLE",
+        "note": "borderline: dropped 'and comprehensively'"
+      },
+      {
+        "haiku": "NOT_ACCEPTABLE",
+        "agent": "ACCEPTABLE",
+        "note": ""
+      },
+      {
+        "haiku": "ACCEPTABLE",
+        "agent": "UNSURE",
+        "note": "difference not visible in my view"
+      }
+    ]
+  }
+}

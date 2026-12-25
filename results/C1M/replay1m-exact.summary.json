@@ -1,0 +1,59 @@
+{
+  "name": "replay1m-exact",
+  "requests": 831263,
+  "concurrency": 4,
+  "wall_s": 594.1622569561005,
+  "cache_states": {
+    "miss": 721908,
+    "hit-exact": 109355
+  },
+  "exact_hit_rate": 0.13155282985048053,
+  "coalesced_hit_rate": 0.0,
+  "total_hit_rate": 0.13155282985048053,
+  "errors": 0,
+  "gateway_stats": {
+    "stats": {
+      "requests": 831263,
+      "rejected_rate_limit": 0,
+      "cache_exact_hits": 109355,
+      "cache_semantic_hits": 0,
+      "cache_misses": 721908,
+      "upstream_attempts": 721908,
+      "upstream_failures": 0,
+      "fallback_successes": 0,
+      "failed_requests": 0,
+      "midstream_failures": 0,
+      "idempotent_replays": 0,
+      "idempotency_conflicts": 0,
+      "client_disconnects": 0,
+      "cache_coalesced": 0
+    },
+    "usage": {
+      "default": {
+        "requests": 831263,
+        "upstream_calls_billed": 721908,
+        "cache_hits": 109355,
+        "input_tokens": 281545969,
+        "output_tokens": 11550528,
+        "cost_usd": 33.92986089999315,
+        "saved_usd": 5.831326899998962
+      }
+    },
+    "retry_budget": {
+      "tokens": 100.0,
+      "spent": 0,
+      "denied": 0
+    },
+    "version": "0.2.0",
+    "state_backend": "memory",
+    "worker_pid": 28022,
+    "cache": {
+      "exact_entries": 704395,
+      "semantic_entries": 0,
+      "embedder": null
+    },
+    "idempotency_jobs": 0,
+    "spans_exported": null
+  },
+  "seed_note": "no sampling; seed 20261224 unused"
+}

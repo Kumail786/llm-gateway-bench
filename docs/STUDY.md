@@ -493,8 +493,138 @@ Scenarios 2 and 3 of study B, 3 more runs each (`results/B/rep1` to `rep3`):
 Fallback raised success from 90.50% to 99.91% (mean of 3 runs each). The round-1
 run (89.06% and 99.91%) falls inside or close to these ranges.
 
-OPEN_RESULTS
+## Open loop: just past saturation (AC power)
 
+**Setup.** Poisson arrivals at a fixed offered rate for 60 s (first 15 s dropped);
+a request is sent at its arrival time whether or not earlier ones finished. Cap of
+6,000 requests in flight on the client (never reached). Same mock profile; a
+request needs about 3.8 s on average, so 150 req/s is about 570 streams open at
+once. Modes: direct, `mem1` (1 worker, memory) and `redis4` (4 workers, Redis).
+The third-of-window column shows whether TTFT grows during the run (a queue
+building up). Raw: `results/OPEN/main/`.
+
+| Offered req/s | Mode | Completed req/s | Success | TTFT p50 / p99 (ms) | TTFT p50 by third of window (ms) | Peak in flight | Errors | Gateway CPU mean (%) |
+|---|---|---|---|---|---|---|---|---|
+| 150 | direct | 149.4 | 100.00% | 499.4 / 1133.6 | 496.0 / 500.1 / 503.1 | 695 | 0 | - |
+| 150 | mem1 | 149.4 | 100.00% | 504.2 / 1136.4 | 499.1 / 507.2 / 506.5 | 696 | 0 | 81.3 |
+| 150 | redis4 | 149.4 | 100.00% | 501.7 / 1135.6 | 497.4 / 502.5 / 504.9 | 697 | 0 | 98.9 |
+| 200 | direct | 197.0 | 100.00% | 502.6 / 1134.0 | 499.0 / 503.3 / 504.8 | 905 | 0 | - |
+| 200 | mem1 | 197.0 | 100.00% | 593.9 / 1249.6 | 581.3 / 610.7 / 586.7 | 928 | 0 | 99.2 |
+| 200 | redis4 | 197.0 | 100.00% | 507.3 / 1138.2 | 503.3 / 510.6 / 507.5 | 907 | 0 | 179.7 |
+| 250 | direct | 246.1 | 100.00% | 500.1 / 1130.1 | 498.9 / 502.3 / 497.7 | 1122 | 0 | - |
+| 250 | mem1 | 246.1 | 100.00% | 671.1 / 1411.4 | 692.4 / 661.8 / 659.7 | 1190 | 0 | 98.1 |
+| 250 | redis4 | 246.1 | 100.00% | 510.5 / 1137.9 | 503.8 / 515.7 / 511.5 | 1129 | 0 | 221.9 |
+| 400 | direct | 398.8 | 100.00% | 502.5 / 1136.9 | 505.1 / 501.7 / 500.6 | 1748 | 0 | - |
+| 400 | mem1 | 336.1 | 84.27% | 1000.3 / 13014.0 | 852.3 / 995.2 / 1143.4 | 2859 | conn:ClientConnectorError: 2822, http_504: 1 | 90.7 |
+| 400 | redis4 | 398.8 | 100.00% | 542.3 / 1191.4 | 538.0 / 539.6 / 548.9 | 1763 | 0 | 278.7 |
+
+**Reading.**
+- Below its limit (150 req/s) one worker adds 4.8 ms at the median (504.2 vs 499.4 ms).
+- At 200 and 250 req/s one worker runs at 98 to 99% of a core. It still serves
+  everything, but median TTFT rises by 91.3 ms and 171.0 ms over direct; the
+  third-by-third medians stay flat, so the queue is not growing without bound yet.
+- At 400 req/s one worker breaks: completed rate 336.1 of 398.8 offered, 15.7%
+  of requests fail (2,822 connection errors: the single process cannot accept
+  connections fast enough), p99 TTFT 13.0 s, and the median rises through the run
+  (852, 995, 1,143 ms), which is a growing queue.
+- 4 workers take 400 req/s with no errors: median TTFT 542.3 ms vs 502.5 ms
+  direct, p99 1,191.4 vs 1,136.9 ms, gateway at 2.8 cores.
+- These are single runs, not repeated.
+
+
+
+# Round 3 (2026-12-25): soak, million-scale cache replay, labelled semantic hits
+
+Timed runs in round 3 hold the shared CPU lock (`~/Development/.cpu-bench.lock`,
+see `scripts/with_cpu_lock.sh`): other agents run benchmarks on this machine too.
+Round-2 runs started before 15:50 PKT did not use the lock (it did not exist yet);
+their contention is logged per run as before. All round-3 runs were on AC power.
+
+SOAK_RESULTS
+
+## C1M. Cache replay of the full public WildChat-1M
+
+**Data.** All 14 shards of `allenai/WildChat-1M` at revision
+`f12f35c1a0a6084770f68fa40a6167d36b1984e1` (ODC-BY 1.0). The public dataset has
+837,987 conversations, not a million; 831,263 have a non-empty first user message.
+Rows are already in timestamp order (0 out of order). 126,868 rows (15.26%) repeat
+an earlier prompt exactly; 704,395 prompts are distinct. 57.3% English, 14.2%
+Chinese, 10.4% Russian. Per-shard SHA-256: `results/C1M/data_manifest.json`.
+
+**Setup.** Non-streaming replay through one gateway worker, 4 requests in flight,
+mock with near-zero latency, no TTL or size limit hit. Two runs: exact cache only,
+and exact cache plus request coalescing. Cost: same method and price table as
+study C (tiktoken counts of the logged prompt and first response; Claude Haiku 5.5
+$0.10 / $0.50 and Sonnet 5.5 $2 / $10 per million tokens, read 2026-12-24).
+Per-request cache states: `results/C1M/*.states.txt.gz`.
+
+| Run | Requests | Exact hits | Coalesced hits | Total hit rate | Haiku 5.5 USD per 1k, before / after | Sonnet 5.5 USD per 1k, before / after | Saving |
+|---|---|---|---|---|---|---|---|
+| exact only | 831,263 | 109,355 | n/a | 13.15% | 0.2182 / 0.1943 | 4.3654 / 3.8872 | 10.95% |
+| exact + coalescing | 831,263 | 106,338 | 20,530 | 15.26% | 0.2182 / 0.1888 | 4.3654 / 3.7774 | 13.46% |
+
+**Reading.**
+- With coalescing, the cache served every repeat in the log (126,868 hits = the
+  126,868 repeated rows). Without it, 17,513 repeats (2.10% of requests) arrived
+  while the first copy was still in flight and missed.
+- In money: over the 831,263 requests, modelled Haiku 5.5 spend falls from
+  $181.44 to $157.00 with coalescing, and Sonnet 5.5 spend from $3,628.86 to
+  $3,140.09. Modelled, not billed.
+- 56,534 of the 109,355 exact-only hits (51.6%) repeated a prompt first sent from
+  the same hashed IP. Users re-asking may want a different answer.
+- At shard scale (59,385 rows, round 1) the exact hit rate was 12.10%; over all
+  831,263 rows it is 13.15%: more traffic, more repeats.
+
+## Semantic hits labelled (≥1,000)
+
+**Sample.** 1,000 hits drawn uniformly (seed 20261224) from the 4,147
+near-duplicate semantic hits of the shard-0 replay at threshold 0.98 (the
+configured threshold from study C). Identical-prompt semantic hits (393) need no
+label. The 1,000 hits contain 541 distinct pairs; each pair was labelled once.
+
+**Labeller and rubric.** Claude Haiku via the Claude Code CLI (`claude -p --model
+haiku`), 20 pairs per call, 28 calls, at most 2 at a time, no rate-limit backoffs.
+The rubric is in `scripts/label_semantic.py`: a cached answer is ACCEPTABLE only if
+the language, task, entities, numbers, constraints and format are the same and the
+prompts differ only in case, punctuation, spacing, typos or wording that does not
+change the request; same-language greetings count as acceptable. Each prompt was
+cut to 700 characters for the labeller (prompts that reach the semantic cache are
+shorter than the embedder's 128-token limit, so this rarely cuts anything).
+
+**Spot check.** The agent that built the study labelled 60 random distinct pairs
+blind (without seeing Haiku's label), using the same rubric: 56 of 60 agree. In 3
+disagreements Haiku was stricter (it rejected small wording changes the agent
+accepted); in 1 the agent could not see the difference and marked it unsure. This
+is not a human check. Kumail should label a sample himself before quoting it.
+
+**Result** (`results/C/labels/semantic_false_hits.json`).
+
+| | Value |
+|---|---|
+| Hits labelled | 1,000 (541 distinct pairs) |
+| NOT_ACCEPTABLE | 486 |
+| ACCEPTABLE | 514 |
+| UNSURE or unlabelled | 0 |
+| False-hit share of near-duplicate hits | 48.6% (95% Wilson interval 45.5% to 51.6%) |
+| Near-duplicate share of all semantic hits | 91.3% |
+| Estimated false-hit share of all semantic hits | 44.3% (41.5% to 47.2%) |
+
+**Reading.** Almost half of the semantic cache's near-duplicate answers at 0.98
+would be wrong for the new prompt by this rubric: other languages ("你好" vs
+"merhaba"), filled-in templates with different parts, added or dropped
+constraints. On WildChat traffic this embedder and threshold are not usable for a
+semantic cache. The QQP test (7.7% false share at 0.98) understated the problem
+because QQP pairs are all English questions.
+
+## Production polish (0.2.0)
+
+Readiness and drain endpoints, Prometheus `/metrics`, strict config validation,
+graceful shutdown, Docker image and compose stack, CI workflow (not run remotely),
+CHANGELOG and SECURITY files. While writing SECURITY.md we found that cache keys
+did not include the tenant, so two tenants could be served each other's cached
+answer; fixed in 0.2.0 with a test (`test_cache_is_not_shared_across_tenants`).
+The study's cache replays used one tenant, so their numbers are unaffected.
+Details in [ARCHITECTURE.md](ARCHITECTURE.md#operations-020).
 
 ## Threats to validity
 

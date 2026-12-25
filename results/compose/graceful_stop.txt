@@ -1,0 +1,3 @@
+docker compose stop -t 40 gateway while a 250-token stream was in flight (started 1.5 s before):
+stop took 4 s; the client received all 250 content events, the finish chunk and [DONE].
+Run on Fri Dec 25 16:23:55 PKT 2026.

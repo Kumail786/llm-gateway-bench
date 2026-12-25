@@ -14,7 +14,7 @@ services:
       retries: 10
 
   mock-a:
-    build: .
+    image: llm-gateway-bench:0.2.0
     entrypoint: ["python", "-m", "mockllm.server", "--host", "0.0.0.0", "--port", "9001",
                  "--name", "mock-a", "--profile", "configs/mock-realistic.yaml", "--workers", "2"]
     healthcheck:
@@ -23,7 +23,7 @@ services:
       retries: 10
 
   mock-b:
-    build: .
+    image: llm-gateway-bench:0.2.0
     entrypoint: ["python", "-m", "mockllm.server", "--host", "0.0.0.0", "--port", "9002",
                  "--name", "mock-b", "--profile", "configs/mock-realistic.yaml"]
     healthcheck:
@@ -33,6 +33,7 @@ services:
 
   gateway:
     build: .
+    image: llm-gateway-bench:0.2.0
     command: ["--config", "configs/compose.yaml", "--workers", "2", "--graceful-timeout", "30"]
     ports: ["8080:8080"]
     environment:

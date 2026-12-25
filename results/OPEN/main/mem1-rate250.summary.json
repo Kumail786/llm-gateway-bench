@@ -1,0 +1,212 @@
+{
+  "file": "~/Development/llm-gateway-bench/results/OPEN/main/mem1-rate250.jsonl",
+  "offered_rps": 250.0,
+  "arrivals_in_window": 11077,
+  "arrival_rps_in_window": 246.15555555555557,
+  "success_in_window": 11077,
+  "success_rate": 1.0,
+  "completed_rps": 246.15555555555557,
+  "ttft_s": {
+    "p50": 0.6711958750383928,
+    "p95": 1.1152901413734069,
+    "p99": 1.411405863096005,
+    "mean": 0.7100662848009569,
+    "n": 11077
+  },
+  "total_s": {
+    "p50": 2.9989362499909475,
+    "p95": 10.269983625388699,
+    "p99": 16.211203346336255,
+    "mean": 3.973167777691416,
+    "n": 11077
+  },
+  "ttft_s_by_third": [
+    {
+      "p50": 0.6924818124971353,
+      "p95": 1.1868966871756121,
+      "p99": 1.7059560185921145,
+      "mean": 0.743715607986318,
+      "n": 3780
+    },
+    {
+      "p50": 0.6618189169676043,
+      "p95": 1.0768791918933855,
+      "p99": 1.3015483261505143,
+      "mean": 0.6935637862740242,
+      "n": 3655
+    },
+    {
+      "p50": 0.6597783954930492,
+      "p95": 1.0965413402271222,
+      "p99": 1.2975451009598329,
+      "mean": 0.6917033497310159,
+      "n": 3642
+    }
+  ],
+  "send_lag_s": {
+    "p50": 0.0002532005310058594,
+    "p95": 0.0011241912841796872,
+    "p99": 0.0013161754608154294,
+    "mean": 0.0004060492033862439,
+    "n": 11077
+  },
+  "errors": {},
+  "peak_inflight_sum_over_procs": 1190,
+  "label": "mem1-rate250",
+  "mode": "mem1",
+  "workers": 1,
+  "level": null,
+  "rate": 250.0,
+  "resources": {
+    "system_cpu_pct": {
+      "mean": 62.4,
+      "max": 92.8
+    },
+    "load1": {
+      "mean": 8.6,
+      "max": 9.2
+    },
+    "mem_available_mb": {
+      "mean": 3190.0,
+      "max": 3521.4
+    },
+    "mock_cpu_pct": {
+      "mean": 91.6,
+      "max": 113.9
+    },
+    "mock_max_proc_cpu_pct": {
+      "mean": 25.8,
+      "max": 32.1
+    },
+    "mock_rss_mb": {
+      "mean": 148.2,
+      "max": 151.4
+    },
+    "gateway_cpu_pct": {
+      "mean": 98.1,
+      "max": 99.4
+    },
+    "gateway_max_proc_cpu_pct": {
+      "mean": 98.1,
+      "max": 99.4
+    },
+    "gateway_rss_mb": {
+      "mean": 174.0,
+      "max": 184.5
+    },
+    "loadgen_cpu_pct": {
+      "mean": 117.4,
+      "max": 132.8
+    },
+    "loadgen_max_proc_cpu_pct": {
+      "mean": 21.0,
+      "max": 23.8
+    },
+    "loadgen_rss_mb": {
+      "mean": 187.4,
+      "max": 204.1
+    },
+    "other_cpu_pct_est": {
+      "mean": 317.1,
+      "max": 659.3
+    }
+  },
+  "contention_before": {
+    "other_cpu_pct_total": 39.9,
+    "cpu_probe_s": 0.157,
+    "top": [
+      {
+        "name": "2.1.353",
+        "cpu_pct": 6.8
+      },
+      {
+        "name": "Google Chrome",
+        "cpu_pct": 6.3
+      },
+      {
+        "name": "Finder",
+        "cpu_pct": 3.9
+      },
+      {
+        "name": "Terminal",
+        "cpu_pct": 3.7
+      },
+      {
+        "name": "2.1.358",
+        "cpu_pct": 3.3
+      },
+      {
+        "name": "2.1.358",
+        "cpu_pct": 1.9
+      },
+      {
+        "name": "Python",
+        "cpu_pct": 1.7
+      },
+      {
+        "name": "curl",
+        "cpu_pct": 0.9
+      }
+    ],
+    "load_avg": [
+      5.693359375,
+      6.14013671875,
+      5.4296875
+    ],
+    "logical_cpus": 10
+  },
+  "gateway_stats_one_worker": {
+    "stats": {
+      "requests": 14743,
+      "rejected_rate_limit": 0,
+      "cache_exact_hits": 0,
+      "cache_semantic_hits": 0,
+      "cache_misses": 14743,
+      "upstream_attempts": 14747,
+      "upstream_failures": 6,
+      "fallback_successes": 0,
+      "failed_requests": 2,
+      "midstream_failures": 0,
+      "idempotent_replays": 0,
+      "idempotency_conflicts": 0,
+      "client_disconnects": 0,
+      "cache_coalesced": 0
+    },
+    "usage": {
+      "default": {
+        "requests": 14743,
+        "upstream_calls_billed": 14741,
+        "cache_hits": 0,
+        "input_tokens": 220515,
+        "output_tokens": 3079749,
+        "cost_usd": 1.5619259999999975,
+        "saved_usd": 0.0
+      }
+    },
+    "retry_budget": {
+      "tokens": 100.0,
+      "spent": 4,
+      "denied": 0
+    },
+    "version": "0.2.0",
+    "state_backend": "memory",
+    "worker_pid": 8291,
+    "cache": {
+      "exact_entries": 14741,
+      "semantic_entries": 0,
+      "embedder": null
+    },
+    "idempotency_jobs": 0,
+    "spans_exported": 29476
+  },
+  "power_before": {
+    "source": "AC",
+    "charge_pct": 83,
+    "low_power_mode": 0
+  },
+  "power_after": {
+    "source": "AC",
+    "charge_pct": 84,
+    "low_power_mode": 0
+  }
+}

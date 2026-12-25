@@ -1,0 +1,11 @@
+5540:C 25 Dec 2026 16:04:21.520 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+5540:C 25 Dec 2026 16:04:21.520 * Redis version=8.0.3, bits=64, commit=00000000, modified=1, pid=5540, just started
+5540:C 25 Dec 2026 16:04:21.520 * Configuration loaded
+5540:M 25 Dec 2026 16:04:21.520 * monotonic clock: POSIX clock_gettime
+5540:M 25 Dec 2026 16:04:21.520 * Running mode=standalone, port=6390.
+5540:M 25 Dec 2026 16:04:21.520 # WARNING: The TCP backlog setting of 511 cannot be enforced because kern.ipc.somaxconn is set to the lower value of 128.
+5540:M 25 Dec 2026 16:04:21.521 * Server initialized
+5540:M 25 Dec 2026 16:04:21.521 * Ready to accept connections tcp
+5540:signal-handler (1798196749) Received SIGTERM scheduling shutdown...
+5540:M 25 Dec 2026 16:05:49.343 * User requested shutdown...
+5540:M 25 Dec 2026 16:05:49.343 # Redis is now ready to exit, bye bye...

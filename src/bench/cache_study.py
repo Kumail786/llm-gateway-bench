@@ -50,7 +50,9 @@ PRICES = {  # USD per million tokens, read 2026-12-24 from platform.claude.com/d
 
 def _jsonl(path: Path) -> list[dict]:
     # Not str.splitlines(): it also splits on U+2028 and friends inside JSON strings.
-    with open(path, encoding="utf-8") as f:
+    from .analyze import open_any
+
+    with open_any(path) as f:
         return [json.loads(x) for x in f if x.strip()]
 
 
