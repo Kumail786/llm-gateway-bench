@@ -46,6 +46,21 @@ never rounded up.
 Architecture: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Changes:
 [CHANGELOG.md](CHANGELOG.md). Security notes: [SECURITY.md](SECURITY.md).
 
+## Use cases
+
+Examples of where a gateway like this fits. They are scenarios, not existing users.
+
+1. **Staying up when an AI provider goes down.** A product's "ask AI" button depends on one
+   provider. When that provider returns errors or stops responding, the gateway sends the
+   request to a backup before the customer sees a failure.
+2. **Not paying twice for the same answer.** When customers send the same question word for
+   word, the gateway can return the saved answer instead of calling the model again. How much
+   that saves depends on the traffic: on 831,263 public chat prompts, caching plus merging
+   identical in-flight requests gave a modelled saving of 13.46%.
+3. **Sharing one AI account between many customers.** Each customer gets a request limit, so
+   one heavy user cannot slow the service for the rest. Costs are recorded per customer, and
+   a request retried with the same idempotency key is not billed twice.
+
 ## Quickstart
 
 With Docker (gateway with 2 workers, Redis, two mock providers):
